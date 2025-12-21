@@ -33,3 +33,30 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Improved focus visibility */
+*:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
+
+/* Button and link hover improvements */
+a, button {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Card hover effects */
+.group:hover {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Image loading improvements */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}

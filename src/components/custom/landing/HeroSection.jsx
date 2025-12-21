@@ -5,30 +5,60 @@ import Image from 'next/image';
 
 export default function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const images = [
+    '/_89x0009.webp',
+    '/slider-01.webp',
+  ];
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
+
+  // Auto-scroll images
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 5000); // Change image every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [images.length]);
 
   return (
     <section className="relative min-h-screen flex items-center bg-white overflow-hidden">
       <div className="absolute inset-0">
         {/* Background Image - Replace with actual pump image */}
         <div className="absolute inset-0 bg-gray-100">
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/80" />
-          {/* Placeholder for hero image - replace with Next.js Image component */}
-          <div className="absolute right-0 top-0 bottom-0 w-1/2 hidden lg:block">
-            <div className="h-full w-full bg-gray-200 flex items-center justify-center">
-              <div className="text-center p-12">
-                <div className="w-32 h-32 mx-auto mb-4 border-2 border-gray-300 flex items-center justify-center">
-                  <svg className="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
+          {/* Auto-scrolling image carousel */}
+          <div className="absolute right-0 top-0 bottom-0 w-full lg:w-1/2 overflow-hidden z-0">
+            <div className="relative h-full w-full">
+              {images.map((image, index) => (
+                <div
+                  key={image}
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                    index === currentImageIndex 
+                      ? 'opacity-100' 
+                      : 'opacity-0'
+                  }`}
+                >
+                  <Image
+                    src={image}
+                    alt={`Pump image ${index + 1}`}
+                    fill
+                    className="object-cover object-center"
+                    priority={index === 0}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    quality={90}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-l" />
                 </div>
-                <p className="text-sm text-gray-500">Hero Image Placeholder</p>
-              </div>
+              ))}
             </div>
           </div>
+          
+          {/* Gradient overlay for text readability - only on left side */}
+          <div className="absolute left-0 top-0 bottom-0 w-full lg:w-1/2 bg-gradient-to-r from-white via-white/90 to-transparent z-10 pointer-events-none" />
         </div>
       </div>
 

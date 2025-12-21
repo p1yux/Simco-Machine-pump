@@ -58,7 +58,7 @@ export default function ContactSection() {
 
               <Link
                 href="/contact-us"
-                className="group inline-flex items-center gap-4 px-8 py-4 border-2 border-gray-900 bg-white text-gray-900 font-semibold hover:bg-gray-900 hover:text-white transition-all duration-200"
+                className="group inline-flex items-center gap-4 px-8 py-4 border-2 border-gray-900 bg-white text-gray-900 font-semibold hover:bg-gray-900 hover:text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
               >
                 <span>Contact Us</span>
                 <svg

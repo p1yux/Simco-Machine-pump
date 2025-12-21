@@ -50,15 +50,41 @@ export default function Cta() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact-us"
-              className="inline-block px-8 py-4 bg-white text-gray-900 font-semibold hover:bg-gray-100 transition-colors duration-200"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-gray-900 font-semibold hover:bg-gray-100 transition-all duration-300 hover:scale-105 hover:shadow-xl"
             >
-              Contact Us
+              <span>Contact Us</span>
+              <svg
+                className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
             </Link>
             <Link
               href="/pump-by-sector"
-              className="inline-block px-8 py-4 border-2 border-white text-white font-semibold hover:bg-white hover:text-gray-900 transition-colors duration-200"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-white text-white font-semibold hover:bg-white hover:text-gray-900 transition-all duration-300 hover:scale-105 hover:shadow-xl"
             >
-              Browse Products
+              <span>Browse Products</span>
+              <svg
+                className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
             </Link>
           </div>
         </div>

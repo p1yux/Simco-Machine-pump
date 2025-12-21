@@ -71,12 +71,12 @@ export default function NavBar() {
                 href="/"
                 className="flex items-center gap-3 group"
               >
-                <div className="w-11 h-11 border-2 border-gray-900 flex items-center justify-center transition-all duration-200 group-hover:bg-gray-900">
-                  <span className="text-gray-900 font-bold text-lg tracking-tight transition-colors duration-200 group-hover:text-white">
+                <div className="w-11 h-11 border-2 border-gray-900 flex items-center justify-center transition-all duration-300 group-hover:bg-gray-900 group-hover:scale-110 group-hover:rotate-3">
+                  <span className="text-gray-900 font-bold text-lg tracking-tight transition-colors duration-300 group-hover:text-white">
                     S
                   </span>
                 </div>
-                <span className="text-xl font-semibold text-gray-900 tracking-tight transition-colors duration-200 group-hover:text-gray-600">
+                <span className="text-xl font-semibold text-gray-900 tracking-tight transition-all duration-300 group-hover:text-gray-600 group-hover:translate-x-1">
                   SIMCO
                 </span>
               </Link>
@@ -89,7 +89,7 @@ export default function NavBar() {
                   <div key={index} className="h-full flex items-center">
                     <Link
                       href={link.href}
-                      className="px-5 py-2 text-xs font-medium text-gray-700 uppercase tracking-wider h-full flex items-center border-b-2 border-transparent hover:border-gray-900 hover:text-gray-900 transition-colors duration-150"
+                      className="px-5 py-2 text-xs font-medium text-gray-700 uppercase tracking-wider h-full flex items-center border-b-2 border-transparent hover:border-gray-900 hover:text-gray-900 transition-all duration-200 hover:scale-105"
                     >
                       {link.label}
                     </Link>
@@ -105,7 +105,7 @@ export default function NavBar() {
             <div className="flex-shrink-0">
               <button
                 onClick={toggleMenu}
-                className="relative w-10 h-10 flex flex-col items-center justify-center gap-1.5 focus:outline-none hover:bg-gray-50 rounded transition-colors duration-200"
+                className="relative w-10 h-10 flex flex-col items-center justify-center gap-1.5 focus:outline-none hover:bg-gray-50 rounded transition-all duration-300 hover:scale-110 active:scale-95"
                 aria-label="Toggle menu"
                 aria-expanded={isMenuOpen}
               >
@@ -137,7 +137,7 @@ export default function NavBar() {
                 <Link
                   key={index}
                   href={link.href}
-                  className="flex-shrink-0 px-4 py-2 text-xs font-medium text-gray-700 uppercase tracking-wider whitespace-nowrap border-b-2 border-transparent hover:border-gray-900 hover:text-gray-900 transition-colors duration-150"
+                  className="flex-shrink-0 px-4 py-2 text-xs font-medium text-gray-700 uppercase tracking-wider whitespace-nowrap border-b-2 border-transparent hover:border-gray-900 hover:text-gray-900 transition-all duration-200 hover:scale-105"
                 >
                   {link.label}
                 </Link>
@@ -169,7 +169,7 @@ export default function NavBar() {
                   key={index}
                   href={link.href}
                   onClick={closeMenu}
-                  className="block px-4 py-3 text-base font-medium text-gray-700 border-l-4 border-transparent hover:border-gray-900 hover:bg-gray-50 hover:text-gray-900 transition-all duration-150"
+                  className="block px-4 py-3 text-base font-medium text-gray-700 border-l-4 border-transparent hover:border-gray-900 hover:bg-gray-50 hover:text-gray-900 transition-all duration-200 hover:translate-x-1"
                 >
                   {link.label}
                 </Link>

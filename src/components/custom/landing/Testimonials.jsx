@@ -39,10 +39,7 @@ export default function Testimonials() {
       position: "Production Manager",
       company: "Premium Coffee Solutions",
       industry: "Food & Beverage",
-      // Image paths - replace with actual images
-      authorImage: null, // "/images/testimonials/michael-chen.jpg"
-      companyLogo: null, // "/images/logos/premium-coffee.png"
-      companyImage: null // "/images/companies/coffee-production.jpg"
+      companyImage: '/macchine-caffe.webp'
     },
     {
       id: 2,
@@ -51,9 +48,7 @@ export default function Testimonials() {
       position: "Engineering Director",
       company: "AquaPure Technologies",
       industry: "Water Treatment",
-      authorImage: null,
-      companyLogo: null,
-      companyImage: null
+      companyImage: '/pompe-depurazione-acqua.webp'
     },
     {
       id: 3,
@@ -62,9 +57,7 @@ export default function Testimonials() {
       position: "Operations Lead",
       company: "Advanced Chemical Processing",
       industry: "Industrial",
-      authorImage: null,
-      companyLogo: null,
-      companyImage: null
+      companyImage: '/pompe-miscele-chimiche.webp'
     }
   ];
 
@@ -222,7 +215,7 @@ export default function Testimonials() {
             {/* Previous Button */}
             <button
               onClick={prevTestimonial}
-              className="w-12 h-12 border-2 border-gray-900 flex items-center justify-center hover:bg-gray-900 transition-all duration-200 group"
+              className="w-12 h-12 border-2 border-gray-900 flex items-center justify-center hover:bg-gray-900 transition-all duration-300 group hover:scale-110 active:scale-95"
               aria-label="Previous testimonial"
             >
               <svg
@@ -246,10 +239,10 @@ export default function Testimonials() {
                 <button
                   key={testimonial.id}
                   onClick={() => setCurrentIndex(index)}
-                  className={`group transition-all duration-300 ${
+                  className={`group transition-all duration-300 rounded-full ${
                     index === currentIndex
                       ? 'w-12 h-1 bg-gray-900'
-                      : 'w-8 h-1 bg-gray-300 hover:bg-gray-400'
+                      : 'w-8 h-1 bg-gray-300 hover:bg-gray-400 hover:w-10'
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />
@@ -259,7 +252,7 @@ export default function Testimonials() {
             {/* Next Button */}
             <button
               onClick={nextTestimonial}
-              className="w-12 h-12 border-2 border-gray-900 flex items-center justify-center hover:bg-gray-900 transition-all duration-200 group"
+              className="w-12 h-12 border-2 border-gray-900 flex items-center justify-center hover:bg-gray-900 transition-all duration-300 group hover:scale-110 active:scale-95"
               aria-label="Next testimonial"
             >
               <svg
