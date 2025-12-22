@@ -15,15 +15,15 @@ export default function Footer() {
   ];
 
   const pumpsByTechnology = [
-    { name: 'Positive displacement vane pumps with mechanical seal', href: '/pumps-by-technology/mechanical-seal-pumps' },
-    { name: 'Magnetic drive vane pumps', href: '/pumps-by-technology/magnetic-drive-pumps' },
+    { name: 'Positive displacement vane pumps with mechanical seal', href: '/pumps-by-technology/technology/mechanical-seal-pumps' },
+    { name: 'Magnetic drive vane pumps', href: '/pumps-by-technology/technology/magnetic-drive-pumps' },
   ];
 
   const accessories = [
-    { name: 'Couplings and adapters for pumps', href: '/accessories/couplings-adapters' },
-    { name: 'Anti-condensation shells for pumps', href: '/accessories/anti-condensation-shells' },
-    { name: 'External bypass for pumps', href: '/accessories/external-bypass' },
-    { name: 'Plastic spacers for pumps', href: '/accessories/plastic-spacers' },
+    { name: 'Couplings and adapters for pumps' },
+    { name: 'Anti-condensation shells for pumps' },
+    { name: 'External bypass for pumps' },
+    { name: 'Plastic spacers for pumps' },
   ];
 
   return (
@@ -38,27 +38,27 @@ export default function Footer() {
             <div className="space-y-4 text-sm text-gray-600">
               <div>
                 <p className="font-medium text-gray-900 mb-1">Address</p>
-                <p>Via Codis, 5/A</p>
-                <p>33080 Cusano di Zoppola (PN)</p>
+                <p>Shop no 1, Ground Floor, Dhanlaxmi Complex</p>
+                <p>Kewdawadi Main Road, Rajkot,Gujarat</p>
               </div>
               
-              <div>
+              {/* <div>
                 <p className="font-medium text-gray-900 mb-1">VAT & SDI</p>
                 <p>Vat IT01110930938</p>
                 <p>SDI T04ZHR3</p>
-              </div>
+              </div> */}
               
               <div>
                 <p className="font-medium text-gray-900 mb-1">Contact</p>
-                <p>Phone: <a href="tel:+390434574147" className="hover:text-gray-900 transition-colors">0434574147</a></p>
-                <p>Fax: 04341841304</p>
+                <p>Phone: <a href="tel:+9198259590600" className="hover:text-gray-900 transition-colors">98259590600</a></p>
+                {/* <p>Fax: 04341841304</p> */}
                 <p>
                   E-mail:{' '}
                   <a
-                    href="mailto:info@nuert.it"
+                    href="mailto:sales@nuert.it"
                     className="hover:text-gray-900 transition-colors"
                   >
-                    info@nuert.it
+                    sales@nuert.it
                   </a>
                 </p>
               </div>
@@ -112,7 +112,7 @@ export default function Footer() {
               {accessories.map((accessory, index) => (
                 <li key={index}>
                   <Link
-                    href={accessory.href}
+                    href={`/accessories/${accessory.name.toLowerCase().replace(/\s+/g, '-')}`}
                     className="text-sm text-gray-600 hover:text-gray-900 transition-colors duration-200 block"
                   >
                     {accessory.name}

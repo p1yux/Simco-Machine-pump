@@ -47,7 +47,7 @@ export default function NavBar() {
                   </span>
                 </div>
                 <span className="text-xl font-semibold text-gray-900 tracking-tight transition-all duration-300 group-hover:text-gray-600 group-hover:translate-x-1">
-                  SIMCO
+                  SIMCO SODA
                 </span>
               </Link>
             </div>
