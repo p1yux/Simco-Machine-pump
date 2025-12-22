@@ -1,10 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 export default function NavBar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -17,39 +16,10 @@ export default function NavBar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isMenuOpen]);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
   const middleLinks = [
     { href: '/pump-by-sector', label: 'PUMPS BY SECTOR' },
     { href: '/pumps-by-technology', label: 'PUMPS BY TECHNOLOGY' },
     { href: '/accessories', label: 'ACCESSORIES' },
-  ];
-
-  const hamburgerLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/about-us', label: 'About Us' },
-    { href: '/pumps-and-accessories', label: 'Pumps and accessories' },
-    { href: '/services', label: 'Services' },
-    { href: '/dealers', label: 'Dealers' },
-    { href: '/news-events', label: 'News & Events' },
-    { href: '/contact-us', label: 'Contact Us' },
   ];
 
   return (
@@ -101,30 +71,14 @@ export default function NavBar() {
               </div>
             </div>
 
-            {/* Right Side - Hamburger Menu */}
+            {/* Right Side - Contact button */}
             <div className="flex-shrink-0">
-              <button
-                onClick={toggleMenu}
-                className="relative w-10 h-10 flex flex-col items-center justify-center gap-1.5 focus:outline-none hover:bg-gray-50 rounded transition-all duration-300 hover:scale-110 active:scale-95"
-                aria-label="Toggle menu"
-                aria-expanded={isMenuOpen}
+              <Link
+                href="/#contact-section"
+                className="inline-flex items-center gap-2 px-4 py-2 border-2 border-gray-900 bg-gray-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-white hover:text-gray-900 transition-all duration-200"
               >
-                <span
-                  className={`block w-5 h-[2px] bg-gray-900 transition-all duration-200 ${
-                    isMenuOpen ? 'rotate-45 translate-y-1.5' : ''
-                  }`}
-                />
-                <span
-                  className={`block w-5 h-[2px] bg-gray-900 transition-opacity duration-200 ${
-                    isMenuOpen ? 'opacity-0' : ''
-                  }`}
-                />
-                <span
-                  className={`block w-5 h-[2px] bg-gray-900 transition-all duration-200 ${
-                    isMenuOpen ? '-rotate-45 -translate-y-1.5' : ''
-                  }`}
-                />
-              </button>
+                Contact Us
+              </Link>
             </div>
           </div>
         </div>
@@ -142,42 +96,16 @@ export default function NavBar() {
                   {link.label}
                 </Link>
               ))}
+              <Link
+                href="/#contact-section"
+                className="flex-shrink-0 px-4 py-2 text-xs font-medium text-gray-700 uppercase tracking-wider whitespace-nowrap border-b-2 border-transparent hover:border-gray-900 hover:text-gray-900 transition-all duration-200 hover:scale-105"
+              >
+                Contact Us
+              </Link>
             </div>
           </div>
         </div>
       </nav>
-
-      {/* Hamburger Menu Overlay */}
-      {isMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/20 z-40 top-20"
-          onClick={closeMenu}
-        />
-      )}
-
-      {/* Hamburger Menu Panel */}
-      <div
-        className={`fixed top-20 right-0 bottom-0 w-full max-w-md bg-white border-l border-gray-200 shadow-xl z-50 transform transition-transform duration-300 ease-out ${
-          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        <div className="h-full overflow-y-auto">
-          <div className="px-6 py-8">
-            <div className="space-y-1">
-              {hamburgerLinks.map((link, index) => (
-                <Link
-                  key={index}
-                  href={link.href}
-                  onClick={closeMenu}
-                  className="block px-4 py-3 text-base font-medium text-gray-700 border-l-4 border-transparent hover:border-gray-900 hover:bg-gray-50 hover:text-gray-900 transition-all duration-200 hover:translate-x-1"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
     </>
   );
 }

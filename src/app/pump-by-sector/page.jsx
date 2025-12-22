@@ -19,7 +19,15 @@ export default function PumpsBySectorPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Unique Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center bg-white overflow-hidden">
+      <section className="relative min-h-[70vh] flex items-center overflow-hidden bg-white">
+        {/* Background image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-80"
+          style={{ backgroundImage: "url('/sector/1.webp')" }}
+        />
+        {/* Soft overlay for readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/50 to-white/30" />
+
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
           <div className="max-w-4xl">
             {/* Animated Title */}

@@ -158,9 +158,9 @@ export default function Testimonials() {
                 </blockquote>
 
                 {/* Author Section */}
-                <div className="pt-8 border-t-2 border-gray-200">
+                {/* <div className="pt-8 border-t-2 border-gray-200">
                   <div className="flex items-center gap-4 mb-4">
-                    {/* Author Image */}
+                    
                     <div className="w-16 h-16 rounded-full border-2 border-gray-900 overflow-hidden bg-gray-100 shrink-0">
                       {currentTestimonial.authorImage ? (
                         <Image
@@ -188,7 +188,7 @@ export default function Testimonials() {
                     </div>
                   </div>
 
-                  {/* Company Logo/Name */}
+                
                   <div className="flex items-center gap-3">
                     {currentTestimonial.companyLogo ? (
                       <div className="w-24 h-12 relative">
@@ -205,7 +205,7 @@ export default function Testimonials() {
                       </div>
                     )}
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -273,7 +273,7 @@ export default function Testimonials() {
         </div>
 
         {/* Company Logos Strip (Optional) */}
-        <div className="mt-16 pt-16 border-t border-gray-200">
+        {/* <div className="mt-16 pt-16 border-t border-gray-200">
           <div
             className={`transition-all duration-700 ${
               isVisible ? 'opacity-100' : 'opacity-0'
@@ -307,7 +307,7 @@ export default function Testimonials() {
               ))}
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );

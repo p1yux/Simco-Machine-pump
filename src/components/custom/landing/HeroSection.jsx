@@ -73,7 +73,7 @@ export default function HeroSection() {
             <div className="inline-block mb-8">
               <div className="px-4 py-2 border border-gray-900 bg-white">
                 <span className="text-sm font-medium text-gray-900 uppercase tracking-wider">
-                  Since 1988
+                  Trusted by Industries
                 </span>
               </div>
             </div>
@@ -97,10 +97,10 @@ export default function HeroSection() {
             style={{ transitionDelay: '300ms' }}
           >
             <p>
-              We strive to excel on a daily basis by listening to and understanding our customers' needs.
+              We strive for excellence by understanding our customers and their evolving needs
             </p>
             <p>
-              We support companies as partners and suppliers of cutting-edge products, designed with innovative, customized technological solutions that respect both humans and the environment.
+              We collaborate with companies to deliver innovative, customized technological solutions that prioritize both people and the environment.
             </p>
           </div>
 

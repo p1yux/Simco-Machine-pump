@@ -30,6 +30,11 @@ export default function PumpCard({
     ? `${200 + index * 50}ms` 
     : `${200 + index * 100}ms`;
 
+  // Support multiple images: prefer first in images array, fall back to image
+  const mainImage = Array.isArray(pump.images) && pump.images.length > 0
+    ? pump.images[0]
+    : pump.image;
+
   return (
     <Link
       href={href}
@@ -37,13 +42,13 @@ export default function PumpCard({
       style={{ transitionDelay: animationDelay }}
     >
       {/* Image */}
-      {pump.image && (
-        <div className={`${variant === 'grid' ? 'mb-4 aspect-square' : 'mb-6 aspect-video'} bg-gray-100 relative overflow-hidden group-hover:opacity-90 transition-all duration-300 group-hover:scale-105`}>
+      {mainImage && (
+        <div className={`${variant === 'grid' ? 'mb-4 aspect-square' : 'mb-6 aspect-video'} relative overflow-hidden bg-gray-600`}>
           <Image
-            src={pump.image}
+            src={mainImage}
             alt={pump.name}
             fill
-            className="object-cover object-center transition-transform duration-300"
+            className="object-contain object-center transition-transform duration-300 bg-transparent"
             sizes={variant === 'grid' 
               ? "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
               : "(max-width: 1024px) 100vw, 50vw"

@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { pumpTechnologies } from '@/data/pumpData';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 import PumpCard from '@/components/ui/PumpCard';
 import SectionHeader from '@/components/ui/SectionHeader';
 import ContactSection from '@/components/custom/landing/ContactSection';
@@ -9,17 +11,40 @@ import ContactSection from '@/components/custom/landing/ContactSection';
 export default function PumpsByTechnologyPage() {
   const [isVisible, setIsVisible] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const [dynamicPumps, setDynamicPumps] = useState([]);
   const sectionRef = useRef(null);
 
   useEffect(() => {
     setIsMounted(true);
     setIsVisible(true);
+    loadDynamicPumps();
   }, []);
+
+  const loadDynamicPumps = async () => {
+    try {
+      const pumpsSnapshot = await getDocs(collection(db, 'pumps'));
+      const pumps = pumpsSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      setDynamicPumps(pumps);
+    } catch (err) {
+      console.error('Failed to load pumps:', err);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white">
       {/* Unique Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center bg-white overflow-hidden">
+      <section className="relative min-h-[70vh] flex items-center overflow-hidden bg-white">
+        {/* Background image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-80"
+          style={{ backgroundImage: "url('/tech/1.webp')" }}
+        />
+        {/* Soft overlay for readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/50 to-white/30" />
+
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
           <div className="max-w-4xl">
             {/* Animated Title */}
@@ -91,16 +116,33 @@ export default function PumpsByTechnologyPage() {
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Static Technology Pumps */}
             {pumpTechnologies.map((technology, index) => (
               <PumpCard
                 key={technology.id}
                 pump={technology}
-                href={`/pumps-by-technology/${technology.slug}`}
+                href={`/pumps-by-technology/technology/${technology.slug}`}
                 variant="large"
                 index={index}
                 isVisible={isMounted && isVisible}
               />
             ))}
+            
+            {/* Dynamic Pumps from Firestore */}
+            {/* {dynamicPumps.map((pump, index) => (
+              <PumpCard
+                key={pump.id}
+                pump={{
+                  ...pump,
+                  name: pump.name || pump.title,
+                  description: pump.about,
+                }}
+                href={`/pumps-by-technology/${pump.id}`}
+                variant="large"
+                index={pumpTechnologies.length + index}
+                isVisible={isMounted && isVisible}
+              />
+            ))} */}
           </div>
         </div>
       </section>

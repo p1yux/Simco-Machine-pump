@@ -1,11 +1,24 @@
-'use client';
+ 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import Link from 'next/link';
+import { collection, addDoc, getDocs } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 
 export default function ContactSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
+
+  const [fullName, setFullName] = useState('');
+  const [company, setCompany] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [request, setRequest] = useState('');
+  const [pumps, setPumps] = useState([]);
+  const [accessories, setAccessories] = useState([]);
+  const [selectedItems, setSelectedItems] = useState([]); // store "pump:<id>" or "accessory:<id>"
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -30,8 +43,89 @@ export default function ContactSection() {
     };
   }, []);
 
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const pumpsSnap = await getDocs(collection(db, 'pumps'));
+        const pumpsData = pumpsSnap.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setPumps(pumpsData);
+
+        const accSnap = await getDocs(collection(db, 'accessories'));
+        const accData = accSnap.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setAccessories(accData);
+      } catch (err) {
+        console.error('Failed to load form options:', err);
+      }
+    };
+
+    loadData();
+  }, []);
+
+  const handleSelectionChange = (e) => {
+    const options = Array.from(e.target.selectedOptions || []);
+    const values = options.map((opt) => opt.value);
+    setSelectedItems(values);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+
+    if (!fullName || !email || !request) {
+      setError('Please fill in Full Name, Email and Request.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const selectedPumpIds = selectedItems
+        .filter((v) => v.startsWith('pump:'))
+        .map((v) => v.replace('pump:', ''));
+      const selectedAccessoryIds = selectedItems
+        .filter((v) => v.startsWith('accessory:'))
+        .map((v) => v.replace('accessory:', ''));
+
+      const selectedPumpDetails = pumps.filter((p) => selectedPumpIds.includes(p.id));
+      const selectedAccessoryDetails = accessories.filter((a) => selectedAccessoryIds.includes(a.id));
+
+      await addDoc(collection(db, 'requests'), {
+        fullName: fullName.trim(),
+        company: company.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        request: request.trim(),
+        pumpIds: selectedPumpDetails.map((p) => p.id),
+        pumpNames: selectedPumpDetails.map((p) => p.name || p.title || '(Unnamed pump)'),
+        accessoryIds: selectedAccessoryDetails.map((a) => a.id),
+        accessoryNames: selectedAccessoryDetails.map((a) => a.name || a.title || '(Accessory)'),
+        createdAt: new Date(),
+      });
+
+      setSuccess('Your request has been submitted. We will contact you soon.');
+      setFullName('');
+      setCompany('');
+      setPhone('');
+      setEmail('');
+      setRequest('');
+      setSelectedItems([]);
+    } catch (err) {
+      console.error('Failed to submit request:', err);
+      setError('Failed to submit your request. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <section
+      id="contact-section"
       ref={sectionRef}
       className="relative py-24 md:py-32 bg-white"
     >
@@ -53,84 +147,173 @@ export default function ContactSection() {
               <div className="w-16 h-px bg-gray-900 mb-8" />
               
               <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-10 max-w-xl">
-                In addition to the pumps available in the catalog, we create customized solutions designed to meet your needs. Contact us for more information.
+                In addition to the pumps available in the catalog, we create customized solutions designed to meet your needs. Tell us more about your application and we will suggest the most suitable pumps.
               </p>
-
-              <Link
-                href="/contact-us"
-                className="group inline-flex items-center gap-4 px-8 py-4 border-2 border-gray-900 bg-white text-gray-900 font-semibold hover:bg-gray-900 hover:text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
-              >
-                <span>Contact Us</span>
-                <svg
-                  className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-200"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
-              </Link>
             </div>
           </div>
 
-          {/* Right Side - Visual Element */}
-          <div className="relative bg-gray-50 border-l-2 border-gray-900 min-h-[400px] lg:min-h-[600px]">
+          {/* Right Side - Contact Form */}
+          <div className="bg-gray-50 border-l-2 border-gray-900 min-h-[400px] lg:min-h-[600px]">
             <div
-              className={`absolute inset-0 transition-all duration-700 ${
-                isVisible ? 'opacity-100' : 'opacity-0'
+              className={`h-full w-full p-8 md:p-10 lg:p-12 transition-all duration-700 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={{ transitionDelay: '200ms' }}
             >
-              {/* Decorative Elements */}
-              <div className="absolute top-12 right-12 w-32 h-32 border-2 border-gray-900" />
-              <div className="absolute bottom-12 left-12 w-24 h-24 border-2 border-gray-900" />
-              
-              {/* Center Content */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="w-20 h-20 border-2 border-gray-900 flex items-center justify-center mx-auto mb-6">
-                    <svg
-                      className="w-10 h-10 text-gray-900"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1.5}
-                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                      />
-                    </svg>
+              <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                Get Your Quote
+              </h3>
+              <p className="text-sm text-gray-600 mb-6">
+                Fill in the form and select the pumps you are interested in. Our team will contact you as soon as possible.
+              </p>
+
+              {error && (
+                <div className="mb-4 p-3 border-2 border-red-200 bg-red-50 text-sm text-red-800">
+                  {error}
+                </div>
+              )}
+              {success && (
+                <div className="mb-4 p-3 border-2 border-green-200 bg-green-50 text-sm text-green-800">
+                  {success}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
+                    />
                   </div>
-                  
-                  <div className="space-y-4 max-w-xs mx-auto">
-                    <div className="flex items-center justify-center gap-3">
-                      <div className="w-2 h-2 bg-gray-900" />
-                      <span className="text-sm font-medium text-gray-700 uppercase tracking-wider">
-                        Custom Solutions
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-center gap-3">
-                      <div className="w-2 h-2 bg-gray-900" />
-                      <span className="text-sm font-medium text-gray-700 uppercase tracking-wider">
-                        Expert Consultation
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-center gap-3">
-                      <div className="w-2 h-2 bg-gray-900" />
-                      <span className="text-sm font-medium text-gray-700 uppercase tracking-wider">
-                        Quick Response
-                      </span>
-                    </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
+                      Company
+                    </label>
+                    <input
+                      type="text"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
+                    />
                   </div>
                 </div>
-              </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
+                      Phone
+                    </label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
+                      Email *
+                    </label>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {/* Pump / Accessory Selection */}
+                <div>
+                  <label className="block text-xs font-medium text-gray-900 mb-2 uppercase tracking-wider">
+                    Select pumps or accessories (optional, multiple)
+                  </label>
+                  <div className="border-2 border-gray-200 bg-white p-3 max-h-52 overflow-y-auto">
+                    <p className="text-[11px] font-semibold uppercase text-gray-500 mb-2">Pumps</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-3">
+                      {pumps.map((pump) => (
+                        <label
+                          key={pump.id}
+                          className="flex items-center gap-2 text-xs text-gray-800 cursor-pointer"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={selectedItems.includes(`pump:${pump.id}`)}
+                            onChange={(e) => {
+                              const value = `pump:${pump.id}`;
+                              if (e.target.checked) {
+                                setSelectedItems((prev) => [...prev, value]);
+                              } else {
+                                setSelectedItems((prev) => prev.filter((v) => v !== value));
+                              }
+                            }}
+                            className="w-4 h-4 border-2 border-gray-900 text-gray-900 focus:ring-gray-900"
+                          />
+                          <span>{pump.name || pump.title || 'Unnamed pump'}</span>
+                        </label>
+                      ))}
+                    </div>
+
+                    <p className="text-[11px] font-semibold uppercase text-gray-500 mb-2">Accessories</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {accessories.map((acc) => (
+                        <label
+                          key={acc.id}
+                          className="flex items-center gap-2 text-xs text-gray-800 cursor-pointer"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={selectedItems.includes(`accessory:${acc.id}`)}
+                            onChange={(e) => {
+                              const value = `accessory:${acc.id}`;
+                              if (e.target.checked) {
+                                setSelectedItems((prev) => [...prev, value]);
+                              } else {
+                                setSelectedItems((prev) => prev.filter((v) => v !== value));
+                              }
+                            }}
+                            className="w-4 h-4 border-2 border-gray-900 text-gray-900 focus:ring-gray-900"
+                          />
+                          <span>{acc.name || acc.title || 'Accessory'}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="mt-2 text-xs text-gray-500">
+                    Select any items that apply. You can also leave this empty and just describe your request.
+                  </p>
+                </div>
+
+                {/* Request text */}
+                <div>
+                  <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
+                    Request / Application details *
+                  </label>
+                  <textarea
+                    value={request}
+                    onChange={(e) => setRequest(e.target.value)}
+                    rows={4}
+                    className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors resize-none"
+                    placeholder="Describe your application, operating conditions and any specific requirements..."
+                  />
+                </div>
+
+                <div className="pt-2 flex justify-end">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="px-6 py-3 border-2 border-gray-900 bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {submitting ? 'Sending...' : 'Submit Request'}
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>

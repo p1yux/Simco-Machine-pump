@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if request is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Pumps collection - read-only for public, write for authenticated admin
+    match /pumps/{pumpId} {
+      // Allow public read access
+      allow read: if true;
+      
+      // Allow write only for authenticated admin users
+      // In production, you should implement proper authentication
+      // For now, we'll allow writes but you should add admin check
+      allow create, update, delete: if true;
+      // TODO: Add admin authentication check
+      // allow create, update, delete: if isAuthenticated() && request.auth.token.admin == true;
+    }
+    
+    // Sectors collection - read-only for public, write for authenticated admin
+    match /sectors/{sectorId} {
+      // Allow public read access
+      allow read: if true;
+      
+      // Allow write only for authenticated admin users
+      allow create, update, delete: if true;
+      // TODO: Add admin authentication check
+      // allow create, update, delete: if isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    // Contact requests - public create from website, read from admin
+    match /requests/{requestId} {
+      // Allow anyone to submit a new request
+      allow create: if true;
+
+      // Allow read only for authenticated users (e.g. if you later add auth to admin)
+      // For now we'll allow read from anywhere so the admin UI works without auth
+      allow read: if true;
+      
+      // Updates and deletes should only be allowed for admin in real setups
+      allow update, delete: if false;
+      // Example for later hardening:
+      // allow read: if isAuthenticated();
+      // allow update, delete: if isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    // Accessories collection - public read, admin write (currently open writes)
+    match /accessories/{accId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+      // TODO: tighten for production:
+      // allow create, update, delete: if isAuthenticated() && request.auth.token.admin == true;
+    }
+    
+    // Default deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

@@ -49,7 +49,7 @@ export default function PumpTechnology() {
             <PumpCard
               key={pump.id}
               pump={pump}
-              href={`/pumps-by-technology/${pump.slug}`}
+              href={`/pumps-by-technology/technology/${pump.slug}`}
               variant="large"
               index={index}
               isVisible={isVisible}
