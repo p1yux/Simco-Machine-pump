@@ -32,7 +32,10 @@ export default function HeroSection() {
         {/* Background Image - Replace with actual pump image */}
         <div className="absolute inset-0 bg-gray-100">
           {/* Auto-scrolling image carousel */}
-          <div className="absolute inset-0 overflow-hidden z-0">
+          <div
+            className="absolute inset-0 overflow-hidden z-0 will-change-transform"
+            // data-parallax="0.06"
+          >
             <div className="relative h-full w-full">
               {images.map((image, index) => (
                 <div

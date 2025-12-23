@@ -34,7 +34,7 @@ export default function Testimonials() {
   const testimonials = [
     {
       id: 1,
-      quote: "SIMCO's volumetric vane pumps have been instrumental in our coffee production line. The reliability and precision of their mechanical seal pumps ensure consistent quality in every batch.",
+      quote: "Nuert's volumetric vane pumps have been instrumental in our coffee production line. The reliability and precision of their mechanical seal pumps ensure consistent quality in every batch.",
       author: "Michael Chen",
       position: "Production Manager",
       company: "Premium Coffee Solutions",
@@ -43,7 +43,7 @@ export default function Testimonials() {
     },
     {
       id: 2,
-      quote: "We've been using SIMCO pumps in our water purification systems for over 5 years. The magnetic drive technology eliminates leakage concerns completely.",
+      quote: "We've been using Nuert pumps in our water purification systems for over 5 years. The magnetic drive technology eliminates leakage concerns completely.",
       author: "Sarah Johnson",
       position: "Engineering Director",
       company: "AquaPure Technologies",
@@ -52,7 +52,7 @@ export default function Testimonials() {
     },
     {
       id: 3,
-      quote: "The chemical mixture pumps from SIMCO have exceeded our expectations. Their robust design handles our demanding industrial applications perfectly.",
+      quote: "The chemical mixture pumps from Nuert have exceeded our expectations. Their robust design handles our demanding industrial applications perfectly.",
       author: "David Rodriguez",
       position: "Operations Lead",
       company: "Advanced Chemical Processing",

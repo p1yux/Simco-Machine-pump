@@ -58,11 +58,11 @@ export default function NavBar() {
                     sizes="96px"
                     priority
                   />
-                  {!showNewLogo && (
+                  {/* {!showNewLogo && (
                     <span className="absolute left-2 bottom-2 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide bg-black/70 text-white rounded">
                       Old
                     </span>
-                  )}
+                  )} */}
                   <Image
                     src="/logo/logo.svg"
                     alt="New logo"

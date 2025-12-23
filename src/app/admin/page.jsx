@@ -6,7 +6,7 @@ import AdminLayout from '@/components/custom/admin/AdminLayout';
 import AddPumpForm from '@/components/custom/admin/AddPumpForm';
 import PumpList from '@/components/custom/admin/PumpList';
 
-const ADMIN_PASSWORD = 'simco2026'; // Hardcoded password
+const ADMIN_PASSWORD = 'nuert2026'; // Hardcoded password
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

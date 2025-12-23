@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import AdminLayout from '@/components/custom/admin/AdminLayout';
 import SectorManagement from '@/components/custom/admin/SectorManagement';
 
-const ADMIN_PASSWORD = 'simco2024'; // Hardcoded password
+const ADMIN_PASSWORD = 'nuert2024'; // Hardcoded password
 
 export default function AdminSectorsPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import AdminLayout from '@/components/custom/admin/AdminLayout';
 import RequestsList from '@/components/custom/admin/RequestsList';
 
-const ADMIN_PASSWORD = 'simco2026'; // Same as other admin pages
+const ADMIN_PASSWORD = 'nuert2026'; // Same as other admin pages
 
 export default function AdminRequestsPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

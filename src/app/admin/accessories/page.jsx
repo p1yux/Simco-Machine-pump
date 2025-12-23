@@ -5,7 +5,7 @@ import AdminLayout from '@/components/custom/admin/AdminLayout';
 import AddAccessoryForm from '@/components/custom/admin/AddAccessoryForm';
 import AccessoriesList from '@/components/custom/admin/AccessoriesList';
 
-const ADMIN_PASSWORD = 'simco2026';
+const ADMIN_PASSWORD = 'nuert2026';
 
 export default function AdminAccessoriesPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
