@@ -1,4 +1,5 @@
 import HeroSection from "@/components/custom/landing/HeroSection";
+import AboutUs from "@/components/custom/landing/AboutUs";
 import ApplicationSector from "@/components/custom/landing/ApplicationSector";
 import PumpTechnology from "@/components/custom/landing/PumpTechnology";
 import QualityFeatures from "@/components/custom/landing/QualityFeatures";
@@ -11,6 +12,7 @@ export default function Home(){
         <div>
             <HeroSection />
             <ApplicationSector />
+            <AboutUs />
             <PumpTechnology />
             {/* <QualityFeatures /> */}
             <Testimonials />

@@ -76,7 +76,7 @@ export default function Testimonials() {
       ref={sectionRef}
       className="relative py-20 md:py-32 bg-gray-50"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl text-center mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-16 md:mb-20">
           <div
@@ -84,12 +84,12 @@ export default function Testimonials() {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-3 leading-tight tracking-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-medium text-gray-900 mb-3 leading-tight tracking-tight">
               Trusted by industry
               <br />
               <span className="text-gray-600">leaders worldwide</span>
             </h2>
-            <div className="mt-6 w-16 h-px bg-gray-900" />
+            <div className="mt-6 w-16 h-px bg-gray-900 mx-auto" />
           </div>
         </div>
 

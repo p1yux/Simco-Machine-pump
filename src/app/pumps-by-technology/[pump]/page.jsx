@@ -223,7 +223,7 @@ export default function PumpDetailPage() {
       </section>
 
       {/* Details Section */}
-      <section className="py-20 md:py-32 bg-white">
+      <section className="py-20 md:py-32 bg-gray-600">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Sectors */}
@@ -231,7 +231,7 @@ export default function PumpDetailPage() {
               <div className={`transition-all duration-700 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`} style={{ transitionDelay: '300ms' }}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6 uppercase tracking-tight">
+                <h3 className="text-2xl font-medium text-white mb-6 uppercase tracking-tight">
                   Application Sectors
                 </h3>
                 <div className="space-y-3">
@@ -240,7 +240,7 @@ export default function PumpDetailPage() {
                       key={index}
                       className="px-6 py-4 border-2 border-gray-200 hover:border-gray-900 transition-colors"
                     >
-                      <span className="text-base font-medium text-gray-900">
+                      <span className="text-base font-medium text-white">
                         {sector.charAt(0).toUpperCase() + sector.slice(1)}
                       </span>
                     </div>
@@ -254,7 +254,7 @@ export default function PumpDetailPage() {
               <div className={`transition-all duration-700 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`} style={{ transitionDelay: '400ms' }}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6 uppercase tracking-tight">
+                <h3 className="text-2xl font-medium text-white mb-6 uppercase tracking-tight">
                   Flow Rates
                 </h3>
                 <div className="space-y-3">
@@ -263,7 +263,7 @@ export default function PumpDetailPage() {
                       key={index}
                       className="px-6 py-4 border-2 border-gray-200 hover:border-gray-900 transition-colors"
                     >
-                      <span className="text-base font-medium text-gray-900">
+                      <span className="text-base font-medium text-white">
                         {rate}L/h
                       </span>
                     </div>

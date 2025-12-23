@@ -43,7 +43,7 @@ export default function PumpsByTechnologyPage() {
           style={{ backgroundImage: "url('/tech/1.webp')" }}
         />
         {/* Soft overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/50 to-white/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
           <div className="max-w-4xl">
@@ -64,7 +64,7 @@ export default function PumpsByTechnologyPage() {
             </div>
 
             <h1
-                className={`text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 mb-2 leading-[0.9] tracking-tight transition-all duration-1000 ${
+                className={`text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-2 leading-[0.9] tracking-tight transition-all duration-1000 ${
                 isMounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
               style={{ transitionDelay: '400ms' }}
@@ -83,11 +83,8 @@ export default function PumpsByTechnologyPage() {
               }`}
               style={{ transitionDelay: '500ms' }}
             >
-              <p className="text-xl md:text-2xl font-semibold text-gray-900 mb-4 leading-relaxed">
-                Pumps with magnetic drive or mechanical seal
-              </p>
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-6">
-                High performance and reliability that live up to expectations.
+              <p className="text-lg md:text-xl text-white leading-relaxed mb-6">
+                Volumetric vane pumps operate through a rotating shaft and eccentrically positioned vanes, producing continuous volume changes that ensure a smooth, constant thrust of the fluid. This process delivers stable, pressurized flow designed to satisfy a wide range of industrial demands
               </p>
             </div>
 
@@ -113,6 +110,9 @@ export default function PumpsByTechnologyPage() {
             title="Select Your Technology"
             variant="minimal"
             isVisible={isMounted && isVisible}
+            textClass="text-gray-900 text-center font-medium mx-auto"
+            subtitleClass="text-center mx-auto"
+            accentClass="bg-gray-900 mx-auto"
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

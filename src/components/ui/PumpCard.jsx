@@ -18,7 +18,7 @@ export default function PumpCard({
   index = 0,
   isVisible = true 
 }) {
-  const baseClasses = "group relative bg-white border border-gray-200 transition-all duration-300 hover:border-gray-900 hover:shadow-xl hover:-translate-y-1";
+  const baseClasses = "group relative bg-gray-600 border border-white transition-all duration-300 hover:border-white hover:shadow-xl hover:-translate-y-1";
   const variantClasses = variant === 'grid' 
     ? "p-6" 
     : "p-8 md:p-10";
@@ -60,17 +60,17 @@ export default function PumpCard({
       {/* Content */}
       <div className={variant === 'grid' ? 'space-y-2' : 'space-y-4'}>
         {pump.category && (
-          <div className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <div className="text-xs font-medium text-white uppercase tracking-wider">
             {pump.category}
           </div>
         )}
         
-        <h3 className={`${variant === 'grid' ? 'text-lg' : 'text-2xl md:text-3xl'} font-semibold text-gray-900 group-hover:text-gray-700 transition-colors`}>
+        <h3 className={`${variant === 'grid' ? 'text-md' : 'text-xl md:text-2xl'} font-medium text-gray-300 uppercase transition-colors`}>
           {pump.name || pump.title}
         </h3>
 
         {pump.feature && (
-          <div className="inline-block px-4 py-2 border-2 border-gray-900 bg-white group-hover:bg-gray-900 transition-colors duration-300">
+          <div className="inline-block px-4 py-2 border-2 border-white bg-white group-hover:bg-gray-900 transition-colors duration-300">
             <span className="text-sm font-bold text-gray-900 uppercase tracking-wide group-hover:text-white transition-colors duration-300">
               with {pump.feature}
             </span>
@@ -78,18 +78,18 @@ export default function PumpCard({
         )}
 
         {pump.description && (
-          <p className={`${variant === 'grid' ? 'text-sm' : 'text-base'} text-gray-600 ${variant === 'grid' ? 'line-clamp-2' : 'leading-relaxed'}`}>
+          <p className={`${variant === 'grid' ? 'text-sm' : 'text-base'} text-gray-50 ${variant === 'grid' ? 'line-clamp-2' : 'leading-relaxed'}`}>
             {pump.description}
           </p>
         )}
 
         {variant === 'large' && (
-          <div className="pt-4 flex items-center justify-between border-t border-gray-200">
-            <span className="text-sm font-medium text-gray-600 uppercase tracking-wider">
+          <div className="pt-4 flex items-center justify-between border-t border-white">
+            <span className="text-sm font-medium text-white uppercase tracking-wider">
               Learn More
             </span>
             <svg
-              className="w-5 h-5 text-gray-900 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              className="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -106,7 +106,7 @@ export default function PumpCard({
       </div>
 
       {/* Hover indicator */}
-      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
     </Link>
   );
 }

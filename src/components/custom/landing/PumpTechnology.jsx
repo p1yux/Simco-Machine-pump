@@ -35,13 +35,16 @@ export default function PumpTechnology() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 md:py-28 bg-gray-50"
+      className="relative py-20 md:py-28 bg-gray-600"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeader
-          title="Find your ideal rotary pump"
+          title="Choose the perfect rotary pump"
           subtitle="Based on technology"
           isVisible={isVisible}
+          textClass="text-white"
+          subtitleClass="text-white/80"
+          accentClass="bg-white"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

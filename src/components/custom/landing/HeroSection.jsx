@@ -8,8 +8,9 @@ export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const images = [
-    '/_89x0009.webp',
-    '/slider-01.webp',
+    '/hero1.jpg',
+    '/hero2.jpg',
+    '/hero3.jpg',
   ];
 
   useEffect(() => {
@@ -31,7 +32,7 @@ export default function HeroSection() {
         {/* Background Image - Replace with actual pump image */}
         <div className="absolute inset-0 bg-gray-100">
           {/* Auto-scrolling image carousel */}
-          <div className="absolute right-0 top-0 bottom-0 w-full lg:w-1/2 overflow-hidden z-0">
+          <div className="absolute inset-0 overflow-hidden z-0">
             <div className="relative h-full w-full">
               {images.map((image, index) => (
                 <div
@@ -48,7 +49,7 @@ export default function HeroSection() {
                     fill
                     className="object-cover object-center"
                     priority={index === 0}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="100vw"
                     quality={90}
                   />
                   <div className="absolute inset-0 bg-gradient-to-l" />
@@ -58,7 +59,7 @@ export default function HeroSection() {
           </div>
           
           {/* Gradient overlay for text readability - only on left side */}
-          <div className="absolute left-0 top-0 bottom-0 w-full lg:w-1/2 bg-gradient-to-r from-white via-white/90 to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-full bg-gradient-to-r from-black/90 via-black/40 to-transparent z-10 pointer-events-none" />
         </div>
       </div>
 
@@ -80,25 +81,25 @@ export default function HeroSection() {
           </div>
 
           <h1
-            className={`text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-[1.1] tracking-tight transition-all duration-700 ${
+            className={`text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-6 leading-[1.1] tracking-tight transition-all duration-700 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
             style={{ transitionDelay: '200ms' }}
           >
-            Volumetric
+            High-Performance
             <br />
-            Vane Pumps
+            Rotary Pumps
           </h1>
 
           <div
-            className={`space-y-4 text-lg md:text-xl text-gray-600 leading-relaxed max-w-xl transition-all duration-700 ${
+            className={`space-y-4 text-lg md:text-xl text-white leading-relaxed max-w-xl transition-all duration-700 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
             style={{ transitionDelay: '300ms' }}
           >
-            <p>
+            {/* <p>
               We strive for excellence by understanding our customers and their evolving needs
-            </p>
+            </p> */}
             <p>
               We collaborate with companies to deliver innovative, customized technological solutions that prioritize both people and the environment.
             </p>

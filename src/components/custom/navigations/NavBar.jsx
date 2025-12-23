@@ -2,18 +2,24 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function NavBar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const [showNewLogo, setShowNewLogo] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
+    const timer = setTimeout(() => setShowNewLogo(true), 1400);
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 5);
     };
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(timer);
+    };
   }, []);
 
   const middleLinks = [
@@ -39,16 +45,35 @@ export default function NavBar() {
             <div className="flex-shrink-0">
               <Link
                 href="/"
-                className="flex items-center gap-3 group"
+                className="flex items-center gap-4 group"
               >
-                <div className="w-11 h-11 border-2 border-gray-900 flex items-center justify-center transition-all duration-300 group-hover:bg-gray-900 group-hover:scale-110 group-hover:rotate-3">
-                  <span className="text-gray-900 font-bold text-lg tracking-tight transition-colors duration-300 group-hover:text-white">
-                    S
-                  </span>
+                <div className="relative w-32 h-32 rounded-md overflow-hidden transition-all duration-300 ">
+                  <Image
+                    src="/logo/old.png"
+                    alt="Old logo"
+                    fill
+                    className={`object-contain p-1 transition-opacity duration-700 ${
+                      showNewLogo ? 'opacity-0' : 'opacity-100'
+                    }`}
+                    sizes="96px"
+                    priority
+                  />
+                  {!showNewLogo && (
+                    <span className="absolute left-2 bottom-2 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide bg-black/70 text-white rounded">
+                      Old
+                    </span>
+                  )}
+                  <Image
+                    src="/logo/logo.svg"
+                    alt="New logo"
+                    fill
+                    className={`object-contain p-1 transition-opacity duration-700 ${
+                      showNewLogo ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    sizes="96px"
+                    priority
+                  />
                 </div>
-                <span className="text-xl font-semibold text-gray-900 tracking-tight transition-all duration-300 group-hover:text-gray-600 group-hover:translate-x-1">
-                  SIMCO SODA
-                </span>
               </Link>
             </div>
 

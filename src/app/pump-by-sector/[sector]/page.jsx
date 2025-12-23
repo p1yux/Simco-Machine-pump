@@ -117,10 +117,10 @@ export default function SectorDetailPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero / Sector Intro */}
-      <section className="relative min-h-[60vh] flex items-center bg-white overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
+      <section className="relative min-h-[60vh] flex items-center bg-gray-600 overflow-hidden">
+        <div className="relative text-center mx-auto z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
           <div
-            className={`max-w-3xl transition-all duration-700 ${
+            className={`max-w-4xl text-center mx-auto transition-all duration-700 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
@@ -132,17 +132,17 @@ export default function SectorDetailPage() {
               </div>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 leading-tight tracking-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-white mb-4 leading-tight tracking-tight">
               {sector.title || sector.slug}
             </h1>
 
             {sector.about && (
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-6">
+              <p className="text-lg md:text-xl text-white/60 leading-relaxed mb-6">
                 {sector.about}
               </p>
             )}
 
-            <div className="w-16 h-px bg-gray-900" />
+            <div className="w-16 h-px bg-white mx-auto" />
           </div>
         </div>
       </section>
@@ -154,6 +154,9 @@ export default function SectorDetailPage() {
             title="Pumps for this sector"
             variant="minimal"
             isVisible={isVisible}
+            textClass="text-gray-900 text-center font-medium mx-auto"
+            subtitleClass="text-center mx-auto"
+            accentClass="bg-gray-900 mx-auto"
           />
 
           {pumps.length === 0 ? (
@@ -236,7 +239,7 @@ export default function SectorDetailPage() {
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="text-3xl md:text-4xl font-medium text-gray-900 mb-4">
                 Applications
               </h2>
               <div className="w-16 h-px bg-gray-900 mb-6" />

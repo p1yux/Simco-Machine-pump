@@ -6,7 +6,7 @@ export const pumpTypes = [
     slug: 'coffee-machine-pumps',
     category: 'Beverage',
     description: 'Precision pumps for commercial and industrial coffee systems',
-    image: '/macchine-caffe.webp'
+    image: '/coffee1.jpg'
   },
   { 
     id: 2, 
@@ -14,7 +14,7 @@ export const pumpTypes = [
     slug: 'food-liquids-pumps',
     category: 'Food Processing',
     description: 'Hygienic solutions for food-grade liquid handling',
-    image: '/pompe-per-liquidi-alimentari.webp'
+    image: '/food.jpg'
   },
   { 
     id: 3, 
@@ -22,7 +22,7 @@ export const pumpTypes = [
     slug: 'nebulizer-pumps',
     category: 'Medical',
     description: 'Reliable pumps for medical nebulization systems',
-    image: '/pompe-per-macchine-nebulizzatrici-light.webp'
+    image: '/nebulizer.jpg'
   },
   { 
     id: 4, 
@@ -30,7 +30,7 @@ export const pumpTypes = [
     slug: 'water-purification-pumps',
     category: 'Water Treatment',
     description: 'Efficient pumps for water filtration and purification',
-    image: '/pompe-depurazione-acqua.webp'
+    image: '/water.jpg'
   },
   { 
     id: 5, 
@@ -38,7 +38,7 @@ export const pumpTypes = [
     slug: 'chemical-mixture-pumps',
     category: 'Industrial',
     description: 'Robust pumps for chemical processing applications',
-    image: '/pompe-miscele-chimiche.webp'
+    image: '/chemical.jpg'
   },
   { 
     id: 6, 
@@ -46,7 +46,7 @@ export const pumpTypes = [
     slug: 'steam-generators-pumps',
     category: 'Energy',
     description: 'High-performance pumps for steam generation systems',
-    image: '/pompe-generatori-vapore.webp'
+    image: '/steam.jpg'
   },
   { 
     id: 7, 
@@ -54,7 +54,7 @@ export const pumpTypes = [
     slug: 'cooling-circuits-pumps',
     category: 'HVAC',
     description: 'Efficient circulation pumps for cooling systems',
-    image: '/pompe-per-circuiti-raffreddamento.webp'
+    image: '/coolingcr.jpg'
   },
   { 
     id: 8, 
@@ -62,7 +62,7 @@ export const pumpTypes = [
     slug: 'car-wash-systems-pumps',
     category: 'Automotive',
     description: 'Durable pumps for commercial car wash operations',
-    image: '/pompe-impianti-lavaggio.webp'
+    image: '/carwash.jpg'
   },
 ];
 

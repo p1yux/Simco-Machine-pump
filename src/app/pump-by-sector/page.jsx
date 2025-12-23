@@ -26,7 +26,7 @@ export default function PumpsBySectorPage() {
           style={{ backgroundImage: "url('/sector/1.webp')" }}
         />
         {/* Soft overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/50 to-white/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
           <div className="max-w-4xl">
@@ -47,7 +47,7 @@ export default function PumpsBySectorPage() {
             </div>
 
             <h1
-              className={`text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 mb-2 leading-[0.9] tracking-tight transition-all duration-1000 ${
+              className={`text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-2 leading-[0.9] tracking-tight transition-all duration-1000 ${
                 isMounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
               style={{ transitionDelay: '400ms' }}
@@ -72,8 +72,8 @@ export default function PumpsBySectorPage() {
               }`}
               style={{ transitionDelay: '600ms' }}
             >
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-4">
-                Discover our comprehensive range of volumetric vane pumps designed for specific industrial applications. Each solution is engineered to meet the unique demands of your sector.
+              <p className="text-lg md:text-xl text-white leading-relaxed mb-4">
+                Explore our full portfolio of volumetric vane pumps, precisely engineered to serve diverse industrial applications. Each solution is tailored to meet the specific requirements of your industry.
               </p>
             </div>
 
@@ -88,19 +88,6 @@ export default function PumpsBySectorPage() {
             </div>
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <div
-          className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-all duration-1000 ${
-            isMounted && isVisible ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ transitionDelay: '1000ms' }}
-        >
-          <div className="flex flex-col items-center gap-2">
-            {/* <span className="text-xs text-gray-500 uppercase tracking-wider">Scroll</span> */}
-            
-          </div>
-        </div>
       </section>
 
       {/* Pumps Grid Section */}
@@ -110,6 +97,9 @@ export default function PumpsBySectorPage() {
             title="Select Your Sector"
             variant="minimal"
             isVisible={isMounted && isVisible}
+            textClass="text-gray-900 text-center font-medium mx-auto"
+            subtitleClass="text-center mx-auto"
+            accentClass="bg-gray-900 mx-auto"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

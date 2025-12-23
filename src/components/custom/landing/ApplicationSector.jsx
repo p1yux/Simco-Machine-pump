@@ -39,7 +39,7 @@ export default function ApplicationSector() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeader
-          title="Find the ideal rotary pump for your"
+          title="Identify the right rotary pump for your"
           subtitle="Application sector"
           isVisible={isVisible}
         />

@@ -79,7 +79,7 @@ export default function AccessoriesPage() {
           style={{ backgroundImage: "url('/accessori/1.webp')" }}
         />
         {/* Overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/50 to-white/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-24 lg:py-32">
           <div className="max-w-3xl">
@@ -92,17 +92,13 @@ export default function AccessoriesPage() {
               </div>
             </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-[1.1] tracking-tight">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-6 leading-[1.1] tracking-tight">
               Accessories
             </h1>
 
-            <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-4">
-              Accessories for volumetric vane pumps
-            </h2>
+            <div className="w-16 h-px bg-white mb-8" />
 
-            <div className="w-16 h-px bg-gray-900 mb-8" />
-
-            <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-8 max-w-3xl">
+            <p className="text-lg md:text-xl text-white leading-relaxed mb-8 max-w-3xl">
               Discover the accessories we produce for our pumps. In addition to providing a wide range of complete electric pumps, we have developed a series of accessories to complete and improve the performance of our products.
             </p>
           </div>
