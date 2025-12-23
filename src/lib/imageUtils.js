@@ -66,11 +66,19 @@ export async function firebaseImageToBase64(storagePath) {
       storagePath: storagePath
     });
     
-    // Check if it's a permission error
+    // Provide specific error messages for common issues
     if (error.code === 'storage/unauthorized') {
-      console.error('Firebase Storage permission denied. Check Firebase Storage rules.');
+      console.error('Firebase Storage permission denied. Please check:');
+      console.error('1. Firebase Storage rules allow read access');
+      console.error('2. The storage.rules file has been deployed to Firebase');
+      console.error('3. Run: firebase deploy --only storage');
     } else if (error.code === 'storage/object-not-found') {
       console.error('Firebase Storage object not found:', storagePath);
+      console.error('Please verify the file exists in Firebase Storage');
+    } else if (error.code === 'storage/invalid-argument') {
+      console.error('Invalid storage path:', storagePath);
+    } else if (error.message.includes('network')) {
+      console.error('Network error accessing Firebase Storage');
     }
     
     return null;

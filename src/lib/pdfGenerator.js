@@ -68,11 +68,39 @@ export class QuotePDFGenerator {
 
   async preloadImages(quote) {
     try {
-      console.log('Skipping image preloading to avoid CORS issues');
-      // Skip image preloading for now to avoid CORS issues
-      // We'll use placeholders instead
+      console.log('Preloading images using Firebase SDK...');
       this.loadedImages = new Map();
-      console.log('Image preloading skipped - will use placeholders');
+      
+      // Collect all unique image URLs from quote items
+      const imageUrls = new Set();
+      quote.items.forEach(item => {
+        if (item.image) {
+          imageUrls.add(item.image);
+        }
+      });
+      
+      console.log(`Found ${imageUrls.size} unique images to preload`);
+      
+      // Load each image using Firebase SDK
+      for (const imageUrl of imageUrls) {
+        try {
+          console.log(`Loading image: ${imageUrl}`);
+          const base64Data = await loadImageAsBase64(imageUrl);
+          
+          if (base64Data) {
+            this.loadedImages.set(imageUrl, base64Data);
+            console.log(`Successfully loaded image: ${imageUrl}`);
+          } else {
+            console.log(`Failed to load image, will use placeholder: ${imageUrl}`);
+            this.loadedImages.set(imageUrl, null);
+          }
+        } catch (error) {
+          console.error(`Error loading image ${imageUrl}:`, error);
+          this.loadedImages.set(imageUrl, null);
+        }
+      }
+      
+      console.log(`Image preloading completed. Loaded ${Array.from(this.loadedImages.values()).filter(v => v !== null).length} images successfully.`);
       
     } catch (error) {
       console.error('Error in preloadImages:', error);
@@ -435,8 +463,30 @@ export class QuotePDFGenerator {
     const imageHeight = 60;
     
     try {
-      // For now, always use placeholder to avoid CORS issues
-      console.log('Using placeholder for:', item.name, '(Firebase CORS workaround)');
+      // Check if we have a preloaded image for this item
+      if (item.image && this.loadedImages.has(item.image)) {
+        const base64Data = this.loadedImages.get(item.image);
+        
+        if (base64Data) {
+          console.log('Using preloaded Firebase image for:', item.name);
+          
+          // Determine image format from base64 data
+          let format = 'JPEG'; // default
+          if (base64Data.includes('data:image/png')) {
+            format = 'PNG';
+          } else if (base64Data.includes('data:image/webp')) {
+            format = 'WEBP';
+          }
+          
+          // Add the image to PDF
+          this.pdf.addImage(base64Data, format, this.margin, yPos, imageWidth, imageHeight);
+          console.log(`Successfully added ${format} image to PDF for:`, item.name);
+          return;
+        }
+      }
+      
+      // Fallback to placeholder if no image or loading failed
+      console.log('Using placeholder for:', item.name, '(no image or loading failed)');
       await this.addImagePlaceholder(yPos, imageWidth, imageHeight, item.name || 'Product Image');
       
     } catch (error) {
