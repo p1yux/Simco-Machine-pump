@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { collection, deleteDoc, doc, getDocs, orderBy, query, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { generateQuotePDF } from '@/lib/pdfGenerator';
 import QuoteFormModal from './QuoteFormModal';
 
 export default function QuotesList() {
@@ -12,6 +13,7 @@ export default function QuotesList() {
   const [showForm, setShowForm] = useState(false);
   const [sending, setSending] = useState(null);
   const [deleting, setDeleting] = useState(null);
+  const [generatingPDF, setGeneratingPDF] = useState(null);
 
   useEffect(() => {
     loadQuotes();
@@ -61,6 +63,18 @@ export default function QuotesList() {
       alert('Failed to mark as sent');
     } finally {
       setSending(null);
+    }
+  };
+
+  const handleDownloadPDF = async (quote) => {
+    setGeneratingPDF(quote.id);
+    try {
+      await generateQuotePDF(quote);
+    } catch (err) {
+      console.error('Failed to generate PDF:', err);
+      alert('Failed to generate PDF. Please try again.');
+    } finally {
+      setGeneratingPDF(null);
     }
   };
 
@@ -127,6 +141,13 @@ export default function QuotesList() {
                 className="px-3 py-2 border border-gray-300 text-sm text-gray-800 hover:text-gray-900"
               >
                 Preview / Edit
+              </button>
+              <button
+                onClick={() => handleDownloadPDF(quote)}
+                disabled={generatingPDF === quote.id}
+                className="px-3 py-2 border border-blue-300 text-sm text-blue-700 hover:text-blue-900 disabled:opacity-60"
+              >
+                {generatingPDF === quote.id ? 'Generating...' : 'Download PDF'}
               </button>
               <button
                 onClick={() => handleSend(quote.id)}

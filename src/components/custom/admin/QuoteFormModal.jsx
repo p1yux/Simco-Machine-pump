@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { addDoc, collection, doc, getDoc, getDocs, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { generateQuotePDF } from '@/lib/pdfGenerator';
 
 const emptyParamRow = { parameter: '', value: '' };
 
@@ -11,6 +12,7 @@ export default function QuoteFormModal({ request, quote, onClose, onSaved }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [generatingPDF, setGeneratingPDF] = useState(false);
   const [contact, setContact] = useState({
     fullName: request?.fullName || quote?.contact?.fullName || '',
     company: request?.company || quote?.contact?.company || '',
@@ -227,6 +229,37 @@ export default function QuoteFormModal({ request, quote, onClose, onSaved }) {
       setError('Failed to save quote.');
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleDownloadPDF = async () => {
+    setGeneratingPDF(true);
+    try {
+      // Create a temporary quote object with current form data
+      const tempQuote = {
+        id: quote?.id || 'DRAFT',
+        contact,
+        items: items.map((item) => ({
+          ...item,
+          price: item.price ?? '',
+          quantity: item.quantity ?? 1,
+          totalPrice: (Number(item.price || 0) || 0) * (Number(item.quantity || 1) || 1),
+          parameters: (item.parameters || []).map((row) => ({
+            parameter: row.parameter?.trim() || '',
+            value: row.value?.trim() || '',
+          })),
+        })),
+        status: quote?.status || 'draft',
+        createdAt: quote?.createdAt || new Date(),
+        updatedAt: new Date(),
+      };
+      
+      await generateQuotePDF(tempQuote);
+    } catch (err) {
+      console.error('Failed to generate PDF:', err);
+      setError('Failed to generate PDF. Please try again.');
+    } finally {
+      setGeneratingPDF(false);
     }
   };
 
@@ -480,6 +513,14 @@ export default function QuoteFormModal({ request, quote, onClose, onSaved }) {
               disabled={isSubmitting}
             >
               Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadPDF}
+              disabled={generatingPDF || !items.length}
+              className="px-4 py-2 border border-blue-300 text-sm text-blue-700 hover:text-blue-900 disabled:opacity-60"
+            >
+              {generatingPDF ? 'Generating...' : 'Download PDF'}
             </button>
             <button
               type="submit"
