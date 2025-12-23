@@ -46,6 +46,17 @@ service cloud.firestore {
       // allow update, delete: if isAuthenticated() && request.auth.token.admin == true;
     }
 
+    // Quotes collection - read-only for public, write for admin (currently open writes)
+    match /quotes/{quoteId} {
+      // Allow public read so admin UI can load without auth; tighten later if needed
+      allow read: if true;
+
+      // TODO: lock this to admin auth when available
+      allow create, update, delete: if true;
+      // Example to tighten:
+      // allow create, update, delete: if isAuthenticated() && request.auth.token.admin == true;
+    }
+
     // Accessories collection - public read, admin write (currently open writes)
     match /accessories/{accId} {
       allow read: if true;

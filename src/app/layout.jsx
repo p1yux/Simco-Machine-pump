@@ -25,13 +25,13 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <SmoothScrollProvider>
+        {/* <SmoothScrollProvider> */}
           <NavBar />
           <main className="pt-24 lg:pt-20">
             {children}
           </main>
           <Footer />
-        </SmoothScrollProvider>
+        {/* </SmoothScrollProvider> */}
       </body>
     </html>
   );

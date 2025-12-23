@@ -96,14 +96,19 @@ export default function NavBar() {
               </div>
             </div>
 
-            {/* Right Side - Contact button */}
+            {/* Right Side - Distributor tag + Contact button */}
             <div className="flex-shrink-0">
-              <Link
-                href="/#contact-section"
-                className="inline-flex items-center gap-2 px-4 py-2 border-2 border-gray-900 bg-gray-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-white hover:text-gray-900 transition-all duration-200"
-              >
-                Contact Us
-              </Link>
+              <div className="flex items-center gap-3">
+                <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wide text-gray-700">
+                  SIMCO SODA FOUNTAINS PVT.LTD.
+                </span>
+                <Link
+                  href="/#contact-section"
+                  className="inline-flex items-center gap-2 px-4 py-2 border-2 border-gray-900 bg-gray-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-white hover:text-gray-900 transition-all duration-200"
+                >
+                  Contact Us
+                </Link>
+              </div>
             </div>
           </div>
         </div>

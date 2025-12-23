@@ -53,6 +53,16 @@ export default function AdminLayout({ children, activeTab }) {
                 Requests
               </Link>
               <Link
+                href="/admin/quotes"
+                className={`px-4 py-2 text-sm font-medium uppercase tracking-wider transition-colors ${
+                  activeTab === 'quotes'
+                    ? 'text-gray-900 border-b-2 border-gray-900'
+                    : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                Quotes
+              </Link>
+              <Link
                 href="/admin/accessories"
                 className={`px-4 py-2 text-sm font-medium uppercase tracking-wider transition-colors ${
                   activeTab === 'accessories'

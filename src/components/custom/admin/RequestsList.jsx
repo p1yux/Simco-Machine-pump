@@ -3,10 +3,13 @@
 import { useEffect, useState } from 'react';
 import { collection, getDocs, orderBy, query } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import QuoteFormModal from './QuoteFormModal';
 
 export default function RequestsList() {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedRequest, setSelectedRequest] = useState(null);
+  const [showQuoteModal, setShowQuoteModal] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -129,9 +132,30 @@ export default function RequestsList() {
                 </p>
               </div>
             )}
+
+            <div className="pt-4 flex flex-wrap gap-3">
+              <button
+                className="px-4 py-2 border-2 border-gray-900 bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800"
+                onClick={() => {
+                  setSelectedRequest(req);
+                  setShowQuoteModal(true);
+                }}
+              >
+                Make Quote
+              </button>
+            </div>
           </div>
         );
       })}
+
+      {showQuoteModal && (
+        <QuoteFormModal
+          request={selectedRequest}
+          onClose={() => setShowQuoteModal(false)}
+          onSaved={() => setShowQuoteModal(false)}
+          quote={null}
+        />
+      )}
     </div>
   );
 }
