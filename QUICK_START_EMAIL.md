@@ -5,6 +5,7 @@
 ✅ Email sending functionality in `/admin/quotes`
 ✅ Professional HTML email template matching your design screenshots
 ✅ PDF attachment with complete quote details
+✅ **Firebase Storage images now load correctly in emailed PDFs** (server-side fix)
 ✅ Quotation details section (red box) with:
    - Quotation To: Customer name
    - Quotation No: Quote ID
@@ -104,7 +105,19 @@ EMAIL_SERVER=smtp.gmail.com
 ✅ `src/components/custom/admin/QuotesList.jsx` - Updated Send button
 ✅ `.env.local` - Email configuration (password with spaces)
 ✅ `src/app/test-email-send/page.jsx` - Test page
+✅ `src/lib/imageUtils.server.js` - Server-side image loading (fixes Firebase images)
+✅ `src/lib/pdfGenerator.server.js` - Server-side PDF generation (fixes Firebase images)
 ✅ Documentation files
+
+## Important: Firebase Storage Images Fix
+
+**Problem Solved:** Firebase Storage images now load correctly in emailed PDFs!
+
+- Manual PDF downloads: Use client-side generator (works in browser)
+- Email PDFs: Use server-side generator (works in Node.js)
+- Both generate identical PDFs with images
+
+See `IMAGE_LOADING_FIX.md` for technical details.
 
 ## Ready to Go! 🚀
 

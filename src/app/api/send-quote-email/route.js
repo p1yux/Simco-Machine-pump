@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { getQuotePDFBlob } from '@/lib/pdfGenerator';
+import { getQuotePDFBlobServer } from '@/lib/pdfGenerator.server';
 
 export async function POST(request) {
   try {
@@ -13,9 +13,9 @@ export async function POST(request) {
       );
     }
 
-    // Generate PDF blob
-    console.log('Generating PDF for quote:', quote.id);
-    const pdfBlob = await getQuotePDFBlob(quote);
+    // Generate PDF blob using server-side generator
+    console.log('Generating PDF for quote (server-side):', quote.id);
+    const pdfBlob = await getQuotePDFBlobServer(quote);
     
     if (!pdfBlob) {
       return NextResponse.json(
