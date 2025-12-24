@@ -11,7 +11,7 @@ export default function NavBar() {
 
   useEffect(() => {
     setIsMounted(true);
-    const timer = setTimeout(() => setShowNewLogo(true), 1400);
+    const timer = setTimeout(() => setShowNewLogo(true), 3000);
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 5);
     };
