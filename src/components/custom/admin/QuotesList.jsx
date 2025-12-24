@@ -50,17 +50,52 @@ export default function QuotesList() {
   };
 
   const handleSend = async (quoteId) => {
+    const quote = quotes.find(q => q.id === quoteId);
+    if (!quote) {
+      alert('Quote not found');
+      return;
+    }
+
+    if (!quote.contact?.email) {
+      alert('No email address found for this quote');
+      return;
+    }
+
+    if (!confirm(`Send quotation to ${quote.contact.email}?`)) {
+      return;
+    }
+
     setSending(quoteId);
     try {
+      // Send email with PDF attachment
+      const response = await fetch('/api/send-quote-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(quote),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to send email');
+      }
+
+      // Update quote status in Firestore
       await updateDoc(doc(db, 'quotes', quoteId), {
         status: 'sent',
         sentAt: serverTimestamp(),
       });
+
       setQuotes((prev) =>
         prev.map((q) => (q.id === quoteId ? { ...q, status: 'sent', sentAt: new Date() } : q))
       );
+
+      alert('Email sent successfully!');
     } catch (err) {
-      alert('Failed to mark as sent');
+      console.error('Error sending email:', err);
+      alert(`Failed to send email: ${err.message}`);
     } finally {
       setSending(null);
     }
