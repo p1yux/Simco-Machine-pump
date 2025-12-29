@@ -19,7 +19,7 @@ export default function PumpList({ onEdit }) {
       const pumpsSnapshot = await getDocs(collection(db, 'pumps'));
       const pumpsData = pumpsSnapshot.docs.map(doc => ({
         id: doc.id,
-        ...doc.data(),
+        ...doc.data() as any,
       }));
       // Sort by createdAt descending (newest first)
       pumpsData.sort((a, b) => {

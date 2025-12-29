@@ -17,7 +17,7 @@ export default function AccessoriesList({ onEdit }) {
   const load = async () => {
     try {
       const snap = await getDocs(collection(db, 'accessories'));
-      const data = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const data = snap.docs.map((d) => ({ id: d.id, ...d.data() } as any));
       // Newest first if createdAt is present
       data.sort((a, b) => {
         const aTime = a.createdAt?.toMillis?.() || 0;

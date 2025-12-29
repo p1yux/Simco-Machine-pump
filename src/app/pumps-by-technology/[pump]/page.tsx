@@ -26,7 +26,7 @@ export default function PumpDetailPage() {
       const pumpsSnapshot = await getDocs(collection(db, 'pumps'));
       const pumps = pumpsSnapshot.docs.map(doc => ({
         id: doc.id,
-        ...doc.data(),
+        ...doc.data() as any,
       }));
 
       // Try to find by ID first, then by slug/name

@@ -26,7 +26,7 @@ export default function AccessoriesPage() {
   const loadAccessories = async () => {
     try {
       const snap = await getDocs(collection(db, 'accessories'));
-      const data = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      const data = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as any));
       // newest first if timestamp exists
       data.sort((a, b) => {
         const aTime = a.createdAt?.toMillis?.() || 0;

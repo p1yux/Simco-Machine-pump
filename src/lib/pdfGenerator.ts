@@ -25,6 +25,13 @@ const TERMS_CONDITIONS = [
 ];
 
 export class QuotePDFGenerator {
+  pdf: jsPDF | null;
+  pageWidth: number;
+  pageHeight: number;
+  margin: number;
+  contentWidth: number;
+  loadedImages: Map<string, string | null>;
+
   constructor() {
     this.pdf = null;
     this.pageWidth = 210; // A4 width in mm
@@ -82,7 +89,7 @@ export class QuotePDFGenerator {
       console.log(`Found ${imageUrls.size} unique images to preload`);
       
       // Load each image using Firebase SDK
-      for (const imageUrl of imageUrls) {
+      for (const imageUrl of imageUrls as Set<string>) {
         try {
           console.log(`Loading image: ${imageUrl}`);
           const base64Data = await loadImageAsBase64(imageUrl);
@@ -132,10 +139,12 @@ export class QuotePDFGenerator {
       if (logo && logo.data) {
         // Add the logo image
         if (logo.type === 'png') {
-          this.pdf.addImage(logo.data, 'PNG', this.margin, 15, 40, 20);
+          this.pdf.addImage(logo.data as string, 'PNG', this.margin, 15, 40, 20);
         } else if (logo.type === 'svg') {
           // SVG support is limited in jsPDF, but we can try
-          this.pdf.addImage(logo.data, 'SVG', this.margin, 15, 40, 20);
+          this.pdf.addImage(logo.data as string, 'SVG', this.margin, 15, 40, 20);
+        } else {
+             throw new Error('Logo not available');
         }
         
         // Add text next to logo

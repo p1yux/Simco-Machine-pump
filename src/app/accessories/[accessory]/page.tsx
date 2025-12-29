@@ -23,7 +23,7 @@ export default function AccessoryDetailPage() {
   const loadAccessory = async () => {
     try {
       const snap = await getDocs(collection(db, 'accessories'));
-      const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const items = snap.docs.map((d) => ({ id: d.id, ...d.data() } as any));
       const found = items.find(
         (i) =>
           i.id === params.accessory ||

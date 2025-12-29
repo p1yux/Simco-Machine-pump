@@ -11,7 +11,7 @@ import { storage } from "./firebase";
  * @param {string} storagePath - Firebase Storage path (e.g., "pumps/image.webp")
  * @returns {Promise<string|null>} - Base64 data URL or null if failed
  */
-export async function firebaseImageToBase64(storagePath) {
+export async function firebaseImageToBase64(storagePath: string): Promise<string | null> {
   if (!storagePath) {
     console.log('No storage path provided');
     return null;
@@ -46,7 +46,7 @@ export async function firebaseImageToBase64(storagePath) {
       
       reader.onloadend = () => {
         console.log('Firebase image converted to base64 successfully');
-        resolve(reader.result);
+        resolve(reader.result as string);
       };
       
       reader.onerror = (error) => {
@@ -131,7 +131,7 @@ export function extractFirebaseStoragePath(firebaseUrl) {
  * @param {string} imageUrl - Image URL (Firebase or regular HTTP)
  * @returns {Promise<string|null>} - Base64 data URL or null if failed
  */
-export async function loadImageAsBase64(imageUrl) {
+export async function loadImageAsBase64(imageUrl: string): Promise<string | null> {
   if (!imageUrl) return null;
   
   try {
@@ -217,7 +217,7 @@ async function loadImageViaHTTP(imageUrl) {
  * @param {string[]} imageUrls - Array of image URLs
  * @returns {Promise<(string|null)[]>} - Array of base64 data URLs or null for failed images
  */
-export async function loadMultipleImagesAsBase64(imageUrls) {
+export async function loadMultipleImagesAsBase64(imageUrls: string[]): Promise<(string | null)[]> {
   if (!Array.isArray(imageUrls)) return [];
   
   const promises = imageUrls.map(url => loadImageAsBase64(url));

@@ -38,7 +38,7 @@ export default function SectorManagement() {
         );
         
         if (!sectorDoc.empty) {
-          const data = sectorDoc.docs[0].data();
+          const data = sectorDoc.docs[0].data() as any;
           setSectorData({
             title: data.title || sector.name,
             about: data.about || sector.description,
@@ -63,7 +63,7 @@ export default function SectorManagement() {
     try {
       const pumpsSnapshot = await getDocs(collection(db, 'pumps'));
       const pumps = pumpsSnapshot.docs
-        .map(doc => ({ id: doc.id, ...doc.data() }))
+        .map(doc => ({ id: doc.id, ...doc.data() as any }))
         .filter(pump => pump.sectors && pump.sectors.includes(selectedSector));
       setPumpsInSector(pumps);
     } catch (err) {

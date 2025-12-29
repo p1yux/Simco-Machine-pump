@@ -17,7 +17,7 @@ export default function SmoothScrollProvider({ children }) {
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      smoothTouch: false,
+
       gestureOrientation: 'vertical',
     });
 
@@ -26,8 +26,8 @@ export default function SmoothScrollProvider({ children }) {
     const applyParallax = ({ scroll }) => {
       const layers = document.querySelectorAll('[data-parallax]');
       layers.forEach((layer) => {
-        const speed = Number(layer.dataset.parallax) || 0.05;
-        layer.style.transform = `translate3d(0, ${-scroll * speed}px, 0)`;
+        const speed = Number((layer as HTMLElement).dataset.parallax) || 0.05;
+        (layer as HTMLElement).style.transform = `translate3d(0, ${-scroll * speed}px, 0)`;
       });
     };
 
@@ -49,7 +49,7 @@ export default function SmoothScrollProvider({ children }) {
 
       const layers = document.querySelectorAll('[data-parallax]');
       layers.forEach((layer) => {
-        layer.style.transform = '';
+        (layer as HTMLElement).style.transform = '';
       });
     };
   }, []);

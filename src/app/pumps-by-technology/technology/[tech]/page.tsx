@@ -54,9 +54,9 @@ const techHeroImage = {
 
 export default function TechnologyPage() {
   const params = useParams();
-  const slug = params?.tech;
-  const content = techContent[slug];
-  const heroImage = techHeroImage[slug];
+  const slug = (Array.isArray(params?.tech) ? params.tech[0] : params?.tech) as string;
+  const content = techContent[slug as keyof typeof techContent];
+  const heroImage = techHeroImage[slug as keyof typeof techHeroImage];
 
   const [pumps, setPumps] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -76,7 +76,7 @@ export default function TechnologyPage() {
       );
       const pumpsData = pumpsSnapshot.docs.map((doc) => ({
         id: doc.id,
-        ...doc.data(),
+        ...doc.data() as any,
       }));
       setPumps(pumpsData);
     } catch (err) {

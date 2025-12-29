@@ -30,6 +30,13 @@ const TERMS_CONDITIONS = [
 ];
 
 export class QuotePDFGeneratorServer {
+  pdf: jsPDF | null;
+  pageWidth: number;
+  pageHeight: number;
+  margin: number;
+  contentWidth: number;
+  loadedImages: Map<string, string | null>;
+
   constructor() {
     this.pdf = null;
     this.pageWidth = 210;

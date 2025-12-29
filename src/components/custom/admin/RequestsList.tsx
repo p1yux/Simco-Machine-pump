@@ -18,7 +18,7 @@ export default function RequestsList() {
         const snapshot = await getDocs(q);
         const data = snapshot.docs.map((doc) => ({
           id: doc.id,
-          ...doc.data(),
+          ...doc.data() as any,
         }));
         // Sort by createdAt desc if available
         data.sort((a, b) => {

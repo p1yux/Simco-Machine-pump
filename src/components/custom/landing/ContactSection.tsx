@@ -69,7 +69,7 @@ export default function ContactSection() {
 
   const handleSelectionChange = (e) => {
     const options = Array.from(e.target.selectedOptions || []);
-    const values = options.map((opt) => opt.value);
+    const values = options.map((opt: any) => opt.value);
     setSelectedItems(values);
   };
 

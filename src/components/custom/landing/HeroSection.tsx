@@ -75,7 +75,7 @@ export default function HeroSection() {
         const pumpsData = snapshot.docs
           .map((doc) => ({
             id: doc.id,
-            ...doc.data(),
+            ...doc.data() as any,
           }))
           .sort((a, b) => {
             const aTime = a.createdAt?.toMillis?.() || 0;

@@ -7,6 +7,16 @@
  * @param {string} variant - Header variant: 'default' or 'minimal'
  * @param {boolean} isVisible - Whether the header should be visible
  */
+interface SectionHeaderProps {
+  title: string;
+  subtitle?: string;
+  variant?: 'default' | 'minimal';
+  isVisible?: boolean;
+  textClass?: string;
+  subtitleClass?: string;
+  accentClass?: string;
+}
+
 export default function SectionHeader({ 
   title, 
   subtitle, 
@@ -15,7 +25,7 @@ export default function SectionHeader({
   textClass = 'text-gray-900',
   subtitleClass = 'text-gray-600',
   accentClass = 'bg-gray-900',
-}) {
+}: SectionHeaderProps) {
   const animationClass = isVisible 
     ? 'opacity-100 translate-y-0' 
     : 'opacity-0 translate-y-8';

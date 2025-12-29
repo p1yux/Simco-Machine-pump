@@ -32,7 +32,7 @@ export default function SectorDetailPage() {
 
       if (!sectorsSnapshot.empty) {
         const sectorDoc = sectorsSnapshot.docs[0];
-        setSector({ id: sectorDoc.id, ...sectorDoc.data() });
+        setSector({ id: sectorDoc.id, ...sectorDoc.data() } as any);
       } else {
         setSector(null);
       }
@@ -40,7 +40,7 @@ export default function SectorDetailPage() {
       // Load pumps assigned to this sector
       const pumpsSnapshot = await getDocs(collection(db, 'pumps'));
       const pumpsData = pumpsSnapshot.docs
-        .map((doc) => ({ id: doc.id, ...doc.data() }))
+        .map((doc) => ({ id: doc.id, ...doc.data() } as any))
         .filter(
           (pump) =>
             Array.isArray(pump.sectors) && pump.sectors.includes(sectorSlug)

@@ -26,7 +26,7 @@ export default function QuotesList() {
       const snapshot = await getDocs(q);
       const data = snapshot.docs.map((docSnap) => ({
         id: docSnap.id,
-        ...docSnap.data(),
+        ...docSnap.data() as any,
       }));
       setQuotes(data);
     } catch (err) {
