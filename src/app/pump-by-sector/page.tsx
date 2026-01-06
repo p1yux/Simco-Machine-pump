@@ -12,6 +12,7 @@ export default function PumpsBySectorPage() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMounted(true);
     setIsVisible(true);
   }, []);
@@ -117,29 +118,6 @@ export default function PumpsBySectorPage() {
         </div>
       </section>
 
-      <style jsx>{`
-        @keyframes scrollDown {
-          0% {
-            transform: translateY(0);
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(100%);
-            opacity: 0;
-          }
-        }
-
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
         <ContactSection/>
     </div>
   );

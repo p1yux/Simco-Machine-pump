@@ -17,11 +17,9 @@ export default function AdminPage() {
   const router = useRouter();
 
   useEffect(() => {
-    // Check if already authenticated
-    const authStatus = sessionStorage.getItem('admin_authenticated');
-    if (authStatus === 'true') {
-      setIsAuthenticated(true);
-    }
+    const authStatus = sessionStorage.getItem('admin_authenticated') === 'true';
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsAuthenticated(authStatus);
   }, []);
 
   const handleLogin = (e) => {

@@ -101,7 +101,7 @@ export default function SectorDetailPage() {
             Sector not found
           </h1>
           <p className="text-gray-600 mb-6">
-            We couldn't find information for this sector.
+            We couldn&apos;t find information for this sector.
           </p>
           <Link
             href="/pump-by-sector"

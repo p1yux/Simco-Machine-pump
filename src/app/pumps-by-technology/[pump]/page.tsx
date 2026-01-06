@@ -18,6 +18,7 @@ export default function PumpDetailPage() {
   useEffect(() => {
     setIsVisible(true);
     loadPump();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.pump]);
 
   const loadPump = async () => {
@@ -61,7 +62,7 @@ export default function PumpDetailPage() {
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center max-w-md">
           <h1 className="text-3xl font-bold text-gray-900 mb-4">Pump Not Found</h1>
-          <p className="text-gray-600 mb-6">The pump you're looking for doesn't exist.</p>
+          <p className="text-gray-600 mb-6">The pump you&apos;re looking for doesn&apos;t exist.</p>
           <Link
             href="/pumps-by-technology"
             className="inline-block px-6 py-3 border-2 border-gray-900 bg-gray-900 text-white hover:bg-gray-800 transition-colors font-medium"
