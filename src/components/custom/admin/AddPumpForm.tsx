@@ -1,28 +1,55 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { collection, addDoc, updateDoc, doc } from 'firebase/firestore';
-import { db, storage } from '@/lib/firebase';
-import { pumpTypes, pumpTechnologies } from '@/data/pumpData';
+import { useState, useEffect } from "react";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import {
+  collection,
+  addDoc,
+  updateDoc,
+  doc,
+  getDocs,
+} from "firebase/firestore";
+import { db, storage } from "@/lib/firebase";
+import { pumpTypes, pumpTechnologies } from "@/data/pumpData";
 
 export default function AddPumpForm({ onClose, editingPump = null }) {
   const [formData, setFormData] = useState({
-    name: editingPump?.name || '',
-    title: editingPump?.title || '',
-    about: editingPump?.about || '',
+    name: editingPump?.name || "",
+    title: editingPump?.title || "",
+    about: editingPump?.about || "",
     sectors: editingPump?.sectors || [],
-    flowRates: editingPump?.flowRates || [''],
+    flowRates: editingPump?.flowRates || [""],
     // Multiple images support
-    images: editingPump?.images || (editingPump?.image ? [editingPump.image] : []),
+    images:
+      editingPump?.images || (editingPump?.image ? [editingPump.image] : []),
     newImages: [], // File objects to upload
-    technologySlug: editingPump?.technologySlug || '',
+    technologySlug: editingPump?.technologySlug || "",
   });
   const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [existingPumps, setExistingPumps] = useState([]);
+  const [imageSearchTerm, setImageSearchTerm] = useState("");
+  const [showRecommendations, setShowRecommendations] = useState(false);
 
-  const availableSectors = pumpTypes.map(pump => ({
+  useEffect(() => {
+    fetchExistingPumps();
+  }, []);
+
+  const fetchExistingPumps = async () => {
+    try {
+      const pumpsSnapshot = await getDocs(collection(db, "pumps"));
+      const pumpsData = pumpsSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...(doc.data() as any),
+      }));
+      setExistingPumps(pumpsData);
+    } catch (err) {
+      console.error("Failed to fetch existing pumps:", err);
+    }
+  };
+
+  const availableSectors = pumpTypes.map((pump) => ({
     value: pump.slug,
     label: pump.name,
   }));
@@ -34,45 +61,56 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSectorChange = (sectorSlug) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       sectors: prev.sectors.includes(sectorSlug)
-        ? prev.sectors.filter(s => s !== sectorSlug)
-        : [...prev.sectors, sectorSlug]
+        ? prev.sectors.filter((s) => s !== sectorSlug)
+        : [...prev.sectors, sectorSlug],
     }));
   };
 
   const handleFlowRateChange = (index, value) => {
     const newFlowRates = [...formData.flowRates];
     newFlowRates[index] = value;
-    setFormData(prev => ({ ...prev, flowRates: newFlowRates }));
+    setFormData((prev) => ({ ...prev, flowRates: newFlowRates }));
   };
 
   const addFlowRate = () => {
-    setFormData(prev => ({ ...prev, flowRates: [...prev.flowRates, ''] }));
+    setFormData((prev) => ({ ...prev, flowRates: [...prev.flowRates, ""] }));
   };
 
   const removeFlowRate = (index) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      flowRates: prev.flowRates.filter((_, i) => i !== index)
+      flowRates: prev.flowRates.filter((_, i) => i !== index),
     }));
   };
 
   const handleImagesChange = (e) => {
     const files = Array.from(e.target.files || []);
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       newImages: files,
     }));
   };
 
+  const reuseImage = (url) => {
+    if (formData.images.includes(url)) {
+      setError("This image is already added.");
+      return;
+    }
+    setFormData((prev) => ({
+      ...prev,
+      images: [...(prev.images || []), url],
+    }));
+  };
+
   const moveImage = (fromIndex, toIndex) => {
-    setFormData(prev => {
+    setFormData((prev) => {
       const images = [...(prev.images || [])];
       if (
         fromIndex < 0 ||
@@ -100,7 +138,7 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
   };
 
   const removeExistingImage = (index) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       images: (prev.images || []).filter((_, i) => i !== index),
     }));
@@ -115,27 +153,29 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    setSuccess('');
+    setError("");
+    setSuccess("");
     setUploading(true);
 
     try {
       // Validate
       if (!formData.name || !formData.title || !formData.about) {
-        throw new Error('Please fill in all required fields');
+        throw new Error("Please fill in all required fields");
       }
       if (formData.sectors.length === 0) {
-        throw new Error('Please select at least one sector');
+        throw new Error("Please select at least one sector");
       }
       if (!formData.technologySlug) {
-        throw new Error('Please select a technology');
+        throw new Error("Please select a technology");
       }
-      if (formData.flowRates.filter(rate => rate.trim()).length === 0) {
-        throw new Error('Please add at least one flow rate');
+      if (formData.flowRates.filter((rate) => rate.trim()).length === 0) {
+        throw new Error("Please add at least one flow rate");
       }
 
       // Upload any new images
-      const existingImages = Array.isArray(formData.images) ? formData.images : [];
+      const existingImages = Array.isArray(formData.images)
+        ? formData.images
+        : [];
       let uploadedImageUrls = [];
 
       if (formData.newImages && formData.newImages.length > 0) {
@@ -145,7 +185,7 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
       }
 
       const allImages = [...existingImages, ...uploadedImageUrls];
-      const primaryImage = allImages[0] || editingPump?.image || '';
+      const primaryImage = allImages[0] || editingPump?.image || "";
 
       // Prepare data
       const pumpData = {
@@ -153,50 +193,58 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
         title: formData.title.trim(),
         about: formData.about.trim(),
         sectors: formData.sectors,
-        flowRates: formData.flowRates.filter(rate => rate.trim()),
+        flowRates: formData.flowRates.filter((rate) => rate.trim()),
         technologySlug: formData.technologySlug,
         image: primaryImage, // keep single image for backward compatibility
         images: allImages,
-        createdAt: editingPump ? editingPump.createdAt : new Date(),
+        createdAt: editingPump
+          ? editingPump.createdAt || new Date()
+          : new Date(),
         updatedAt: new Date(),
       };
 
       // Save to Firestore
       if (editingPump) {
-        await updateDoc(doc(db, 'pumps', editingPump.id), pumpData);
-        setSuccess('Pump updated successfully!');
+        await updateDoc(doc(db, "pumps", editingPump.id), pumpData);
+        setSuccess("Pump updated successfully!");
       } else {
-        await addDoc(collection(db, 'pumps'), pumpData);
-        setSuccess('Pump added successfully!');
+        await addDoc(collection(db, "pumps"), pumpData);
+        setSuccess("Pump added successfully!");
       }
 
       // Reset form if not editing
       if (!editingPump) {
         setFormData({
-          name: '',
-          title: '',
-          about: '',
+          name: "",
+          title: "",
+          about: "",
           sectors: [],
-          flowRates: [''],
+          flowRates: [""],
           images: [],
           newImages: [],
-          technologySlug: '',
+          technologySlug: "",
         });
       }
 
       // Reload the page to refresh the pump list
       setTimeout(() => {
-        if (typeof window !== 'undefined') {
+        if (typeof window !== "undefined") {
           window.location.reload();
         }
         onClose();
       }, 1500);
     } catch (err) {
-      setError(err.message || 'Failed to save pump');
+      setError(err.message || "Failed to save pump");
     } finally {
       setUploading(false);
     }
   };
+
+  const filteredPumpsForImages = existingPumps.filter(
+    (p) =>
+      p.name?.toLowerCase().includes(imageSearchTerm.toLowerCase()) ||
+      p.title?.toLowerCase().includes(imageSearchTerm.toLowerCase())
+  );
 
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
@@ -205,14 +253,24 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-3xl font-bold text-gray-900">
-              {editingPump ? 'Edit Pump' : 'Add New Pump'}
+              {editingPump ? "Edit Pump" : "Add New Pump"}
             </h2>
             <button
               onClick={onClose}
               className="w-10 h-10 border-2 border-gray-900 flex items-center justify-center hover:bg-gray-900 hover:text-white transition-colors"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
           </div>
@@ -236,7 +294,12 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
             </label>
             <select
               value={formData.technologySlug}
-              onChange={(e) => setFormData(prev => ({ ...prev, technologySlug: e.target.value }))}
+              onChange={(e) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  technologySlug: e.target.value,
+                }))
+              }
               className="w-full px-4 py-3 text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors bg-white"
               required
             >
@@ -253,9 +316,21 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Image Upload */}
             <div>
-              <label className="block text-sm font-medium text-gray-900 mb-2 uppercase tracking-wider">
-                Pump Images
-              </label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-medium text-gray-900 uppercase tracking-wider">
+                  Pump Images
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowRecommendations(!showRecommendations)}
+                  className="text-xs font-bold text-gray-900 underline underline-offset-4 hover:text-gray-600"
+                >
+                  {showRecommendations
+                    ? "Hide Recommendations"
+                    : "Reuse Existing Images"}
+                </button>
+              </div>
+
               <input
                 type="file"
                 accept="image/*"
@@ -263,6 +338,84 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
                 onChange={handleImagesChange}
                 className="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:border-2 file:border-gray-900 file:bg-white file:text-gray-900 hover:file:bg-gray-900 hover:file:text-white transition-colors"
               />
+
+              {/* Recommendations Section */}
+              {showRecommendations && (
+                <div className="mt-4 p-4 border-2 border-gray-900 bg-gray-50 space-y-4">
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="text"
+                      placeholder="Search existing pumps..."
+                      value={imageSearchTerm}
+                      onChange={(e) => setImageSearchTerm(e.target.value)}
+                      className="flex-1 px-3 py-2 text-sm border-2 border-gray-200 focus:border-gray-900 outline-none"
+                    />
+                  </div>
+
+                  <div className="max-h-60 overflow-y-auto">
+                    {filteredPumpsForImages.length > 0 ? (
+                      <div className="grid grid-cols-5 gap-2">
+                        {Array.from(
+                          new Set(
+                            filteredPumpsForImages.flatMap((p) =>
+                              Array.isArray(p.images)
+                                ? p.images
+                                : p.image
+                                ? [p.image]
+                                : []
+                            )
+                          )
+                        ).map((imgUrl, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => reuseImage(imgUrl)}
+                            className={`relative pt-[100%] border-2 ${
+                              formData.images.includes(imgUrl)
+                                ? "border-green-500 ring-2 ring-green-200"
+                                : "border-gray-200"
+                            } hover:border-gray-900 transition-all bg-white group`}
+                            title="Click to reuse this image"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={imgUrl}
+                              alt=""
+                              className="absolute inset-0 w-full h-full object-contain p-1"
+                            />
+                            {formData.images.includes(imgUrl) && (
+                              <div className="absolute top-0 right-0 bg-green-500 text-white p-0.5 z-10">
+                                <svg
+                                  className="w-2.5 h-2.5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={3}
+                                    d="M5 13l4 4L19 7"
+                                  />
+                                </svg>
+                              </div>
+                            )}
+                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                              <span className="text-[8px] text-white font-bold uppercase">
+                                Reuse
+                              </span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-gray-500 italic">
+                        No images found.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
               {formData.images && formData.images.length > 0 && (
                 <div className="mt-4 grid grid-cols-3 gap-3">
                   {formData.images.map((url, idx) => (
@@ -375,15 +528,20 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
                 Sectors * (Select Multiple)
               </label>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3 border-2 border-gray-200 p-4">
-                {availableSectors.map(sector => (
-                  <label key={sector.value} className="flex items-center gap-2 cursor-pointer">
+                {availableSectors.map((sector) => (
+                  <label
+                    key={sector.value}
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
                     <input
                       type="checkbox"
                       checked={formData.sectors.includes(sector.value)}
                       onChange={() => handleSectorChange(sector.value)}
                       className="w-4 h-4 border-2 border-gray-900 text-gray-900 focus:ring-gray-900"
                     />
-                    <span className="text-sm text-gray-700">{sector.label}</span>
+                    <span className="text-sm text-gray-700">
+                      {sector.label}
+                    </span>
                   </label>
                 ))}
               </div>
@@ -400,7 +558,9 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
                     <input
                       type="text"
                       value={rate}
-                      onChange={(e) => handleFlowRateChange(index, e.target.value)}
+                      onChange={(e) =>
+                        handleFlowRateChange(index, e.target.value)
+                      }
                       placeholder="e.g., 100 L/h"
                       className="flex-1 px-4 py-2 text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
                     />
@@ -410,8 +570,18 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
                         onClick={() => removeFlowRate(index)}
                         className="w-10 h-10 border-2 border-red-300 text-red-600 hover:bg-red-50 transition-colors"
                       >
-                        <svg className="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        <svg
+                          className="w-5 h-5 mx-auto"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                          />
                         </svg>
                       </button>
                     )}
@@ -441,7 +611,11 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
                 disabled={uploading}
                 className="px-6 py-3 border-2 border-gray-900 bg-gray-900 text-white hover:bg-gray-800 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {uploading ? 'Saving...' : editingPump ? 'Update Pump' : 'Add Pump'}
+                {uploading
+                  ? "Saving..."
+                  : editingPump
+                  ? "Update Pump"
+                  : "Add Pump"}
               </button>
             </div>
           </form>
@@ -450,4 +624,3 @@ export default function AddPumpForm({ onClose, editingPump = null }) {
     </div>
   );
 }
-
