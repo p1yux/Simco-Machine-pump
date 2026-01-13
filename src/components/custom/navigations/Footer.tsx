@@ -57,132 +57,127 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-gray-600 border-t-2 border-gray-900">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-12">
-          {/* Contact Information */}
-          <div>
-            <h3 className="text-lg font-medium text-white mb-6 uppercase tracking-tight">
-              Contact
-            </h3>
-            <div className="space-y-4 text-sm text-white/60">
-              <div>
-                <p className="font-medium text-white mb-1">Address</p>
-                <p>Shop no 1, Ground Floor, Dhanlaxmi Complex</p>
-                <p>Kewdawadi Main Road, Rajkot,Gujarat</p>
+    <footer className="bg-white border-t border-gray-200">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-20">
+          {/* Company Info */}
+          <div className="space-y-6">
+            <Link href="/" className="flex items-center gap-2">
+              <span className="text-2xl font-heading font-bold tracking-tight text-gray-900">
+                SIMCO
+              </span>
+              <span className="text-[10px] font-bold tracking-[0.2em] text-industrial-grey uppercase">
+                Machine
+              </span>
+            </Link>
+            <p className="text-sm text-industrial-grey leading-relaxed">
+              Leading provider of high-performance rotary vane pumps and
+              precision engineering solutions for industrial OEMs worldwide.
+            </p>
+            <div className="flex gap-4">
+              {/* Placeholder for Certification Badges */}
+              <div className="w-10 h-10 bg-gray-50 border border-gray-100 rounded flex items-center justify-center text-[8px] font-bold text-gray-400">
+                ISO
               </div>
-
-              {/* <div>
-                <p className="font-medium text-gray-900 mb-1">VAT & SDI</p>
-                <p>Vat IT01110930938</p>
-                <p>SDI T04ZHR3</p>
-              </div> */}
-
-              <div>
-                <p className="font-medium text-white mb-1">Contact</p>
-                <p>
-                  Phone:{" "}
-                  <a
-                    href="tel:+9198259590600"
-                    className="hover:text-gray-900 transition-colors"
-                  >
-                    98259590600
-                  </a>
-                </p>
-                {/* <p>Fax: 04341841304</p> */}
-                <p>
-                  E-mail:{" "}
-                  <a
-                    href="mailto:sales@nuert.it"
-                    className="hover:text-white transition-colors"
-                  >
-                    sales@nuert.it
-                  </a>
-                </p>
+              <div className="w-10 h-10 bg-gray-50 border border-gray-100 rounded flex items-center justify-center text-[8px] font-bold text-gray-400">
+                CE
+              </div>
+              <div className="w-10 h-10 bg-gray-50 border border-gray-100 rounded flex items-center justify-center text-[8px] font-bold text-gray-400">
+                ANSI
               </div>
             </div>
           </div>
 
-          {/* Pumps by Sector */}
+          {/* Contact Information */}
           <div>
-            <h3 className="text-lg font-medium text-white mb-6 uppercase tracking-tight">
-              Pumps by sector
+            <h3 className="text-xs font-bold text-gray-900 mb-6 uppercase tracking-widest">
+              Get in Touch
             </h3>
-            <ul className="space-y-3">
-              {pumpsBySector.map((pump, index) => (
-                <li key={index}>
-                  <Link
-                    href={pump.href}
-                    className="text-sm text-white/60 hover:text-white transition-colors duration-200 block"
-                  >
-                    {pump.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-4 text-sm text-industrial-grey">
+              <div>
+                <p className="font-semibold text-gray-900 mb-1">Headquarters</p>
+                <p>Shop no 1, Ground Floor, Dhanlaxmi Complex</p>
+                <p>Kewdawadi Main Road, Rajkot, Gujarat</p>
+              </div>
+              <div>
+                <p className="font-semibold text-gray-900 mb-1">
+                  Direct Contact
+                </p>
+                <p>P: +91 98259 59000</p>
+                <p>E: sales@simcomachine.com</p>
+              </div>
+            </div>
           </div>
 
-          {/* Pumps by Technology */}
+          {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-medium text-white mb-6 uppercase tracking-tight">
-              Pumps by technology
+            <h3 className="text-xs font-bold text-gray-900 mb-6 uppercase tracking-widest">
+              Pump Solutions
             </h3>
             <ul className="space-y-3">
               {pumpsByTechnology.map((pump, index) => (
                 <li key={index}>
                   <Link
                     href={pump.href}
-                    className="text-sm text-white/60 hover:text-white transition-colors duration-200 block"
+                    className="text-sm text-industrial-grey hover:text-steel-blue transition-colors duration-200 block"
                   >
                     {pump.name}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/pump-by-sector"
+                  className="text-sm text-industrial-grey hover:text-steel-blue transition-colors"
+                >
+                  All Sectors
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Accessories */}
+          {/* Newsletter / RFQ CTA */}
           <div>
-            <h3 className="text-lg font-medium text-white mb-6 uppercase tracking-tight">
-              Accessories
+            <h3 className="text-xs font-bold text-gray-900 mb-6 uppercase tracking-widest">
+              Engineering Support
             </h3>
-            <ul className="space-y-3">
-              {accessories.map((accessory, index) => (
-                <li key={index}>
-                  <Link
-                    href={`/accessories/${accessory.name
-                      .toLowerCase()
-                      .replace(/\s+/g, "-")}`}
-                    className="text-sm text-white/60 hover:text-white transition-colors duration-200 block"
-                  >
-                    {accessory.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <p className="text-sm text-industrial-grey mb-4">
+              Need technical assistance or a custom pump solution?
+            </p>
+            <Link
+              href="/#contact-section"
+              className="inline-block px-6 py-3 bg-gray-900 text-white text-[11px] font-bold uppercase tracking-widest hover:bg-steel-blue transition-all"
+            >
+              Request Technical Quote
+            </Link>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-gray-200">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-sm text-white/60">
-              <p>
-                © {new Date().getFullYear()} Simco Machine. All rights reserved.
-              </p>
+        <div className="pt-8 border-t border-gray-100">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="text-[11px] font-medium text-gray-400 uppercase tracking-wider">
+              © {new Date().getFullYear()} Simco Soda Fountains Pvt. Ltd. All
+              rights reserved.
             </div>
-            <div className="flex items-center gap-6 text-sm text-white/60">
+            <div className="flex items-center gap-8 text-[11px] font-medium text-gray-400 uppercase tracking-wider">
               <Link
                 href="/privacy-policy"
-                className="hover:text-white transition-colors"
+                className="hover:text-gray-900 transition-colors"
               >
-                Privacy Policy
+                Privacy
               </Link>
               <Link
-                href="/terms-of-service"
-                className="hover:text-white transition-colors"
+                href="/terms"
+                className="hover:text-gray-900 transition-colors"
               >
-                Terms of Service
+                Terms
+              </Link>
+              <Link
+                href="/compliance"
+                className="hover:text-gray-900 transition-colors"
+              >
+                Compliance
               </Link>
             </div>
           </div>

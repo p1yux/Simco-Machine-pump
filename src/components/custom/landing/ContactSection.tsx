@@ -213,215 +213,259 @@ export default function ContactSection() {
     <section
       id="contact-section"
       ref={sectionRef}
-      className="relative py-24 md:py-32 bg-white"
+      className="relative py-24 md:py-32 bg-gray-50 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border-2 border-gray-900 bg-white overflow-hidden">
-          {/* Left Side - Content */}
-          <div className="p-12 md:p-16 lg:p-20 flex flex-col justify-center">
-            <div
-              className={`transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-              }`}
-            >
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-medium text-gray-900 mb-6 leading-tight tracking-tight">
-                You did not find
-                <br />
-                <span className="text-gray-600">
-                  what you were looking for?
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(#1a1a1a 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      />
+
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* Left Side: Technical Support & Direct Contact */}
+          <div
+            className={`transition-all duration-700 ${
+              isVisible
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 -translate-x-12"
+            }`}
+          >
+            <div className="flex items-center gap-3 mb-8">
+              <span className="w-8 h-px bg-steel-blue" />
+              <span className="text-xs font-bold text-steel-blue uppercase tracking-[0.3em]">
+                Direct Consult
+              </span>
+            </div>
+
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-gray-900 mb-8 leading-tight tracking-tight">
+              Talk to an
+              <br />
+              <span className="text-gray-400">Engineer.</span>
+            </h2>
+
+            <p className="text-lg text-industrial-grey leading-relaxed mb-12 max-w-lg">
+              Our technical team is ready to assist with pump selection, system
+              integration, and custom configuration for your industrial
+              application.
+            </p>
+
+            <div className="space-y-8">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-white border border-gray-100 flex items-center justify-center text-steel-blue flex-shrink-0">
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-gray-900 uppercase tracking-widest mb-1">
+                    Direct Line
+                  </h4>
+                  <p className="text-lg font-heading font-bold text-gray-900">
+                    +91 98259 59000
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-white border border-gray-100 flex items-center justify-center text-steel-blue flex-shrink-0">
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-gray-900 uppercase tracking-widest mb-1">
+                    Email Inquiry
+                  </h4>
+                  <p className="text-lg font-heading font-bold text-gray-900">
+                    sales@simcomachine.com
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-16 p-8 bg-white border border-gray-100 rounded-2xl">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                <span className="text-[10px] font-bold text-green-600 uppercase tracking-widest">
+                  Engineering Status: Online
                 </span>
-              </h2>
-
-              <div className="w-16 h-px bg-gray-900 mb-8" />
-
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-10 max-w-xl">
-                In addition to the pumps available in the catalog, we create
-                customized solutions designed to meet your needs. Tell us more
-                about your application and we will suggest the most suitable
-                pumps.
+              </div>
+              <p className="text-xs text-industrial-grey">
+                Standard response time for technical RFQs is within 4 business
+                hours.
               </p>
             </div>
           </div>
 
-          {/* Right Side - Contact Form */}
-          <div className="bg-gray-50 border-l-2 border-gray-900 min-h-[400px] lg:min-h-[600px]">
-            <div
-              className={`h-full w-full p-8 md:p-10 lg:p-12 transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: "200ms" }}
-            >
-              <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                Get Your Quote
+          {/* Right Side: RFQ Form */}
+          <div
+            className={`transition-all duration-700 ${
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-12"
+            }`}
+            style={{ transitionDelay: "200ms" }}
+          >
+            <div className="bg-white p-8 md:p-12 shadow-2xl shadow-gray-200 border border-gray-50 rounded-3xl">
+              <h3 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+                Request For Quote
               </h3>
-              <p className="text-sm text-gray-600 mb-6">
-                Fill in the form and select the pumps you are interested in. Our
-                team will contact you as soon as possible.
+              <p className="text-sm text-industrial-grey mb-8">
+                Precision details for engineering consultation.
               </p>
 
               {error && (
-                <div className="mb-4 p-3 border-2 border-red-200 bg-red-50 text-sm text-red-800">
+                <div className="mb-6 p-4 bg-red-50 text-red-700 text-xs font-bold border-l-4 border-red-500">
                   {error}
                 </div>
               )}
               {success && (
-                <div className="mb-4 p-3 border-2 border-green-200 bg-green-50 text-sm text-green-800">
+                <div className="mb-6 p-4 bg-green-50 text-green-700 text-xs font-bold border-l-4 border-green-500">
                   {success}
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
                       Full Name *
                     </label>
                     <input
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm"
+                      placeholder="John Doe"
                     />
                   </div>
-                  <div>
-                    <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
                       Company
                     </label>
                     <input
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm"
+                      placeholder="Tech Indus Ltd."
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
-                      Phone
-                    </label>
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
                       Email *
                     </label>
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm"
+                      placeholder="john@company.com"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                      Phone
+                    </label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm"
+                      placeholder="+91 00000 00000"
                     />
                   </div>
                 </div>
 
-                {/* Pump / Accessory Selection */}
-                <div>
-                  <label className="block text-xs font-medium text-gray-900 mb-2 uppercase tracking-wider">
-                    Select pumps or accessories (optional, multiple)
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                    Selected Interest
                   </label>
-                  <div className="border-2 border-gray-200 bg-white p-3 max-h-52 overflow-y-auto">
-                    <p className="text-[11px] font-semibold uppercase text-gray-500 mb-2">
-                      Pumps
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-3">
-                      {pumps.map((pump) => (
-                        <label
-                          key={pump.id}
-                          className="flex items-center gap-2 text-xs text-gray-800 cursor-pointer"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={selectedItems.includes(`pump:${pump.id}`)}
-                            onChange={(e) => {
-                              const value = `pump:${pump.id}`;
-                              if (e.target.checked) {
-                                setSelectedItems((prev) => [...prev, value]);
-                              } else {
-                                setSelectedItems((prev) =>
-                                  prev.filter((v) => v !== value)
-                                );
-                              }
-                            }}
-                            className="w-4 h-4 border-2 border-gray-900 text-gray-900 focus:ring-gray-900"
-                          />
-                          <span>
-                            {pump.name || pump.title || "Unnamed pump"}
-                          </span>
-                        </label>
-                      ))}
-                    </div>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {pumps
+                      .concat(accessories)
+                      .slice(0, 6)
+                      .map((item) => {
+                        const idPrefix = pumps.includes(item)
+                          ? "pump"
+                          : "accessory";
+                        const value = `${idPrefix}:${item.id}`;
+                        const isSelected = selectedItems.includes(value);
 
-                    <p className="text-[11px] font-semibold uppercase text-gray-500 mb-2">
-                      Accessories
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                      {accessories.map((acc) => (
-                        <label
-                          key={acc.id}
-                          className="flex items-center gap-2 text-xs text-gray-800 cursor-pointer"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={selectedItems.includes(
-                              `accessory:${acc.id}`
-                            )}
-                            onChange={(e) => {
-                              const value = `accessory:${acc.id}`;
-                              if (e.target.checked) {
-                                setSelectedItems((prev) => [...prev, value]);
-                              } else {
+                        return (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() => {
+                              if (isSelected) {
                                 setSelectedItems((prev) =>
                                   prev.filter((v) => v !== value)
                                 );
+                              } else {
+                                setSelectedItems((prev) => [...prev, value]);
                               }
                             }}
-                            className="w-4 h-4 border-2 border-gray-900 text-gray-900 focus:ring-gray-900"
-                          />
-                          <span>{acc.name || acc.title || "Accessory"}</span>
-                        </label>
-                      ))}
-                    </div>
+                            className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-all border ${
+                              isSelected
+                                ? "bg-steel-blue border-steel-blue text-white shadow-lg shadow-steel-blue/20"
+                                : "bg-white border-gray-100 text-gray-400 hover:border-gray-200"
+                            }`}
+                          >
+                            {item.name || item.title}
+                          </button>
+                        );
+                      })}
                   </div>
-                  <p className="mt-2 text-xs text-gray-500">
-                    Select any items that apply. You can also leave this empty
-                    and just describe your request.
-                  </p>
                 </div>
 
-                {/* Request text */}
-                <div>
-                  <label className="block text-xs font-medium text-gray-900 mb-1 uppercase tracking-wider">
-                    Request / Application details *
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                    Application Details *
                   </label>
                   <textarea
                     value={request}
                     onChange={(e) => setRequest(e.target.value)}
                     rows={4}
-                    className="w-full px-3 py-2 text-sm text-gray-900 border-2 border-gray-200 focus:border-gray-900 focus:outline-none transition-colors resize-none"
-                    placeholder="Describe your application, operating conditions and any specific requirements..."
+                    className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm resize-none"
+                    placeholder="Describe your technical requirements..."
                   />
                 </div>
 
-                <div className="pt-2 flex justify-end">
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="px-6 py-3 border-2 border-gray-900 bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {submitting ? "Sending..." : "Submit Request"}
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-4 bg-gray-900 text-white text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-steel-blue transition-all shadow-xl shadow-gray-200 disabled:opacity-50"
+                >
+                  {submitting
+                    ? "Processing Request..."
+                    : "Finalize Selection & Request Quote"}
+                </button>
               </form>
             </div>
           </div>

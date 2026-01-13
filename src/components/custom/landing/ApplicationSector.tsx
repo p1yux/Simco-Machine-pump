@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useRef } from 'react';
-import { pumpTypes } from '@/data/pumpData';
-import PumpCard from '@/components/ui/PumpCard';
-import SectionHeader from '@/components/ui/SectionHeader';
+import { useEffect, useState, useRef } from "react";
+import { pumpTypes } from "@/data/pumpData";
+import PumpCard from "@/components/ui/PumpCard";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function ApplicationSector() {
   const [isVisible, setIsVisible] = useState(false);
@@ -33,18 +33,15 @@ export default function ApplicationSector() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative py-20 md:py-28 bg-white"
-    >
+    <section ref={sectionRef} className="relative py-24 md:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeader
-          title="Identify the right rotary pump for your"
-          subtitle="Application sector"
+          title="Industries Served"
+          subtitle="Precision pumping solutions engineered for diverse industrial sectors and mission-critical applications."
           isVisible={isVisible}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {pumpTypes.map((pump, index) => (
             <PumpCard
               key={pump.id}

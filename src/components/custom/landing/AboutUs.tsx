@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import SectionHeader from '@/components/ui/SectionHeader';
+import { useEffect, useRef, useState } from "react";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function AboutUs() {
   const [isVisible, setIsVisible] = useState(false);
@@ -30,109 +30,108 @@ export default function AboutUs() {
     };
   }, []);
 
-  const pillars = [
+  const specs = [
     {
-      title: 'Vision',
-      copy:
-        'Design pumping and pressurization systems that mirror each customer’s needs, using inventive technologies and bio/eco-friendly materials to meet every expectation.',
+      label: "Founded",
+      value: "1988",
+      desc: "Over 30 years of specialized pump engineering.",
     },
     {
-      title: 'Mission',
-      copy:
-        'Pursue daily excellence by listening closely, responding with agility, and delivering advanced products that respect people and the planet.',
+      label: "Accuracy",
+      value: "±0.02%",
+      desc: "Extreme precision in volumetric discharge.",
     },
     {
-      title: 'Customization',
-      copy:
-        'Catalog pumps are just the start — we co-design tailored solutions around your specifications so the pump fits your process perfectly.',
+      label: "Standards",
+      value: "ISO 9001",
+      desc: "Full compliance with international quality norms.",
     },
     {
-      title: 'Founded in 1988',
-      copy:
-        'Over 30 years focused on self-priming vane pumps for espresso coffee equipment, reverse osmosis, cooling circuits, and misting systems.',
+      label: "Support",
+      value: "24/7",
+      desc: "Direct technical consultation with engineers.",
     },
-  ];
-
-  const sectors = [
-    'Food & beverage',
-    'Industrial processes',
-    'Pharmaceutical',
-    // 'Chemical',
   ];
 
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 md:py-28 bg-white"
+      className="relative py-24 md:py-32 bg-white overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-50 via-white to-white pointer-events-none" />
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-gray-50/50 -skew-x-12 translate-x-1/2 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeader
-          title="About NUERT"
-          subtitle="Three decades refining rotary vane pumps"
+          title="Engineering Reliability into Every Rotation"
+          subtitle="Specialized in high-performance rotary vane pumps for mission-critical industrial applications."
           isVisible={isVisible}
         />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <div className="space-y-8">
-            <div
-              className={`p-8 rounded-3xl bg-gray-900 text-white transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-              }`}
-              style={{ transitionDelay: '120ms' }}
-            >
-              <p className="text-lg md:text-xl leading-relaxed">
-                For more than thirty years, NUERT has poured energy into rotary vane
-                pumps, pairing passion with deep engineering know-how to keep flows
-                reliable, precise, and durable.
+        <div className="grid lg:grid-cols-[1fr_0.8fr] gap-16 items-start">
+          <div
+            className={`transition-all duration-700 ${
+              isVisible
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 -translate-x-8"
+            }`}
+          >
+            <div className="prose prose-lg text-industrial-grey max-w-none">
+              <p className="text-xl font-medium text-gray-900 leading-relaxed mb-6">
+                Since 1988, Simco Machine has been at the forefront of
+                volumetric pump technology, delivering customized solutions that
+                prioritize technical precision and durability.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                {sectors.map((sector) => (
-                  <span
-                    key={sector}
-                    className="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-medium"
-                  >
-                    {sector}
-                  </span>
-                ))}
-              </div>
-            </div>
+              <p className="mb-8">
+                Our rotary vane pumps are engineered with mechanical seals and
+                magnetic drive options, serving high-precision sectors including
+                espresso equipment, water purification, and industrial cooling.
+                We don't just supply pumps; we co-design fluid systems that
+                integrate seamlessly into your OEM processes.
+              </p>
 
-            <div
-              className={`p-8 rounded-3xl border border-gray-200 bg-white shadow-sm transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-              }`}
-              style={{ transitionDelay: '200ms' }}
-            >
-              <h3 className="text-2xl font-semibold text-gray-900 mb-4">
-                Custom design on demand
-              </h3>
-              <p className="text-gray-700 leading-relaxed">
-                Beyond the catalog range, one of our key strengths is developing pumps
-                to match unique requirements. Share your operating conditions and
-                constraints — we will evaluate them together and craft the right fit.
-              </p>
+              <div className="grid sm:grid-cols-2 gap-8 mt-12">
+                <div className="p-6 border-l-2 border-steel-blue bg-gray-50">
+                  <h4 className="text-sm font-bold text-gray-900 uppercase tracking-widest mb-2">
+                    Technical Customization
+                  </h4>
+                  <p className="text-sm">
+                    We adapt every technical specification—from flow rates to
+                    materials—to match your unique operating constraints.
+                  </p>
+                </div>
+                <div className="p-6 border-l-2 border-steel-blue bg-gray-50">
+                  <h4 className="text-sm font-bold text-gray-900 uppercase tracking-widest mb-2">
+                    Industrial Longevity
+                  </h4>
+                  <p className="text-sm">
+                    Built with premium steel and advanced polymers to ensure
+                    zero-defect performance in continuous cycles.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-6">
-            {pillars.map((item, index) => (
+          <div className="grid gap-4">
+            {specs.map((spec, index) => (
               <div
-                key={item.title}
-                className={`p-6 rounded-2xl bg-gray-50 border border-gray-200 transition-all duration-700 ${
+                key={spec.label}
+                className={`p-8 bg-white border border-gray-100 shadow-sm transition-all duration-700 hover:border-steel-blue group ${
                   isVisible
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-6'
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-6"
                 }`}
-                style={{ transitionDelay: `${160 + index * 60}ms` }}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-2">
-                  {item.title}
-                </p>
-                <p className="text-gray-800 leading-relaxed">
-                  {item.copy}
-                </p>
+                <div className="flex justify-between items-end mb-2">
+                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] group-hover:text-steel-blue transition-colors">
+                    {spec.label}
+                  </span>
+                  <span className="text-3xl font-heading font-bold text-gray-900">
+                    {spec.value}
+                  </span>
+                </div>
+                <p className="text-xs text-industrial-grey">{spec.desc}</p>
               </div>
             ))}
           </div>
@@ -141,4 +140,3 @@ export default function AboutUs() {
     </section>
   );
 }
-

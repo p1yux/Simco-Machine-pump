@@ -1,141 +1,93 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function NavBar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
-  const [showNewLogo, setShowNewLogo] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    const timer = setTimeout(() => setShowNewLogo(true), 3000);
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 5);
+      setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      clearTimeout(timer);
-    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const middleLinks = [
-    { href: '/pump-by-sector', label: 'PUMPS BY SECTOR' },
-    { href: '/pumps-by-technology', label: 'PUMPS BY TECHNOLOGY' },
-    { href: '/accessories', label: 'ACCESSORIES' },
+  const navLinks = [
+    { href: "/pump-by-sector", label: "By Sector" },
+    { href: "/pumps-by-technology", label: "By Technology" },
+    { href: "/accessories", label: "Accessories" },
   ];
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 bg-white border-b transition-all duration-300 ${
-          isMounted
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 -translate-y-2'
-        } ${
-          isScrolled ? 'shadow-sm border-gray-200' : 'border-gray-100'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between h-20 px-6 lg:px-8">
-            {/* Left Side - Logo */}
-            <div className="flex-shrink-0">
-              <Link
-                href="/"
-                className="flex items-center gap-4 group"
-              >
-                <div className="relative w-32 h-32 rounded-md overflow-hidden transition-all duration-300 ">
-                  <Image
-                    src="/logo/old.png"
-                    alt="Old logo"
-                    fill
-                    className={`object-contain p-1 transition-opacity duration-700 ${
-                      showNewLogo ? 'opacity-0' : 'opacity-100'
-                    }`}
-                    sizes="96px"
-                    priority
-                  />
-                  {/* {!showNewLogo && (
-                    <span className="absolute left-2 bottom-2 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide bg-black/70 text-white rounded">
-                      Old
-                    </span>
-                  )} */}
-                  <Image
-                    src="/logo/logo.svg"
-                    alt="New logo"
-                    fill
-                    className={`object-contain p-1 transition-opacity duration-700 ${
-                      showNewLogo ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    sizes="96px"
-                    priority
-                  />
-                </div>
-              </Link>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
+        isScrolled
+          ? "bg-white/80 backdrop-blur-md border-gray-200 py-3 shadow-sm"
+          : "bg-white border-transparent py-5"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          {/* Logo Section */}
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative w-12 h-12">
+              <Image
+                src="/logo/logo.svg"
+                alt="Simco Machine Logo"
+                fill
+                className="object-contain"
+                priority
+              />
             </div>
-
-            {/* Middle - Three Links */}
-            <div className="hidden lg:flex items-center h-full">
-              <div className="flex items-center h-full gap-1">
-                {middleLinks.map((link, index) => (
-                  <div key={index} className="h-full flex items-center">
-                    <Link
-                      href={link.href}
-                      className="px-5 py-2 text-xs font-medium text-gray-700 uppercase tracking-wider h-full flex items-center border-b-2 border-transparent hover:border-gray-900 hover:text-gray-900 transition-all duration-200 hover:scale-105"
-                    >
-                      {link.label}
-                    </Link>
-                    {index < middleLinks.length - 1 && (
-                      <div className="h-6 w-px bg-gray-200 mx-1" />
-                    )}
-                  </div>
-                ))}
-              </div>
+            <div className="flex flex-col">
+              <span className="text-xl font-heading font-bold tracking-tight text-gray-900 leading-none">
+                SIMCO
+              </span>
+              <span className="text-[10px] font-bold tracking-[0.2em] text-industrial-grey uppercase">
+                Machine
+              </span>
             </div>
+          </Link>
 
-            {/* Right Side - Distributor tag + Contact button */}
-            <div className="flex-shrink-0">
-              <div className="flex items-center gap-3">
-                <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wide text-gray-700">
-                  SIMCO SODA FOUNTAINS PVT.LTD.
-                </span>
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-8">
+            <div className="flex items-center gap-1">
+              {navLinks.map((link) => (
                 <Link
-                  href="/#contact-section"
-                  className="inline-flex items-center gap-2 px-4 py-2 border-2 border-gray-900 bg-gray-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-white hover:text-gray-900 transition-all duration-200"
-                >
-                  Contact Us
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Middle Links */}
-        <div className="lg:hidden border-t border-gray-100">
-          <div className="px-6 py-3">
-            <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
-              {middleLinks.map((link, index) => (
-                <Link
-                  key={index}
+                  key={link.href}
                   href={link.href}
-                  className="flex-shrink-0 px-4 py-2 text-xs font-medium text-gray-700 uppercase tracking-wider whitespace-nowrap border-b-2 border-transparent hover:border-gray-900 hover:text-gray-900 transition-all duration-200 hover:scale-105"
+                  className="px-4 py-2 text-xs font-semibold text-industrial-grey uppercase tracking-widest hover:text-gray-900 transition-colors relative group"
                 >
                   {link.label}
+                  <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-steel-blue scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                 </Link>
               ))}
-              <Link
-                href="/#contact-section"
-                className="flex-shrink-0 px-4 py-2 text-xs font-medium text-gray-700 uppercase tracking-wider whitespace-nowrap border-b-2 border-transparent hover:border-gray-900 hover:text-gray-900 transition-all duration-200 hover:scale-105"
-              >
-                Contact Us
-              </Link>
             </div>
+            <div className="h-6 w-px bg-gray-200" />
+            <Link
+              href="/#contact-section"
+              className="px-6 py-2.5 bg-gray-900 text-white text-[11px] font-bold uppercase tracking-widest hover:bg-steel-blue transition-all duration-300 shadow-lg shadow-gray-200"
+            >
+              Contact Us
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button - can be added later if needed, keeping it simple for now */}
+          <div className="lg:hidden">
+            <Link
+              href="/#contact-section"
+              className="px-4 py-2 bg-gray-900 text-white text-[10px] font-bold uppercase tracking-widest"
+            >
+              Contact
+            </Link>
           </div>
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 }

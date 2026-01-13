@@ -1,36 +1,35 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/custom/navigations/NavBar";
 import Footer from "@/components/custom/navigations/Footer";
-import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
 export const metadata = {
-  title: "Nuert",
-  description: "Volumetric Vane Pump",
+  title: "Simco Machine | Precision Engineering & Industrial Pumps",
+  description:
+    "High-performance rotary vane pumps and precision engineering solutions for industrial applications.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${ibmPlexSans.variable} font-sans antialiased`}
       >
         {/* <SmoothScrollProvider> */}
-          <NavBar />
-          <main className="pt-24 lg:pt-20">
-            {children}
-          </main>
-          <Footer />
+        <NavBar />
+        <main className="pt-24 lg:pt-20">{children}</main>
+        <Footer />
         {/* </SmoothScrollProvider> */}
       </body>
     </html>

@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { collection, getDocs } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 
 export default function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -13,12 +13,13 @@ export default function HeroSection() {
   const [currentPumpIndex, setCurrentPumpIndex] = useState(0);
   const [loadingPumps, setLoadingPumps] = useState(true);
   const flowRateLabel = (rates) => {
-    if (!Array.isArray(rates) || rates.length === 0) return 'Flow rate not specified';
+    if (!Array.isArray(rates) || rates.length === 0)
+      return "Flow rate not specified";
 
     const numbers = rates
       .flatMap((rate) => {
-        if (typeof rate === 'number') return [rate];
-        if (typeof rate === 'string') {
+        if (typeof rate === "number") return [rate];
+        if (typeof rate === "string") {
           const matches = rate.match(/[\d.]+/g);
           return matches ? matches.map(Number) : [];
         }
@@ -39,20 +40,18 @@ export default function HeroSection() {
     if (pump?.id) return pump.id; // keep Firestore doc IDs exact (case-sensitive)
 
     const base = pump?.slug || pump?.name || pump?.title;
-    if (!base) return 'pump';
-    return base
-      .toString()
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'pump';
+    if (!base) return "pump";
+    return (
+      base
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "pump"
+    );
   };
 
-  const images = [
-    '/hero1.jpg',
-    '/hero2.jpg',
-    '/hero3.jpg',
-  ];
+  const images = ["/hero1.jpg", "/hero2.jpg", "/hero3.jpg"];
 
   useEffect(() => {
     setIsVisible(true);
@@ -71,11 +70,11 @@ export default function HeroSection() {
   useEffect(() => {
     const loadPumps = async () => {
       try {
-        const snapshot = await getDocs(collection(db, 'pumps'));
+        const snapshot = await getDocs(collection(db, "pumps"));
         const pumpsData = snapshot.docs
           .map((doc) => ({
             id: doc.id,
-            ...doc.data() as any,
+            ...(doc.data() as any),
           }))
           .sort((a, b) => {
             const aTime = a.createdAt?.toMillis?.() || 0;
@@ -86,7 +85,7 @@ export default function HeroSection() {
 
         setPumps(pumpsData);
       } catch (error) {
-        console.error('Failed to load pumps', error);
+        console.error("Failed to load pumps", error);
       } finally {
         setLoadingPumps(false);
       }
@@ -107,162 +106,153 @@ export default function HeroSection() {
   }, [pumps.length]);
 
   return (
-    <section className="relative min-h-screen flex items-center bg-white overflow-hidden">
-      <div className="absolute inset-0">
-        {/* Background Image - Replace with actual pump image */}
-        <div className="absolute inset-0 bg-gray-100">
-          {/* Auto-scrolling image carousel */}
-          <div
-            className="absolute inset-0 overflow-hidden z-0 will-change-transform"
-            // data-parallax="0.06"
-          >
-            <div className="relative h-full w-full">
-              {images.map((image, index) => (
-                <div
-                  key={image}
-                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                    index === currentImageIndex 
-                      ? 'opacity-100' 
-                      : 'opacity-0'
-                  }`}
-                >
-                  <Image
-                    src={image}
-                    alt={`Pump image ${index + 1}`}
-                    fill
-                    className="object-cover object-center"
-                    priority={index === 0}
-                    sizes="100vw"
-                    quality={90}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-l" />
-                </div>
-              ))}
-            </div>
-          </div>
-          
-          {/* Gradient overlay for text readability - only on left side */}
-          <div className="absolute left-0 top-0 bottom-0 w-full bg-gradient-to-r from-black/90 via-black/40 to-transparent z-10 pointer-events-none" />
-        </div>
-      </div>
+    <section className="relative min-h-[90vh] flex items-center bg-white overflow-hidden pt-20">
+      {/* Background Pattern/Grid */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(#1a1a1a 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-24 lg:py-32">
-        <div className="grid gap-10 lg:gap-12 lg:grid-cols-[1.15fr_0.85fr] items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="max-w-2xl">
             <div
               className={`transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
               }`}
-              style={{ transitionDelay: '100ms' }}
             >
-              <div className="inline-block mb-8">
-                <div className="px-4 py-2 border border-gray-900 bg-white">
-                  <span className="text-sm font-medium text-gray-900 uppercase tracking-wider">
-                    Trusted by Industries
-                  </span>
+              <div className="flex items-center gap-3 mb-8">
+                <span className="w-8 h-px bg-steel-blue" />
+                <span className="text-xs font-bold text-steel-blue uppercase tracking-[0.3em]">
+                  Engineering Excellence
+                </span>
+              </div>
+
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-gray-900 mb-8 leading-[1.05] tracking-tight">
+                Precision <span className="text-gray-400">Pumping</span>
+                <br />
+                Solutions.
+              </h1>
+
+              <p className="text-lg md:text-xl text-industrial-grey leading-relaxed mb-10 max-w-lg">
+                High-performance rotary vane pumps designed for technical
+                reliability and industrial durability. Tailored for OEMs and
+                complex manufacturing systems.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  href="/#contact-section"
+                  className="px-8 py-4 bg-gray-900 text-white text-xs font-bold uppercase tracking-widest hover:bg-steel-blue transition-all flex items-center justify-center gap-2 group shadow-xl shadow-gray-200"
+                >
+                  Request a Quote
+                  <svg
+                    className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"
+                    />
+                  </svg>
+                </Link>
+                <Link
+                  href="/pumps-by-technology"
+                  className="px-8 py-4 border border-gray-200 text-gray-900 text-xs font-bold uppercase tracking-widest hover:bg-gray-50 transition-all flex items-center justify-center"
+                >
+                  Explore Catalog
+                </Link>
+              </div>
+
+              {/* Trust Indicators */}
+              <div className="mt-16 grid grid-cols-3 gap-8 border-t border-gray-100 pt-8">
+                <div>
+                  <div className="text-2xl font-bold text-gray-900">30+</div>
+                  <div className="text-[10px] font-bold text-industrial-grey uppercase tracking-wider">
+                    Years Exp.
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-gray-900">0.02%</div>
+                  <div className="text-[10px] font-bold text-industrial-grey uppercase tracking-wider">
+                    Tolerance
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-gray-900">Global</div>
+                  <div className="text-[10px] font-bold text-industrial-grey uppercase tracking-wider">
+                    Compliance
+                  </div>
                 </div>
               </div>
             </div>
-
-            <h1
-              className={`text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-6 leading-[1.1] tracking-tight transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: '200ms' }}
-            >
-              High-Performance
-              <br />
-              Rotary Pumps
-            </h1>
-
-            <div
-              className={`space-y-4 text-lg md:text-xl text-white leading-relaxed max-w-xl transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: '300ms' }}
-            >
-              <p>
-                We collaborate with companies to deliver innovative, customized technological solutions that prioritize both people and the environment.
-              </p>
-            </div>
-
-            <div
-              className={`mt-12 transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-              }`}
-              style={{ transitionDelay: '400ms' }}
-            >
-              <div className="w-20 h-px bg-gray-900" />
-            </div>
           </div>
 
-          <div className="relative w-full max-w-xl lg:max-w-none mx-auto">
-            <div className="absolute -inset-3 bg-white/10 blur-2xl rounded-3xl" aria-hidden />
-            <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/85 backdrop-blur shadow-2xl">
-              <div className="relative h-[260px] sm:h-[300px] md:h-[320px]">
-                {loadingPumps && (
-                  <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-700">
-                    Loading pumps...
-                  </div>
-                )}
+          <div className="relative">
+            {/* Visual Element: Industrial Frame */}
+            <div className="absolute -inset-10 border border-gray-100 rounded-[3rem] opacity-50 pointer-events-none" />
 
-                {pumps.length === 0 && !loadingPumps && (
-                  <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-700 px-6 text-center">
-                    No pumps available right now.
-                  </div>
-                )}
-
-                {pumps.map((pump, index) => {
-                  const imageUrl = pump.image || pump.images?.[0] || '/hero1.jpg';
-                  const flowRateDisplay = flowRateLabel(pump.flowRates);
-
-                  return (
+            <div className="relative aspect-square w-full max-w-[500px] mx-auto">
+              <div className="absolute inset-0 bg-gray-50 rounded-2xl overflow-hidden border border-gray-100">
+                {pumps.length > 0 ? (
+                  pumps.map((pump, index) => (
                     <div
                       key={pump.id || index}
-                      className={`absolute inset-0 transition-all duration-700 ease-out ${
+                      className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
                         index === currentPumpIndex
-                          ? 'opacity-100 translate-x-0'
-                          : 'opacity-0 translate-x-8'
+                          ? "opacity-100 scale-100"
+                          : "opacity-0 scale-105"
                       }`}
                     >
-                      <Link
-                        href={`/pumps-by-technology/${pumpSlug(pump)}`}
-                        className="block h-full"
-                      >
-                        <div className="grid h-full sm:grid-cols-[1.1fr_0.9fr]">
-                          <div className="relative">
-                            <Image
-                              src={imageUrl}
-                              alt={pump.name || 'Pump'}
-                              fill
-                              className="object-cover"
-                              sizes="50vw"
-                              priority={index === 0}
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-r from-black/10 to-transparent" />
-                          </div>
-                          <div className="p-5 sm:p-6 flex flex-col justify-center space-y-3 bg-white">
-                            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500">
-                              Featured Pump
-                            </div>
-                            <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 leading-tight">
-                              {pump.name || 'Pump Name'}
-                            </h3>
-                            <p className="text-sm sm:text-base text-gray-700 line-clamp-2">
-                              {pump.title || 'High-efficiency rotary pump'}
-                            </p>
-                            <div className="pt-1.5">
-                              <div className="text-xs sm:text-sm font-medium text-gray-500">Flow rate</div>
-                              <div className="text-base sm:text-lg font-semibold text-gray-900">
-                                {flowRateDisplay}
-                              </div>
-                            </div>
-                          </div>
+                      <Image
+                        src={pump.image || pump.images?.[0] || "/hero1.jpg"}
+                        alt={pump.name}
+                        fill
+                        className="object-cover"
+                        priority={index === 0}
+                      />
+                      {/* Product Overlay */}
+                      <div className="absolute bottom-6 left-6 right-6 p-6 bg-white/90 backdrop-blur border border-white shadow-2xl rounded-xl">
+                        <div className="text-[10px] font-bold text-steel-blue uppercase tracking-widest mb-1">
+                          Featured Model
                         </div>
-                      </Link>
+                        <div className="text-xl font-bold text-gray-900">
+                          {pump.name}
+                        </div>
+                        <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                          <div className="text-xs text-industrial-grey">
+                            Flow Rate:{" "}
+                            <span className="font-bold text-gray-900">
+                              {flowRateLabel(pump.flowRates)}
+                            </span>
+                          </div>
+                          <Link
+                            href={`/pumps-by-technology/${pumpSlug(pump)}`}
+                            className="text-[10px] font-bold uppercase tracking-widest text-steel-blue hover:text-muted-navy transition-colors"
+                          >
+                            Details →
+                          </Link>
+                        </div>
+                      </div>
                     </div>
-                  );
-                })}
+                  ))
+                ) : (
+                  <div className="w-full h-full bg-gray-50 flex items-center justify-center">
+                    <div className="animate-pulse flex flex-col items-center">
+                      <div className="w-12 h-12 bg-gray-200 rounded-full mb-4" />
+                      <div className="h-4 w-32 bg-gray-200 rounded" />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
