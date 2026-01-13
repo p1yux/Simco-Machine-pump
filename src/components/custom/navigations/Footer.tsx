@@ -1,29 +1,59 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
+import Link from "next/link";
 
 export default function Footer() {
   const pumpsBySector = [
-    { name: 'Pumps for food liquids', href: '/pump-by-sector/food-liquids-pumps' },
-    { name: 'Pumps for coffee machines', href: '/pump-by-sector/coffee-machine-pumps' },
-    { name: 'Pumps for water purification', href: '/pump-by-sector/water-purification-pumps' },
-    { name: 'Pumps for nebulizer machines', href: '/pump-by-sector/nebulizer-pumps' },
-    { name: 'Pumps for steam generators', href: '/pump-by-sector/steam-generators-pumps' },
-    { name: 'Pumps for chemical mixtures', href: '/pump-by-sector/chemical-mixture-pumps' },
-    { name: 'Pumps for car wash systems', href: '/pump-by-sector/car-wash-systems-pumps' },
-    { name: 'Pumps for cooling circuits', href: '/pump-by-sector/cooling-circuits-pumps' },
+    {
+      name: "Pumps for food liquids",
+      href: "/pump-by-sector/food-liquids-pumps",
+    },
+    {
+      name: "Pumps for coffee machines",
+      href: "/pump-by-sector/coffee-machine-pumps",
+    },
+    {
+      name: "Pumps for water purification",
+      href: "/pump-by-sector/water-purification-pumps",
+    },
+    {
+      name: "Pumps for nebulizer machines",
+      href: "/pump-by-sector/nebulizer-pumps",
+    },
+    {
+      name: "Pumps for steam generators",
+      href: "/pump-by-sector/steam-generators-pumps",
+    },
+    {
+      name: "Pumps for chemical mixtures",
+      href: "/pump-by-sector/chemical-mixture-pumps",
+    },
+    {
+      name: "Pumps for car wash systems",
+      href: "/pump-by-sector/car-wash-systems-pumps",
+    },
+    {
+      name: "Pumps for cooling circuits",
+      href: "/pump-by-sector/cooling-circuits-pumps",
+    },
   ];
 
   const pumpsByTechnology = [
-    { name: 'Positive displacement vane pumps with mechanical seal', href: '/pumps-by-technology/technology/mechanical-seal-pumps' },
-    { name: 'Magnetic drive vane pumps', href: '/pumps-by-technology/technology/magnetic-drive-pumps' },
+    {
+      name: "Positive displacement vane pumps with mechanical seal",
+      href: "/pumps-by-technology/technology/mechanical-seal-pumps",
+    },
+    {
+      name: "Magnetic drive vane pumps",
+      href: "/pumps-by-technology/technology/magnetic-drive-pumps",
+    },
   ];
 
   const accessories = [
-    { name: 'Couplings and adapters for pumps' },
-    { name: 'Anti-condensation shells for pumps' },
-    { name: 'External bypass for pumps' },
-    { name: 'Plastic spacers for pumps' },
+    { name: "Couplings and adapters for pumps" },
+    { name: "Anti-condensation shells for pumps" },
+    { name: "External bypass for pumps" },
+    { name: "Plastic spacers for pumps" },
   ];
 
   return (
@@ -41,19 +71,27 @@ export default function Footer() {
                 <p>Shop no 1, Ground Floor, Dhanlaxmi Complex</p>
                 <p>Kewdawadi Main Road, Rajkot,Gujarat</p>
               </div>
-              
+
               {/* <div>
                 <p className="font-medium text-gray-900 mb-1">VAT & SDI</p>
                 <p>Vat IT01110930938</p>
                 <p>SDI T04ZHR3</p>
               </div> */}
-              
+
               <div>
                 <p className="font-medium text-white mb-1">Contact</p>
-                <p>Phone: <a href="tel:+9198259590600" className="hover:text-gray-900 transition-colors">98259590600</a></p>
+                <p>
+                  Phone:{" "}
+                  <a
+                    href="tel:+9198259590600"
+                    className="hover:text-gray-900 transition-colors"
+                  >
+                    98259590600
+                  </a>
+                </p>
                 {/* <p>Fax: 04341841304</p> */}
                 <p>
-                  E-mail:{' '}
+                  E-mail:{" "}
                   <a
                     href="mailto:sales@nuert.it"
                     className="hover:text-white transition-colors"
@@ -112,7 +150,9 @@ export default function Footer() {
               {accessories.map((accessory, index) => (
                 <li key={index}>
                   <Link
-                    href={`/accessories/${accessory.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    href={`/accessories/${accessory.name
+                      .toLowerCase()
+                      .replace(/\s+/g, "-")}`}
                     className="text-sm text-white/60 hover:text-white transition-colors duration-200 block"
                   >
                     {accessory.name}
@@ -127,7 +167,9 @@ export default function Footer() {
         <div className="pt-8 border-t border-gray-200">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-sm text-white/60">
-              <p>© {new Date().getFullYear()} Nuert. All rights reserved.</p>
+              <p>
+                © {new Date().getFullYear()} Simco Machine. All rights reserved.
+              </p>
             </div>
             <div className="flex items-center gap-6 text-sm text-white/60">
               <Link
@@ -137,7 +179,7 @@ export default function Footer() {
                 Privacy Policy
               </Link>
               <Link
-                href="/terms"
+                href="/terms-of-service"
                 className="hover:text-white transition-colors"
               >
                 Terms of Service
@@ -149,4 +191,3 @@ export default function Footer() {
     </footer>
   );
 }
-

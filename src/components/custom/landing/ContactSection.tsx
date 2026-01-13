@@ -120,7 +120,45 @@ export default function ContactSection() {
       // Send to Zoho CRM
       const [fName, ...lNameParts] = fullName.trim().split(" ");
       const lName = lNameParts.join(" ") || fName;
-      const fNameReal = lNameParts.length > 0 ? fName : "";
+      const fNameReal = lNameParts.length > 0 ? fName : "N/A"; // Use N/A if first name is missing
+
+      const requestId = `REQ-${Date.now()}-${Math.random()
+        .toString(36)
+        .substr(2, 5)
+        .toUpperCase()}`;
+
+      // Prepare items for Zoho subform
+      const items = [
+        ...selectedPumpDetails.map((p) => ({
+          type: "pump",
+          id: p.id,
+          name: p.name || p.title,
+          title: p.title,
+          imageUrl:
+            Array.isArray(p.images) && p.images.length > 0
+              ? p.images[0]
+              : p.image,
+          unitPrice: p.price,
+          quantity: 1,
+          technology: p.technology,
+          flowRate:
+            Array.isArray(p.flowRates) && p.flowRates.length > 0
+              ? p.flowRates[0]
+              : undefined,
+        })),
+        ...selectedAccessoryDetails.map((a) => ({
+          type: "accessory",
+          id: a.id,
+          name: a.name || a.title,
+          title: a.title,
+          imageUrl:
+            Array.isArray(a.images) && a.images.length > 0
+              ? a.images[0]
+              : a.image,
+          unitPrice: a.price,
+          quantity: 1,
+        })),
+      ];
 
       try {
         const zohoResponse = await fetch("/api/create-lead", {
@@ -133,13 +171,17 @@ export default function ContactSection() {
             Last_Name: lName,
             Email: email.trim(),
             Phone: phone.trim(),
-            Company: company.trim() || "Simco Machine Lead",
+            Company: company.trim() || "Individual",
             Description: `Request: ${request.trim()}\n\nSelected Pumps: ${selectedPumpDetails
               .map((p) => p.name || p.title)
               .join(", ")}\nSelected Accessories: ${selectedAccessoryDetails
               .map((a) => a.name || a.title)
               .join(", ")}`,
             Lead_Source: "Website Landing Page",
+            Request_ID: requestId,
+            Contact_Full_Name: fullName.trim(),
+            items: items,
+            Items_JSON: JSON.stringify(items),
           }),
         });
 
