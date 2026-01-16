@@ -75,135 +75,65 @@ export default function ContactSection() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
-
     if (!fullName || !email || !request) {
-      setError("Please fill in Full Name, Email and Request.");
+      setError("Identity and Request are mandatory.");
       return;
     }
 
     setSubmitting(true);
+    setError("");
+    setSuccess("");
+
     try {
-      const selectedPumpIds = selectedItems
-        .filter((v) => v.startsWith("pump:"))
-        .map((v) => v.replace("pump:", ""));
-      const selectedAccessoryIds = selectedItems
-        .filter((v) => v.startsWith("accessory:"))
-        .map((v) => v.replace("accessory:", ""));
+      const selectedItemsDetails = [
+        ...pumps.filter((p) => selectedItems.includes(`pump:${p.id}`)),
+        ...accessories.filter((a) =>
+          selectedItems.includes(`accessory:${a.id}`)
+        ),
+      ];
 
-      const selectedPumpDetails = pumps.filter((p) =>
-        selectedPumpIds.includes(p.id)
-      );
-      const selectedAccessoryDetails = accessories.filter((a) =>
-        selectedAccessoryIds.includes(a.id)
-      );
+      // Single call to handle CRM + Email + Orchestration
+      const response = await fetch("/api/create-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          company,
+          request,
+          items: selectedItemsDetails,
+        }),
+      });
 
-      // Add to Firebase (existing)
+      const { zohoId, error: apiError } = await response.json();
+      if (!response.ok) throw new Error(apiError || "Submission failed");
+
+      // Record in Firestore for local tracking
       await addDoc(collection(db, "requests"), {
         fullName: fullName.trim(),
-        company: company.trim(),
-        phone: phone.trim(),
         email: email.trim(),
+        phone: phone.trim(),
+        company: company.trim(),
         request: request.trim(),
-        pumpIds: selectedPumpDetails.map((p) => p.id),
-        pumpNames: selectedPumpDetails.map(
-          (p) => p.name || p.title || "(Unnamed pump)"
-        ),
-        accessoryIds: selectedAccessoryDetails.map((a) => a.id),
-        accessoryNames: selectedAccessoryDetails.map(
-          (a) => a.name || a.title || "(Accessory)"
-        ),
+        zohoId: zohoId || null,
+        items: selectedItemsDetails.map((i) => ({
+          id: i.id,
+          name: i.name || i.title,
+        })),
         createdAt: new Date(),
       });
 
-      // Send to Zoho CRM
-      const [fName, ...lNameParts] = fullName.trim().split(" ");
-      const lName = lNameParts.join(" ") || fName;
-      const fNameReal = lNameParts.length > 0 ? fName : "N/A"; // Use N/A if first name is missing
-
-      const requestId = `REQ-${Date.now()}-${Math.random()
-        .toString(36)
-        .substr(2, 5)
-        .toUpperCase()}`;
-
-      // Prepare items for Zoho subform
-      const items = [
-        ...selectedPumpDetails.map((p) => ({
-          type: "pump",
-          id: p.id,
-          name: p.name || p.title,
-          title: p.title,
-          imageUrl:
-            Array.isArray(p.images) && p.images.length > 0
-              ? p.images[0]
-              : p.image,
-          unitPrice: p.price,
-          quantity: 1,
-          technology: p.technology,
-          flowRate:
-            Array.isArray(p.flowRates) && p.flowRates.length > 0
-              ? p.flowRates[0]
-              : undefined,
-        })),
-        ...selectedAccessoryDetails.map((a) => ({
-          type: "accessory",
-          id: a.id,
-          name: a.name || a.title,
-          title: a.title,
-          imageUrl:
-            Array.isArray(a.images) && a.images.length > 0
-              ? a.images[0]
-              : a.image,
-          unitPrice: a.price,
-          quantity: 1,
-        })),
-      ];
-
-      try {
-        const zohoResponse = await fetch("/api/create-lead", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            First_Name: fNameReal,
-            Last_Name: lName,
-            Email: email.trim(),
-            Phone: phone.trim(),
-            Company: company.trim() || "Individual",
-            Description: `Request: ${request.trim()}\n\nSelected Pumps: ${selectedPumpDetails
-              .map((p) => p.name || p.title)
-              .join(", ")}\nSelected Accessories: ${selectedAccessoryDetails
-              .map((a) => a.name || a.title)
-              .join(", ")}`,
-            Lead_Source: "Website Landing Page",
-            Request_ID: requestId,
-            Contact_Full_Name: fullName.trim(),
-            items: items,
-            Items_JSON: JSON.stringify(items),
-          }),
-        });
-
-        if (!zohoResponse.ok) {
-          const zohoError = await zohoResponse.json();
-          console.error("Zoho API error:", zohoError);
-        }
-      } catch (zohoErr) {
-        console.error("Failed to sync with Zoho:", zohoErr);
-        // We don't block the UI success if Zoho fails, as it's already in Firebase
-      }
-
-      setSuccess("Your request has been submitted. We will contact you soon.");
+      setSuccess("Success! Our engineering team will contact you shortly.");
       setFullName("");
-      setCompany("");
-      setPhone("");
       setEmail("");
+      setPhone("");
+      setCompany("");
       setRequest("");
       setSelectedItems([]);
-    } catch (err) {
-      console.error("Failed to submit request:", err);
-      setError("Failed to submit your request. Please try again.");
+    } catch (err: any) {
+      console.error("Submission Error:", err);
+      setError(err.message || "Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
