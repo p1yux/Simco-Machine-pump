@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
-import { collection, getDocs } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import Image from 'next/image';
-import Link from 'next/link';
-import ContactSection from '@/components/custom/landing/ContactSection';
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+import Image from "next/image";
+import Link from "next/link";
+import ContactSection from "@/components/custom/landing/ContactSection";
 
 export default function AccessoryDetailPage() {
   const params = useParams();
@@ -22,42 +22,45 @@ export default function AccessoryDetailPage() {
 
   const loadAccessory = async () => {
     try {
-      const snap = await getDocs(collection(db, 'accessories'));
+      const snap = await getDocs(collection(db, "accessories"));
       const items = snap.docs.map((d) => ({ id: d.id, ...d.data() } as any));
       const found = items.find(
         (i) =>
           i.id === params.accessory ||
-          (i.name && i.name.toLowerCase().replace(/\s+/g, '-') === params.accessory) ||
-          (i.title && i.title.toLowerCase().replace(/\s+/g, '-') === params.accessory)
+          (i.name &&
+            i.name.toLowerCase().replace(/\s+/g, "-") === params.accessory) ||
+          (i.title &&
+            i.title.toLowerCase().replace(/\s+/g, "-") === params.accessory)
       );
       setAccessory(found || null);
       setCurrentImageIndex(0);
     } catch (err) {
-      console.error('Failed to load accessory:', err);
+      console.error("Failed to load accessory:", err);
     } finally {
       setLoading(false);
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <p className="text-gray-600">Loading accessory...</p>
-      </div>
-    );
-  }
+  if (loading) return <div className="min-h-screen bg-white" />;
 
   if (!accessory) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center px-6 text-center">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-3">Accessory not found</h1>
-          <p className="text-gray-600 mb-6">Please check the link or go back.</p>
+      <div className="min-h-screen bg-white flex items-center justify-center pt-32 px-6">
+        <div className="text-center max-w-xl">
+          <span className="text-[10px] font-bold text-gray-300 uppercase tracking-[.5em] block mb-8">
+            Error_Unit_Null
+          </span>
+          <h1 className="text-4xl font-heading font-bold text-gray-900 mb-8 tracking-tighter">
+            Component Not Indexed.
+          </h1>
           <Link
             href="/accessories"
-            className="inline-block px-6 py-3 border-2 border-gray-900 bg-gray-900 text-white hover:bg-gray-800 transition-colors font-medium"
+            className="inline-flex items-center gap-4 group"
           >
-            Back to Accessories
+            <span className="text-xs font-bold text-gray-900 uppercase tracking-widest">
+              Return to Catalog
+            </span>
+            <div className="w-8 h-px bg-gray-900 group-hover:w-16 transition-all duration-500" />
           </Link>
         </div>
       </div>
@@ -71,110 +74,167 @@ export default function AccessoryDetailPage() {
       ? [accessory.image]
       : [];
 
-  const handleNextImage = () => {
-    if (!images.length) return;
-    setCurrentImageIndex((prev) => (prev + 1) % images.length);
-  };
-
-  const handlePrevImage = () => {
-    if (!images.length) return;
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
-
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center bg-white overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left - Carousel */}
-            {images.length > 0 && (
-              <div
-                className={`relative w-full aspect-square bg-gray-100 border-2 border-gray-900 overflow-hidden transition-all duration-700 ${
-                  isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-                }`}
-                style={{ transitionDelay: '150ms' }}
-              >
-                <Image
-                  src={images[currentImageIndex]}
-                  alt={accessory.name || accessory.title}
-                  fill
-                  className="object-contain object-center"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
+    <div className="min-h-screen bg-white pt-20">
+      <section className="relative min-h-[80vh] flex items-center bg-white overflow-hidden border-b border-gray-50">
+        {/* Technical Grid Overlay */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-[0.02]">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)`,
+              backgroundSize: "80px 80px",
+            }}
+          />
+        </div>
 
-                {images.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handlePrevImage}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 border-2 border-gray-900 bg-white/90 text-gray-900 flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all duration-200"
-                      aria-label="Previous image"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleNextImage}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 border-2 border-gray-900 bg-white/90 text-gray-900 flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all duration-200"
-                      aria-label="Next image"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
-                      {images.map((_, idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => setCurrentImageIndex(idx)}
-                          className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                            idx === currentImageIndex ? 'bg-gray-900 w-4' : 'bg-gray-400 hover:bg-gray-600'
-                          }`}
-                          aria-label={`Go to image ${idx + 1}`}
-                        />
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
-
-            {/* Right - Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full py-20">
+          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-24 items-center">
+            {/* Carousel Segment */}
             <div
-              className={`transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              className={`relative transition-all duration-1000 ${
+                isVisible
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 -translate-x-12"
               }`}
             >
-              <div className="inline-block px-4 py-2 border-2 border-gray-900 bg-white mb-6">
-                <span className="text-sm font-medium text-gray-900 uppercase tracking-wider">
-                  Accessory
+              <div className="relative aspect-square bg-gray-50 border border-gray-100 p-12 overflow-hidden flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-700">
+                {images.length > 0 && (
+                  <Image
+                    src={images[currentImageIndex]}
+                    alt={accessory.name || accessory.title}
+                    fill
+                    className="object-contain p-8 transform hover:scale-105 transition-transform duration-1000"
+                    priority
+                  />
+                )}
+
+                {/* ID Label */}
+                <span className="absolute top-6 left-6 text-[10px] font-mono text-gray-300 uppercase tracking-widest">
+                  UNIT_REF: {accessory.id?.slice(0, 8).toUpperCase()}
+                </span>
+                <span className="absolute bottom-6 right-6 text-[10px] font-mono text-gray-300">
+                  MODUL_SYS_v4.2
                 </span>
               </div>
 
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 leading-[1.1] tracking-tight">
-                {accessory.name || accessory.title}
+              {images.length > 1 && (
+                <div className="mt-8 flex items-center justify-between border-t border-gray-100 pt-8">
+                  <div className="flex gap-4">
+                    <button
+                      onClick={() =>
+                        setCurrentImageIndex(
+                          (prev) => (prev - 1 + images.length) % images.length
+                        )
+                      }
+                      className="w-12 h-12 border border-gray-100 flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all"
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1}
+                          d="M15 19l-7-7 7-7"
+                        />
+                      </svg>
+                    </button>
+                    <button
+                      onClick={() =>
+                        setCurrentImageIndex(
+                          (prev) => (prev + 1) % images.length
+                        )
+                      }
+                      className="w-12 h-12 border border-gray-100 flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all"
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1}
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="flex gap-1.5">
+                    {images.map((_, i) => (
+                      <div
+                        key={i}
+                        className={`h-0.5 transition-all duration-500 ${
+                          i === currentImageIndex
+                            ? "w-12 bg-gray-900"
+                            : "w-6 bg-gray-100"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Spec Segment */}
+            <div
+              className={`transition-all duration-1000 ${
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-12"
+              }`}
+            >
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-12 h-px bg-gray-900" />
+                <span className="text-[10px] font-bold text-gray-900 uppercase tracking-[.4em]">
+                  Integrated_Auxiliary
+                </span>
+              </div>
+
+              <h1 className="text-5xl md:text-7xl font-heading font-bold text-gray-900 mb-8 leading-[0.9] tracking-tighter">
+                {accessory.name || accessory.title} <br />
+                <span className="font-serif italic font-normal text-gray-400 font-accent">
+                  Component.
+                </span>
               </h1>
 
-              {accessory.title && accessory.title !== accessory.name && (
-                <h2 className="text-xl md:text-2xl text-gray-600 mb-4">{accessory.title}</h2>
-              )}
-
               {accessory.about && (
-                <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-6">
+                <p className="text-lg text-gray-500 font-light leading-relaxed mb-12 max-w-lg">
                   {accessory.about}
                 </p>
               )}
 
+              <div className="space-y-12 mb-16">
+                <div className="group">
+                  <span className="text-[10px] font-mono text-gray-300 uppercase tracking-widest block mb-4">
+                    Functional_Status
+                  </span>
+                  <div className="flex items-center gap-4">
+                    <div className="w-2 h-2 rounded-full bg-green-500" />
+                    <span className="text-sm font-bold text-gray-900 uppercase tracking-widest leading-none">
+                      Qualified_for_Integration
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               <a
                 href="#contact-section"
-                className="inline-flex items-center gap-3 px-6 py-3 border-2 border-gray-900 bg-gray-900 text-white hover:bg-gray-800 transition-colors font-semibold"
+                className="group relative inline-flex flex-col items-start gap-4"
               >
-                Get a Quote
+                <span className="text-sm font-bold text-gray-900 uppercase tracking-[.3em]">
+                  Configure Integration
+                </span>
+                <div className="w-12 h-px bg-gray-900 group-hover:w-32 transition-all duration-700" />
+                <span className="text-[9px] font-serif italic text-gray-400 opacity-0 group-hover:opacity-100 transition-all duration-700">
+                  Request Technical Installation Guide
+                </span>
               </a>
             </div>
           </div>
@@ -185,5 +245,3 @@ export default function AccessoryDetailPage() {
     </div>
   );
 }
-
-

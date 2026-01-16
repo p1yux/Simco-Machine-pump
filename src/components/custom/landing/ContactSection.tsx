@@ -15,7 +15,7 @@ export default function ContactSection() {
   const [request, setRequest] = useState("");
   const [pumps, setPumps] = useState([]);
   const [accessories, setAccessories] = useState([]);
-  const [selectedItems, setSelectedItems] = useState([]); // store "pump:<id>" or "accessory:<id>"
+  const [selectedItems, setSelectedItems] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -24,22 +24,14 @@ export default function ContactSection() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
+          if (entry.isIntersecting) setIsVisible(true);
         });
       },
       { threshold: 0.1 }
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
     };
   }, []);
 
@@ -47,36 +39,22 @@ export default function ContactSection() {
     const loadData = async () => {
       try {
         const pumpsSnap = await getDocs(collection(db, "pumps"));
-        const pumpsData = pumpsSnap.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-        setPumps(pumpsData);
-
+        setPumps(pumpsSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
         const accSnap = await getDocs(collection(db, "accessories"));
-        const accData = accSnap.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-        setAccessories(accData);
+        setAccessories(
+          accSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() }))
+        );
       } catch (err) {
         console.error("Failed to load form options:", err);
       }
     };
-
     loadData();
   }, []);
-
-  const handleSelectionChange = (e) => {
-    const options = Array.from(e.target.selectedOptions || []);
-    const values = options.map((opt: any) => opt.value);
-    setSelectedItems(values);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!fullName || !email || !request) {
-      setError("Identity and Request are mandatory.");
+      setError("Please provide all required technical details.");
       return;
     }
 
@@ -92,7 +70,6 @@ export default function ContactSection() {
         ),
       ];
 
-      // Single call to handle CRM + Email + Orchestration
       const response = await fetch("/api/create-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -109,7 +86,6 @@ export default function ContactSection() {
       const { zohoId, error: apiError } = await response.json();
       if (!response.ok) throw new Error(apiError || "Submission failed");
 
-      // Record in Firestore for local tracking
       await addDoc(collection(db, "requests"), {
         fullName: fullName.trim(),
         email: email.trim(),
@@ -124,7 +100,9 @@ export default function ContactSection() {
         createdAt: new Date(),
       });
 
-      setSuccess("Success! Our engineering team will contact you shortly.");
+      setSuccess(
+        "Submission received. An application engineer will contact you."
+      );
       setFullName("");
       setEmail("");
       setPhone("");
@@ -132,8 +110,7 @@ export default function ContactSection() {
       setRequest("");
       setSelectedItems([]);
     } catch (err: any) {
-      console.error("Submission Error:", err);
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(err.message || "An error occurred during transmission.");
     } finally {
       setSubmitting(false);
     }
@@ -143,201 +120,167 @@ export default function ContactSection() {
     <section
       id="contact-section"
       ref={sectionRef}
-      className="relative py-24 md:py-32 bg-gray-50 overflow-hidden"
+      className="relative py-32 bg-white overflow-hidden border-t border-gray-50"
     >
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(#1a1a1a 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
+      {/* Background Technical Element */}
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gray-50/30 -z-0 pointer-events-none border-l border-gray-50" />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left Side: Technical Support & Direct Contact */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-24 items-start">
           <div
-            className={`transition-all duration-700 ${
+            className={`transition-all duration-1000 ${
               isVisible
                 ? "opacity-100 translate-x-0"
                 : "opacity-0 -translate-x-12"
             }`}
           >
-            <div className="flex items-center gap-3 mb-8">
-              <span className="w-8 h-px bg-steel-blue" />
-              <span className="text-xs font-bold text-steel-blue uppercase tracking-[0.3em]">
-                Direct Consult
+            <div className="inline-flex items-center gap-4 mb-10 group">
+              <div className="w-12 h-px bg-gray-900 group-hover:w-20 transition-all duration-500" />
+              <span className="text-[11px] font-bold text-gray-900 uppercase tracking-[0.4em]">
+                Direct Consultant
               </span>
             </div>
 
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-gray-900 mb-8 leading-tight tracking-tight">
-              Talk to an
-              <br />
-              <span className="text-gray-400">Engineer.</span>
+            <h2 className="text-5xl md:text-7xl font-heading font-bold text-gray-900 mb-10 leading-[0.9] tracking-tighter">
+              Application <br />
+              <span className="font-serif italic font-normal text-gray-400">
+                Engineering.
+              </span>
             </h2>
 
-            <p className="text-lg text-industrial-grey leading-relaxed mb-12 max-w-lg">
-              Our technical team is ready to assist with pump selection, system
-              integration, and custom configuration for your industrial
-              application.
+            <p className="text-lg text-gray-500 font-light leading-relaxed mb-16 max-w-md">
+              Collaborate directly with our technical experts to specify the
+              ideal configuration for your industrial requirements.
             </p>
 
-            <div className="space-y-8">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-white border border-gray-100 flex items-center justify-center text-steel-blue flex-shrink-0">
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-gray-900 uppercase tracking-widest mb-1">
-                    Direct Line
-                  </h4>
-                  <p className="text-lg font-heading font-bold text-gray-900">
-                    +91 98259 59000
+            <div className="space-y-12">
+              {[
+                {
+                  label: "Technical Support",
+                  value: "+91 98259 59000",
+                  detail: "Mon-Sat / 09:00 - 18:00 IST",
+                },
+                {
+                  label: "Global Sales",
+                  value: "sales@simcomachine.com",
+                  detail: "24h Response Standard",
+                },
+              ].map((item, i) => (
+                <div key={i} className="group">
+                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">
+                    {item.label}
+                  </span>
+                  <p className="text-xl font-heading font-bold text-gray-900 mb-1">
+                    {item.value}
+                  </p>
+                  <p className="text-xs text-gray-400 font-light">
+                    {item.detail}
                   </p>
                 </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-white border border-gray-100 flex items-center justify-center text-steel-blue flex-shrink-0">
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-gray-900 uppercase tracking-widest mb-1">
-                    Email Inquiry
-                  </h4>
-                  <p className="text-lg font-heading font-bold text-gray-900">
-                    sales@simcomachine.com
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
 
-            <div className="mt-16 p-8 bg-white border border-gray-100 rounded-2xl">
+            <div className="mt-20 pt-10 border-t border-gray-100">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[10px] font-bold text-green-600 uppercase tracking-widest">
-                  Engineering Status: Online
+                <div className="w-2 h-2 rounded-full bg-gray-900" />
+                <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest">
+                  System_Status: READY
                 </span>
               </div>
-              <p className="text-xs text-industrial-grey">
-                Standard response time for technical RFQs is within 4 business
-                hours.
+              <p className="text-[11px] text-gray-400 leading-relaxed font-mono uppercase">
+                Technical specifications provided in the form will be analyzed
+                by our engineering department prior to first contact.
               </p>
             </div>
           </div>
 
-          {/* Right Side: RFQ Form */}
           <div
-            className={`transition-all duration-700 ${
+            className={`transition-all duration-1000 delay-200 ${
               isVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-12"
             }`}
-            style={{ transitionDelay: "200ms" }}
           >
-            <div className="bg-white p-8 md:p-12 shadow-2xl shadow-gray-200 border border-gray-50 rounded-3xl">
-              <h3 className="text-2xl font-heading font-bold text-gray-900 mb-2">
-                Request For Quote
-              </h3>
-              <p className="text-sm text-industrial-grey mb-8">
-                Precision details for engineering consultation.
-              </p>
+            <div className="bg-white p-10 md:p-16 border border-gray-100 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.05)]">
+              <div className="flex justify-between items-start mb-12">
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 tracking-tight mb-2">
+                    Technical Request Form
+                  </h3>
+                </div>
+              </div>
 
               {error && (
-                <div className="mb-6 p-4 bg-red-50 text-red-700 text-xs font-bold border-l-4 border-red-500">
+                <div className="mb-8 p-4 bg-gray-50 text-gray-900 text-xs font-mono uppercase tracking-widest border-l-2 border-gray-900">
                   {error}
                 </div>
               )}
               {success && (
-                <div className="mb-6 p-4 bg-green-50 text-green-700 text-xs font-bold border-l-4 border-green-500">
+                <div className="mb-8 p-4 bg-gray-900 text-white text-xs font-mono uppercase tracking-widest">
                   {success}
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                      Full Name *
-                    </label>
+              <form onSubmit={handleSubmit} className="space-y-10">
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="relative group">
                     <input
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm"
-                      placeholder="John Doe"
+                      className="w-full py-2 bg-transparent border-b border-gray-200 focus:border-gray-900 transition-all outline-none text-gray-900 placeholder:text-gray-300"
+                      placeholder="Full Name / Principal Engineer"
                     />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                      Company
+                    <label className="absolute -top-4 left-0 text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                      Personal_Identity
                     </label>
+                  </div>
+                  <div className="relative group">
                     <input
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm"
-                      placeholder="Tech Indus Ltd."
+                      className="w-full py-2 bg-transparent border-b border-gray-200 focus:border-gray-900 transition-all outline-none text-gray-900 placeholder:text-gray-300"
+                      placeholder="Organization Name"
                     />
+                    <label className="absolute -top-4 left-0 text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                      Corporate_Entity
+                    </label>
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                      Email *
-                    </label>
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="relative group">
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm"
-                      placeholder="john@company.com"
+                      className="w-full py-2 bg-transparent border-b border-gray-200 focus:border-gray-900 transition-all outline-none text-gray-900 placeholder:text-gray-300"
+                      placeholder="technical@organization.com"
                     />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                      Phone
+                    <label className="absolute -top-4 left-0 text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                      Digital_Correspondence
                     </label>
+                  </div>
+                  <div className="relative group">
                     <input
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm"
-                      placeholder="+91 00000 00000"
+                      className="w-full py-2 bg-transparent border-b border-gray-200 focus:border-gray-900 transition-all outline-none text-gray-900 placeholder:text-gray-300"
+                      placeholder="+Country Code / 000..."
                     />
+                    <label className="absolute -top-4 left-0 text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                      Communication_Link
+                    </label>
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                    Selected Interest
+                <div className="space-y-6">
+                  <label className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">
+                    Application Selection (Specify Series)
                   </label>
-                  <div className="flex flex-wrap gap-2 pt-2">
+                  <div className="flex flex-wrap gap-3">
                     {pumps
                       .concat(accessories)
                       .slice(0, 6)
@@ -347,24 +290,21 @@ export default function ContactSection() {
                           : "accessory";
                         const value = `${idPrefix}:${item.id}`;
                         const isSelected = selectedItems.includes(value);
-
                         return (
                           <button
                             key={value}
                             type="button"
-                            onClick={() => {
-                              if (isSelected) {
-                                setSelectedItems((prev) =>
-                                  prev.filter((v) => v !== value)
-                                );
-                              } else {
-                                setSelectedItems((prev) => [...prev, value]);
-                              }
-                            }}
-                            className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-all border ${
+                            onClick={() =>
                               isSelected
-                                ? "bg-steel-blue border-steel-blue text-white shadow-lg shadow-steel-blue/20"
-                                : "bg-white border-gray-100 text-gray-400 hover:border-gray-200"
+                                ? setSelectedItems((prev) =>
+                                    prev.filter((v) => v !== value)
+                                  )
+                                : setSelectedItems((prev) => [...prev, value])
+                            }
+                            className={`px-4 py-2 text-[10px] font-bold uppercase tracking-widest border transition-all duration-500 ${
+                              isSelected
+                                ? "bg-gray-900 border-gray-900 text-white"
+                                : "border-gray-100 text-gray-400 hover:border-gray-300"
                             }`}
                           >
                             {item.name || item.title}
@@ -374,27 +314,30 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                    Application Details *
-                  </label>
+                <div className="relative">
                   <textarea
                     value={request}
                     onChange={(e) => setRequest(e.target.value)}
                     rows={4}
-                    className="w-full px-4 py-3 bg-gray-50 border-none focus:ring-2 focus:ring-steel-blue/20 transition-all text-sm resize-none"
-                    placeholder="Describe your technical requirements..."
+                    className="w-full py-4 bg-transparent border-b border-gray-200 focus:border-gray-900 transition-all outline-none text-gray-900 placeholder:text-gray-300 resize-none font-light leading-relaxed"
+                    placeholder="Provide technical constraints, fluid viscosity, preferred flow rates..."
                   />
+                  <label className="absolute -top-4 left-0 text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                    Application_Analysis
+                  </label>
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-4 bg-gray-900 text-white text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-steel-blue transition-all shadow-xl shadow-gray-200 disabled:opacity-50"
+                  className="w-full relative py-6 bg-gray-900 text-white text-[11px] font-bold uppercase tracking-[0.4em] overflow-hidden group disabled:opacity-50"
                 >
-                  {submitting
-                    ? "Processing Request..."
-                    : "Finalize Selection & Request Quote"}
+                  <span className="relative z-10">
+                    {submitting
+                      ? "Transmission in Progress..."
+                      : "Request Technical Review"}
+                  </span>
+                  <div className="absolute inset-0 bg-gray-800 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
                 </button>
               </form>
             </div>

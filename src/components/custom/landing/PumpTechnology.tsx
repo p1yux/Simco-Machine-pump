@@ -14,35 +14,27 @@ export default function PumpTechnology() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
+          if (entry.isIntersecting) setIsVisible(true);
         });
       },
       { threshold: 0.1 }
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
     };
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section ref={sectionRef} className="relative py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <SectionHeader
-          title="Engineered Pump Technologies"
-          subtitle="Precision-built solutions across mechanical seal and magnetic drive architectures."
+          title="Technological Matrix"
+          subtitle="Rotary vane architectures optimized for mechanical sealing and magnetic drive reliability."
           isVisible={isVisible}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {pumpTechnologies.map((pump, index) => (
             <PumpCard
               key={pump.id}
@@ -55,28 +47,21 @@ export default function PumpTechnology() {
           ))}
         </div>
 
-        <div className="mt-20 text-center">
-          <p className="text-sm text-industrial-grey mb-6">
-            Need a custom technical configuration?
+        <div className="mt-24 pt-12 border-t border-gray-50 flex flex-col items-center">
+          <p className="text-[10px] font-mono text-gray-300 uppercase tracking-[.4em] mb-8">
+            Technical_Support_Inbound
           </p>
           <Link
             href="/#contact-section"
-            className="inline-flex items-center gap-2 text-xs font-bold text-gray-900 uppercase tracking-widest hover:text-steel-blue transition-colors group"
+            className="group relative flex flex-col items-center gap-4"
           >
-            Consult with an Engineer
-            <svg
-              className="w-4 h-4 group-hover:translate-x-1 transition-transform"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
+            <span className="text-sm font-bold text-gray-900 uppercase tracking-[.3em]">
+              Request Technical Data Sheet
+            </span>
+            <div className="w-12 h-px bg-gray-900 group-hover:w-32 transition-all duration-700" />
+            <span className="text-[9px] font-serif italic text-gray-400 opacity-0 group-hover:opacity-100 transition-all duration-700">
+              Direct Consultation Process
+            </span>
           </Link>
         </div>
       </div>

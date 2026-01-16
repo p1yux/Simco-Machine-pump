@@ -12,22 +12,14 @@ export default function Testimonials() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
+          if (entry.isIntersecting) setIsVisible(true);
         });
       },
       { threshold: 0.1 }
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
     };
   }, []);
 
@@ -35,172 +27,161 @@ export default function Testimonials() {
     {
       id: 1,
       quote:
-        "Nuert's volumetric vane pumps have been instrumental in our coffee production line. The reliability and precision of their mechanical seal pumps ensure consistent quality in every batch.",
+        "Simco's volumetric vane pumps have been instrumental in our production line. The reliability and precision of their mechanical seal units ensure consistent quality in every cycle.",
       author: "Michael Chen",
-      position: "Production Manager",
-      company: "Premium Coffee Solutions",
-      industry: "Food & Beverage",
-      companyImage: "/macchine-caffe.webp",
+      position: "Principal Engineer",
+      company: "Fluid Dynamics Ltd",
+      industry: "System_Integration",
+      code: "REF_SC_01",
     },
     {
       id: 2,
       quote:
-        "We've been using Nuert pumps in our water purification systems for over 5 years. The magnetic drive technology eliminates leakage concerns completely.",
+        "We've integrated Simco components into our purification infrastructure for over a decade. Their magnetic drive architecture is the industry benchmark for zero-leak performance.",
       author: "Sarah Johnson",
-      position: "Engineering Director",
-      company: "AquaPure Technologies",
-      industry: "Water Treatment",
-      companyImage: "/pompe-depurazione-acqua.webp",
-    },
-    {
-      id: 3,
-      quote:
-        "The chemical mixture pumps from Nuert have exceeded our expectations. Their robust design handles our demanding industrial applications perfectly.",
-      author: "David Rodriguez",
-      position: "Operations Lead",
-      company: "Advanced Chemical Processing",
-      industry: "Industrial",
-      companyImage: "/pompe-miscele-chimiche.webp",
+      position: "Director of Operations",
+      company: "Global Water Systems",
+      industry: "Purification",
+      code: "REF_SC_02",
     },
   ];
 
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentIndex(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length
-    );
-  };
-
-  const currentTestimonial = testimonials[currentIndex];
+  const current = testimonials[currentIndex];
 
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 md:py-32 bg-white overflow-hidden"
+      className="relative py-32 bg-white overflow-hidden border-t border-gray-50"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-24 items-end mb-20">
           <div
-            className={`transition-all duration-700 ${
+            className={`transition-all duration-1000 ${
               isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-8"
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 -translate-x-12"
             }`}
           >
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-8 h-px bg-steel-blue" />
-              <span className="text-xs font-bold text-steel-blue uppercase tracking-[0.3em]">
-                Case Studies
+            <div className="flex items-center gap-4 mb-10">
+              <div className="w-12 h-px bg-gray-900" />
+              <span className="text-[10px] font-bold text-gray-900 uppercase tracking-[.4em]">
+                Validation_Reports
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-gray-900 leading-tight tracking-tight">
-              Operational
-              <br />
-              <span className="text-gray-400">Excellence.</span>
+            <h2 className="text-5xl md:text-7xl font-heading font-bold text-gray-900 leading-[0.9] tracking-tighter">
+              Performance <br />
+              <span className="font-serif italic font-normal text-gray-400">
+                Validated.
+              </span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-4">
-            <button
-              onClick={prevTestimonial}
-              className="w-14 h-14 border border-gray-100 flex items-center justify-center hover:bg-gray-50 transition-all group"
-            >
-              <svg
-                className="w-6 h-6 text-gray-400 group-hover:text-gray-900"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+          <div className="flex justify-between items-end">
+            <div className="flex gap-4">
+              <button
+                onClick={() =>
+                  setCurrentIndex(
+                    (prev) =>
+                      (prev - 1 + testimonials.length) % testimonials.length
+                  )
+                }
+                className="w-16 h-16 border border-gray-100 flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all duration-500 group"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
-            <button
-              onClick={nextTestimonial}
-              className="w-14 h-14 border border-gray-100 flex items-center justify-center hover:bg-gray-50 transition-all group"
-            >
-              <svg
-                className="w-6 h-6 text-gray-400 group-hover:text-gray-900"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+                <svg
+                  className="w-5 h-5 group-hover:-translate-x-1 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1}
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+              <button
+                onClick={() =>
+                  setCurrentIndex((prev) => (prev + 1) % testimonials.length)
+                }
+                className="w-16 h-16 border border-gray-100 flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all duration-500 group"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
+                <svg
+                  className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1}
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div className="hidden md:block text-right">
+              <span className="text-[10px] font-mono text-gray-300 uppercase tracking-widest block mb-2">
+                Record_Count
+              </span>
+              <span className="text-2xl font-heading font-bold text-gray-900">
+                {currentIndex + 1} / {testimonials.length}
+              </span>
+            </div>
           </div>
         </div>
 
         <div className="relative">
-          <div className="grid lg:grid-cols-[1.2fr_0.8fr] bg-white border border-gray-100 shadow-2xl shadow-gray-200/50 min-h-[500px]">
-            {/* Content Side */}
-            <div className="p-8 md:p-16 flex flex-col justify-center">
-              <div className="mb-8">
-                <svg
-                  className="w-10 h-10 text-steel-blue/20"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l1.017 2.193c-3.312.906-5.701 3.926-5.701 7.609v5h7v7h-12zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l1.017 2.193c-3.312.906-5.701 3.926-5.701 7.609v5h7v7h-7z" />
-                </svg>
-              </div>
+          <div
+            className={`grid lg:grid-cols-1 border border-gray-50 bg-white p-12 md:p-20 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.03)] transition-all duration-700 ${
+              isVisible ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <div className="absolute top-10 right-10 text-[10px] font-mono text-gray-200">
+              {current.code}
+            </div>
 
-              <blockquote className="mb-12">
-                <p className="text-xl md:text-2xl lg:text-3xl font-medium text-gray-900 leading-relaxed">
-                  "{currentTestimonial.quote}"
+            <div className="max-w-4xl">
+              <blockquote className="mb-16">
+                <p className="text-3xl md:text-5xl font-serif italic text-gray-900 leading-[1.1] tracking-tight">
+                  "{current.quote}"
                 </p>
               </blockquote>
 
-              <div className="flex items-center gap-6 pt-10 border-t border-gray-50">
+              <div className="flex flex-col md:flex-row md:items-center gap-10 pt-10 border-t border-gray-50">
                 <div>
-                  <h4 className="text-lg font-heading font-bold text-gray-900">
-                    {currentTestimonial.author}
+                  <h4 className="text-xl font-heading font-bold text-gray-900 mb-1">
+                    {current.author}
                   </h4>
-                  <p className="text-xs text-industrial-grey uppercase tracking-widest">
-                    {currentTestimonial.position} — {currentTestimonial.company}
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                      {current.position}
+                    </span>
+                    <div className="w-1 h-1 rounded-full bg-gray-200" />
+                    <span className="text-[10px] font-bold text-gray-900 uppercase tracking-widest">
+                      {current.company}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Image Side */}
-            <div className="relative min-h-[300px] lg:min-h-full bg-gray-50">
-              {currentTestimonial.companyImage && (
-                <Image
-                  src={currentTestimonial.companyImage}
-                  alt={currentTestimonial.company}
-                  fill
-                  className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                />
-              )}
-              <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 border border-white/20">
-                <span className="text-[10px] font-bold text-gray-900 uppercase tracking-widest">
-                  {currentTestimonial.industry}
-                </span>
+                <div className="md:ml-auto">
+                  <div className="px-4 py-2 border border-gray-100 inline-block">
+                    <span className="text-[9px] font-mono text-gray-400 uppercase tracking-widest">
+                      {current.industry}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="flex gap-2 mt-12 justify-center lg:justify-start">
-            {testimonials.map((_, index) => (
+          <div className="mt-16 flex gap-1">
+            {testimonials.map((_, i) => (
               <div
-                key={index}
-                className={`h-1 transition-all duration-500 ${
-                  index === currentIndex
-                    ? "w-12 bg-steel-blue"
-                    : "w-4 bg-gray-100"
+                key={i}
+                className={`h-0.5 transition-all duration-700 ${
+                  i === currentIndex ? "w-24 bg-gray-900" : "w-12 bg-gray-100"
                 }`}
               />
             ))}

@@ -16,6 +16,7 @@
   --color-muted-navy: var(--muted-navy);
   --font-sans: var(--font-inter);
   --font-heading: var(--font-ibm-plex-sans);
+  --font-serif: var(--font-instrument-serif);
 }
 
 body {

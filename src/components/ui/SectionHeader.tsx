@@ -23,25 +23,26 @@ export default function SectionHeader({
   variant = "default",
   isVisible = true,
   textClass = "text-gray-900",
-  subtitleClass = "text-industrial-grey",
-  accentClass = "bg-steel-blue",
+  subtitleClass = "text-gray-500",
+  accentClass = "bg-gray-900",
 }: SectionHeaderProps) {
   const animationClass = isVisible
     ? "opacity-100 translate-y-0"
-    : "opacity-0 translate-y-8";
+    : "opacity-0 translate-y-12";
 
   if (variant === "minimal") {
     return (
       <div className="mb-12 md:mb-16">
-        <div className={`transition-all duration-700 ${animationClass}`}>
-          <div className="flex items-center gap-3 mb-4">
-            <div className={`w-8 h-px ${accentClass}`} />
-            <span className="text-[10px] font-bold text-steel-blue uppercase tracking-[0.3em]">
-              Precision Engineering
+        <div className={`transition-all duration-1000 ${animationClass}`}>
+          <div className="flex items-center gap-4 mb-4">
+            <div className={`w-12 h-px ${accentClass}`} />
+            <span className="text-[10px] font-mono text-gray-400 uppercase tracking-[0.4em]">
+              Section_01
             </span>
           </div>
           <h2
-            className={`text-3xl md:text-4xl font-heading font-bold ${textClass} tracking-tight`}
+            suppressHydrationWarning
+            className={`text-3xl md:text-5xl font-heading font-bold ${textClass} tracking-tighter`}
           >
             {title}
           </h2>
@@ -51,28 +52,33 @@ export default function SectionHeader({
   }
 
   return (
-    <div className="mb-16 md:mb-24">
-      <div className={`transition-all duration-700 ${animationClass}`}>
-        <div className="flex flex-col items-center">
-          <div className="flex items-center gap-3 mb-6">
-            <div className={`w-8 h-px ${accentClass}`} />
-            <span className="text-[10px] font-bold text-steel-blue uppercase tracking-[0.3em]">
-              Quality & Industry Standards
+    <div className="mb-20 md:mb-32">
+      <div className={`transition-all duration-1000 ${animationClass}`}>
+        <div className="flex flex-col items-start gap-8">
+          <div className="flex items-center gap-4 group">
+            <div
+              className={`w-16 h-px ${accentClass} group-hover:w-24 transition-all duration-500`}
+            />
+            <span className="text-[11px] font-bold text-gray-900 uppercase tracking-[0.5em]">
+              Precision Flow Systems
             </span>
-            <div className={`w-8 h-px ${accentClass}`} />
           </div>
-          <h2
-            className={`text-4xl md:text-5xl lg:text-6xl font-heading font-bold ${textClass} mb-4 leading-tight tracking-tight text-center max-w-4xl`}
-          >
-            {title}
-          </h2>
-          {subtitle && (
-            <p
-              className={`text-lg md:text-xl font-medium ${subtitleClass} text-center max-w-2xl`}
+
+          <div className="grid lg:grid-cols-2 gap-12 items-end w-full">
+            <h2
+              suppressHydrationWarning
+              className={`text-5xl md:text-7xl lg:text-8xl font-heading font-bold ${textClass} leading-[0.9] tracking-tighter`}
             >
-              {subtitle}
-            </p>
-          )}
+              {title}
+            </h2>
+            {subtitle && (
+              <p
+                className={`text-lg md:text-xl font-light ${subtitleClass} max-w-xl leading-relaxed`}
+              >
+                {subtitle}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>

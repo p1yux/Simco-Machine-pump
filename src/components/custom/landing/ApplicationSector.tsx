@@ -13,35 +13,38 @@ export default function ApplicationSector() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
+          if (entry.isIntersecting) setIsVisible(true);
         });
       },
       { threshold: 0.1 }
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
     };
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section
+      ref={sectionRef}
+      className="relative py-32 bg-white overflow-hidden"
+    >
+      {/* Technical Background Marker */}
+      <div className="absolute top-0 left-12 h-full w-px bg-gray-50 hidden lg:block" />
+      <div className="absolute top-32 left-8 transform -rotate-90 hidden lg:block">
+        <span className="text-[10px] font-mono text-gray-200 uppercase tracking-[0.5em]">
+          Sector_Matrix_v4.0
+        </span>
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         <SectionHeader
-          title="Industries Served"
-          subtitle="Precision pumping solutions engineered for diverse industrial sectors and mission-critical applications."
+          title="Sector-Specific Solutions"
+          subtitle="Precision fluid systems engineered for mission-critical industrial applications and OEM integration."
           isVisible={isVisible}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {pumpTypes.map((pump, index) => (
             <PumpCard
               key={pump.id}

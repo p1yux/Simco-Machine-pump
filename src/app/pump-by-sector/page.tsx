@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useRef } from 'react';
-import { pumpTypes } from '@/data/pumpData';
-import PumpCard from '@/components/ui/PumpCard';
-import SectionHeader from '@/components/ui/SectionHeader';
-import ContactSection from '@/components/custom/landing/ContactSection';
+import { useEffect, useState, useRef } from "react";
+import { pumpTypes } from "@/data/pumpData";
+import PumpCard from "@/components/ui/PumpCard";
+import SectionHeader from "@/components/ui/SectionHeader";
+import ContactSection from "@/components/custom/landing/ContactSection";
 
 export default function PumpsBySectorPage() {
   const [isVisible, setIsVisible] = useState(false);
@@ -12,98 +12,75 @@ export default function PumpsBySectorPage() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMounted(true);
     setIsVisible(true);
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Unique Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center overflow-hidden bg-white">
-        {/* Background image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-80"
-          style={{ backgroundImage: "url('/sector/1.webp')" }}
-        />
-        {/* Soft overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent" />
+    <div className="min-h-screen bg-white pt-20">
+      {/* Refined Sector Hero */}
+      <section className="relative min-h-[50vh] flex items-center overflow-hidden bg-white border-b border-gray-50">
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-[0.03]">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)`,
+              backgroundSize: "100px 100px",
+            }}
+          />
+        </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20">
-          <div className="max-w-4xl">
-            {/* Animated Title */}
-            <div className="mb-8">
-              <div
-                className={`inline-block transition-all duration-1000 ${
-                  isMounted && isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-20'
-                }`}
-                style={{ transitionDelay: '200ms' }}
-              >
-                <div className="px-4 py-2 border-2 border-gray-900 bg-white mb-6 inline-block">
-                  <span className="text-sm font-medium text-gray-900 uppercase tracking-wider">
-                    Explore Our Solutions
-                  </span>
-                </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full py-20">
+          <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-20 items-end">
+            <div>
+              <div className="inline-flex items-center gap-4 mb-8 group">
+                <div className="w-12 h-px bg-gray-900" />
+                <span className="text-[10px] font-bold text-gray-900 uppercase tracking-[0.4em]">
+                  Industrial_Taxonomy
+                </span>
               </div>
-            </div>
 
-            <h1
-              className={`text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-2 leading-[0.9] tracking-tight transition-all duration-1000 ${
-                isMounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-              }`}
-              style={{ transitionDelay: '400ms' }}
-            >
-              PUMPS
-              <br />
-              <span className="relative inline-block">
-                BY SECTOR
-                {/* <span
-                  className={`absolute bottom-0 left-0 h-2 bg-gray-900 transition-all duration-1000 ${
-                    isVisible ? 'w-full' : 'w-0'
-                  }`}
-                  style={{ transitionDelay: '800ms' }}
-                /> */}
-              </span>
-            </h1>
+              <h1 className="text-6xl md:text-8xl font-heading font-bold text-gray-900 mb-8 leading-[0.9] tracking-tighter">
+                Sector <br />
+                <span className="font-serif italic font-normal text-gray-400">
+                  Analysis.
+                </span>
+              </h1>
 
-            {/* Animated Description */}
-            <div
-              className={`max-w-2xl transition-all duration-1000 ${
-                isMounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
-              style={{ transitionDelay: '600ms' }}
-            >
-              <p className="text-lg md:text-xl text-white leading-relaxed mb-4">
-                Explore our full portfolio of volumetric vane pumps, precisely engineered to serve diverse industrial applications. Each solution is tailored to meet the specific requirements of your industry.
+              <p className="text-lg text-gray-500 font-light leading-relaxed max-w-xl">
+                Strategic fluid management solutions categorized by operational
+                environment. From chemical processing to culinary systems,
+                engineered for specific industry tolerances.
               </p>
             </div>
 
-            {/* Animated Stats */}
-            <div
-              className={`grid grid-cols-3 gap-6 mt-10 transition-all duration-1000 ${
-                isMounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
-              style={{ transitionDelay: '800ms' }}
-            >
-              
+            <div className="text-right hidden lg:block">
+              <span className="text-[9px] font-mono text-gray-300 uppercase tracking-widest block mb-4">
+                MAP_ID: SIMCO_SEC_v4
+              </span>
+              <div className="inline-flex flex-col gap-2">
+                <div className="w-40 h-px bg-gray-100" />
+                <div className="w-40 h-px bg-gray-100" />
+                <div className="w-40 h-px bg-gray-100" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Pumps Grid Section */}
-      <section ref={sectionRef} className="relative py-20 md:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeader
-            title="Select Your Sector"
-            variant="minimal"
-            isVisible={isMounted && isVisible}
-            textClass="text-gray-900 text-center font-medium mx-auto"
-            subtitleClass="text-center mx-auto"
-            accentClass="bg-gray-900 mx-auto"
-          />
+      {/* Grid Section */}
+      <section ref={sectionRef} className="relative py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="mb-24">
+            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[.4em] block mb-4">
+              Industrial Verticals
+            </span>
+            <h2 className="text-4xl font-heading font-bold text-gray-900 tracking-tight">
+              Applications Matrix
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             {pumpTypes.map((pump, index) => (
               <PumpCard
                 key={pump.id}
@@ -118,8 +95,7 @@ export default function PumpsBySectorPage() {
         </div>
       </section>
 
-        <ContactSection/>
+      <ContactSection />
     </div>
   );
 }
-

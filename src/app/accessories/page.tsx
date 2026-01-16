@@ -1,19 +1,20 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useRef } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { accessoryCategories, featuredAccessories } from '@/data/accessoriesData';
-import { collection, getDocs } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import ContactSection from '@/components/custom/landing/ContactSection';
+import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  accessoryCategories,
+  featuredAccessories,
+} from "@/data/accessoriesData";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+import ContactSection from "@/components/custom/landing/ContactSection";
 
 export default function AccessoriesPage() {
   const [isVisible, setIsVisible] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState(null);
   const heroRef = useRef(null);
-  const categoriesRef = useRef(null);
   const featuredRef = useRef(null);
   const [dynamicAccessories, setDynamicAccessories] = useState([]);
 
@@ -25,9 +26,10 @@ export default function AccessoriesPage() {
 
   const loadAccessories = async () => {
     try {
-      const snap = await getDocs(collection(db, 'accessories'));
-      const data = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as any));
-      // newest first if timestamp exists
+      const snap = await getDocs(collection(db, "accessories"));
+      const data = snap.docs.map(
+        (doc) => ({ id: doc.id, ...doc.data() } as any)
+      );
       data.sort((a, b) => {
         const aTime = a.createdAt?.toMillis?.() || 0;
         const bTime = b.createdAt?.toMillis?.() || 0;
@@ -35,99 +37,90 @@ export default function AccessoriesPage() {
       });
       setDynamicAccessories(data);
     } catch (err) {
-      console.error('Failed to load accessories:', err);
+      console.error("Failed to load accessories:", err);
     }
   };
 
-  useEffect(() => {
-    const observers = [
-      { ref: heroRef, threshold: 0.1 },
-      { ref: categoriesRef, threshold: 0.1 },
-      { ref: featuredRef, threshold: 0.1 },
-    ].map(({ ref, threshold }) => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setIsVisible(true);
-            }
-          });
-        },
-        { threshold }
-      );
-      if (ref.current) {
-        observer.observe(ref.current);
-      }
-      return observer;
-    });
-
-    return () => {
-      observers.forEach((observer) => observer.disconnect());
-    };
-  }, []);
-
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section 
+    <div className="min-h-screen bg-white pt-20">
+      {/* Refined Components Hero */}
+      <section
         ref={heroRef}
-        className="relative min-h-[75vh] flex items-center overflow-hidden border-b border-gray-200 bg-white"
+        className="relative min-h-[50vh] flex items-center overflow-hidden bg-white border-b border-gray-50"
       >
-        {/* Background image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-80"
-          style={{ backgroundImage: "url('/accessori/1.webp')" }}
-        />
-        {/* Overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent" />
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-[0.03]">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)`,
+              backgroundSize: "100px 100px",
+            }}
+          />
+        </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-24 lg:py-32">
-          <div className="max-w-3xl">
-            <div className="inline-block transition-all duration-700">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 border border-gray-900 bg-white">
-                <div className="w-1.5 h-1.5 bg-gray-900 rounded-full" />
-                <span className="text-xs font-medium text-gray-900 uppercase tracking-widest">
-                  Accessories
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full py-20">
+          <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-20 items-end">
+            <div>
+              <div className="inline-flex items-center gap-4 mb-8 group">
+                <div className="w-12 h-px bg-gray-900" />
+                <span className="text-[10px] font-bold text-gray-900 uppercase tracking-[0.4em]">
+                  Modular_Components
                 </span>
               </div>
+
+              <h1 className="text-6xl md:text-8xl font-heading font-bold text-gray-900 mb-8 leading-[0.9] tracking-tighter">
+                System <br />
+                <span className="font-serif italic font-normal text-gray-400">
+                  Add-ons.
+                </span>
+              </h1>
+
+              <p className="text-lg text-gray-500 font-light leading-relaxed max-w-xl">
+                Precision-engineered auxiliary components designed to enhance
+                volumetric performance and system longevity. Optimized for
+                seamless integration with Nuert pump architectures.
+              </p>
             </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-6 leading-[1.1] tracking-tight">
-              Accessories
-            </h1>
-
-            <div className="w-16 h-px bg-white mb-8" />
-
-            <p className="text-lg md:text-xl text-white leading-relaxed mb-8 max-w-3xl">
-              Discover the accessories we produce for our pumps. In addition to providing a wide range of complete electric pumps, we have developed a series of accessories to complete and improve the performance of our products.
-            </p>
+            <div className="text-right hidden lg:block">
+              <span className="text-[9px] font-mono text-gray-300 uppercase tracking-widest block mb-4">
+                KIT_REF: SIMCO_ACC_v2
+              </span>
+              <div className="inline-flex flex-col gap-2">
+                <div className="w-40 h-px bg-gray-100" />
+                <div className="w-40 h-px bg-gray-100" />
+                <div className="w-40 h-px bg-gray-100" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Accessories from Firestore */}
-      <section 
-        ref={featuredRef}
-        className="relative py-24 md:py-32 bg-gray-50"
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-12">
-            <div
-              className={`transition-all duration-700 ${
-                isMounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
-            >
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3 leading-tight tracking-tight">
-                Accessories
+      {/* Accessories Grid */}
+      <section ref={featuredRef} className="relative py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div>
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[.4em] block mb-4">
+                Hardware Catalog
+              </span>
+              <h2 className="text-4xl font-heading font-bold text-gray-900 tracking-tight">
+                Available Components
               </h2>
-              <div className="w-16 h-px bg-gray-900 mt-4" />
+            </div>
+            <div className="text-[10px] font-mono text-gray-300 uppercase tracking-widest pb-2 border-b border-gray-50">
+              Total_Units: {dynamicAccessories.length}
             </div>
           </div>
 
           {dynamicAccessories.length === 0 ? (
-            <p className="text-gray-600">No accessories available yet.</p>
+            <div className="py-20 border border-dashed border-gray-100 text-center">
+              <p className="text-sm font-mono text-gray-300 uppercase tracking-widest">
+                Scanning Catalog... No units found
+              </p>
+            </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1px bg-gray-50 border border-gray-100">
               {dynamicAccessories.map((item, index) => {
                 const mainImage =
                   Array.isArray(item.images) && item.images.length > 0
@@ -137,36 +130,53 @@ export default function AccessoriesPage() {
                   <Link
                     key={item.id}
                     href={`/accessories/${item.id}`}
-                    className={`group relative bg-white border-2 border-gray-200 overflow-hidden transition-all duration-500 hover:border-gray-900 hover:shadow-2xl ${
-                      isMounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                    }`}
-                    style={{ transitionDelay: `${200 + index * 100}ms` }}
+                    className="group bg-white p-10 transition-all duration-700 hover:shadow-[0_40px_100px_-20px_rgba(0,0,0,0.05)] relative z-0 hover:z-10"
                   >
-                    {mainImage && (
-                      <div className="relative h-56 bg-gray-100 overflow-hidden flex items-center justify-center">
+                    <div className="flex justify-between items-start mb-12">
+                      <span className="text-[9px] font-mono text-gray-300 uppercase tracking-widest">
+                        REF_{index.toString().padStart(2, "0")}
+                      </span>
+                      <div className="w-2 h-2 rounded-full border border-gray-200 group-hover:bg-gray-900 group-hover:border-gray-900 transition-all duration-500" />
+                    </div>
+
+                    <div className="relative h-64 mb-10 overflow-hidden flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-700">
+                      {mainImage && (
                         <Image
                           src={mainImage}
                           alt={item.name || item.title}
                           fill
-                          className="object-contain object-center"
-                          sizes="(max-width: 1024px) 100vw, 33vw"
+                          className="object-contain transform group-hover:scale-110 transition-transform duration-1000"
                         />
-                      </div>
-                    )}
-                    <div className="p-8 space-y-3">
-                      <h3 className="text-xl font-bold text-gray-900 group-hover:text-gray-700 transition-colors">
-                        {item.name || item.title}
-                      </h3>
-                      {item.title && item.title !== item.name && (
-                        <p className="text-sm text-gray-600">{item.title}</p>
-                      )}
-                      {item.about && (
-                        <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
-                          {item.about}
-                        </p>
                       )}
                     </div>
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gray-900 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+
+                    <div className="space-y-4">
+                      <h3 className="text-xl font-heading font-bold text-gray-900 tracking-tight">
+                        {item.name || item.title}
+                      </h3>
+                      <p className="text-gray-400 font-light text-sm leading-relaxed line-clamp-2">
+                        {item.about || item.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-8 pt-8 border-t border-gray-50 flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-gray-900 uppercase tracking-[.3em] group-hover:translate-x-2 transition-transform duration-500">
+                        View Details
+                      </span>
+                      <svg
+                        className="w-4 h-4 text-gray-300"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1}
+                          d="M17 8l4 4m0 0l-4 4m4-4H3"
+                        />
+                      </svg>
+                    </div>
                   </Link>
                 );
               })}
@@ -175,12 +185,7 @@ export default function AccessoriesPage() {
         </div>
       </section>
 
-      {/* Benefits Section */}
-      
-
       <ContactSection />
     </div>
   );
 }
-
-

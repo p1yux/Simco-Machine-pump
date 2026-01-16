@@ -25,113 +25,99 @@ export default function WhySimco() {
   const features = [
     {
       title: "Engineering Accuracy",
-      desc: "±0.02% precision in volumetric discharge, ensuring perfect consistency for technical fluids.",
-      icon: (
-        <svg
-          className="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-          />
-        </svg>
-      ),
+      desc: "±0.02% precision in volumetric discharge, ensuring perfect consistency for technical fluids and mission-critical applications.",
+      technical: "TOLERANCE_CONTROL_v4",
     },
     {
       title: "Custom Engineering",
-      desc: "We co-design pump systems tailored to your specific OEM requirements and operational constraints.",
-      icon: (
-        <svg
-          className="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"
-          />
-        </svg>
-      ),
+      desc: "We co-design pump systems tailored to your specific OEM requirements, integrating seamlessly into existing industrial workflows.",
+      technical: "OEM_INTEGRATION_02",
     },
     {
       title: "Industrial Reliability",
-      desc: "Built for continuous operation in harsh environments, minimizing maintenance and downtime.",
-      icon: (
-        <svg
-          className="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M13 10V3L4 14h7v7l9-11h-7z"
-          />
-        </svg>
-      ),
+      desc: "Built for continuous 24/7 operation in harsh environments, minimizing maintenance cycles and maximizing operational uptime.",
+      technical: "DURABILITY_TESTED",
     },
     {
       title: "Global Compliance",
-      desc: "Full alignment with international standards including ISO, CE, and industry-specific certifications.",
-      icon: (
-        <svg
-          className="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
-          />
-        </svg>
-      ),
+      desc: "Full alignment with international standards including ISO, CE, and industry-specific certifications for global distribution.",
+      technical: "ISO_9001_CERTIFIED",
     },
   ];
 
   return (
-    <section ref={sectionRef} className="py-24 md:py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionHeader
-          title="The Simco Standard"
-          subtitle="Why industrial leaders choose our precision engineering solutions."
-          isVisible={isVisible}
-        />
+    <section
+      ref={sectionRef}
+      className="py-32 bg-white relative overflow-hidden border-t border-gray-50"
+    >
+      {/* Background Accent */}
+      <div className="absolute right-0 top-0 w-1/3 h-full bg-gray-50/50 pointer-events-none" />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {features.map((feature, index) => (
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+        <div className="grid lg:grid-cols-[0.4fr_1fr] gap-20">
+          <div>
             <div
-              key={feature.title}
-              className={`transition-all duration-700 ${
+              className={`transition-all duration-1000 ${
                 isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-12"
               }`}
-              style={{ transitionDelay: `${index * 150}ms` }}
             >
-              <div className="w-12 h-12 bg-gray-50 border border-gray-100 flex items-center justify-center text-steel-blue mb-6">
-                {feature.icon}
-              </div>
-              <h3 className="text-lg font-heading font-bold text-gray-900 mb-4">
-                {feature.title}
-              </h3>
-              <p className="text-sm text-industrial-grey leading-relaxed">
-                {feature.desc}
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.5em] block mb-6">
+                Foundational Principles
+              </span>
+              <h2 className="text-5xl font-heading font-bold text-gray-900 leading-tight mb-8">
+                The Simco <br />
+                <span className="font-serif italic font-normal text-gray-400 font-serif">
+                  Standard.
+                </span>
+              </h2>
+              <p className="text-gray-500 font-light leading-relaxed">
+                Decades of engineering expertise condensed into four pillars of
+                industrial excellence. We don't just build pumps; we engineer
+                reliability.
               </p>
             </div>
-          ))}
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-20">
+            {features.map((feature, index) => (
+              <div
+                key={feature.title}
+                className={`group transition-all duration-1000 ${
+                  isVisible
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-12"
+                }`}
+                style={{ transitionDelay: `${index * 200}ms` }}
+              >
+                <div className="flex items-baseline gap-6 mb-8">
+                  <span className="text-4xl font-serif text-gray-200 group-hover:text-gray-900 transition-colors duration-500 italic">
+                    0{index + 1}
+                  </span>
+                  <div className="h-px flex-1 bg-gray-100 group-hover:bg-gray-300 transition-colors duration-500" />
+                  <span className="text-[9px] font-mono text-gray-300 tracking-tighter uppercase">
+                    {feature.technical}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-heading font-bold text-gray-900 mb-4 tracking-tight">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-500 text-sm leading-relaxed font-light">
+                  {feature.desc}
+                </p>
+
+                <div className="mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="flex gap-1">
+                    {[1, 2, 3].map((i) => (
+                      <div key={i} className="w-1 h-1 bg-gray-900" />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

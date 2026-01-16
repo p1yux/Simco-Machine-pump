@@ -11,127 +11,144 @@ export default function AboutUs() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
+          if (entry.isIntersecting) setIsVisible(true);
         });
       },
       { threshold: 0.2 }
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
     };
   }, []);
 
   const specs = [
     {
-      label: "Founded",
+      label: "ESTABLISHED",
       value: "1988",
-      desc: "Over 30 years of specialized pump engineering.",
+      detail: "Three decades of precision.",
     },
     {
-      label: "Accuracy",
-      value: "±0.02%",
-      desc: "Extreme precision in volumetric discharge.",
+      label: "RELIABILITY",
+      value: "99.9%",
+      detail: "Mission-critical uptime.",
     },
     {
-      label: "Standards",
+      label: "TOLERANCE",
+      value: "±0.02mm",
+      detail: "Manufacturing precision.",
+    },
+    {
+      label: "COMPLIANCE",
       value: "ISO 9001",
-      desc: "Full compliance with international quality norms.",
-    },
-    {
-      label: "Support",
-      value: "24/7",
-      desc: "Direct technical consultation with engineers.",
+      detail: "Global quality standards.",
     },
   ];
 
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 md:py-32 bg-white overflow-hidden"
+      className="relative py-32 bg-white overflow-hidden"
     >
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gray-50/50 -skew-x-12 translate-x-1/2 pointer-events-none" />
+      {/* Structural Accent */}
+      <div className="absolute top-0 left-0 w-full h-px bg-gray-50" />
+      <div className="absolute bottom-0 left-0 w-full h-px bg-gray-50" />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionHeader
-          title="Engineering Reliability into Every Rotation"
-          subtitle="Specialized in high-performance rotary vane pumps for mission-critical industrial applications."
-          isVisible={isVisible}
-        />
-
-        <div className="grid lg:grid-cols-[1fr_0.8fr] gap-16 items-start">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="flex flex-col lg:flex-row gap-24 items-start">
           <div
-            className={`transition-all duration-700 ${
+            className={`lg:w-[60%] transition-all duration-1000 ${
               isVisible
                 ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-8"
+                : "opacity-0 -translate-x-12"
             }`}
           >
-            <div className="prose prose-lg text-industrial-grey max-w-none">
-              <p className="text-xl font-medium text-gray-900 leading-relaxed mb-6">
-                Since 1988, Simco Machine has been at the forefront of
-                volumetric pump technology, delivering customized solutions that
-                prioritize technical precision and durability.
-              </p>
-              <p className="mb-8">
-                Our rotary vane pumps are engineered with mechanical seals and
-                magnetic drive options, serving high-precision sectors including
-                espresso equipment, water purification, and industrial cooling.
-                We don't just supply pumps; we co-design fluid systems that
-                integrate seamlessly into your OEM processes.
-              </p>
+            <div className="flex items-center gap-4 mb-10">
+              <div className="w-12 h-px bg-gray-900" />
+              <span className="text-[10px] font-bold text-gray-900 uppercase tracking-[.4em]">
+                Corporate_Legacy
+              </span>
+            </div>
 
-              <div className="grid sm:grid-cols-2 gap-8 mt-12">
-                <div className="p-6 border-l-2 border-steel-blue bg-gray-50">
-                  <h4 className="text-sm font-bold text-gray-900 uppercase tracking-widest mb-2">
-                    Technical Customization
-                  </h4>
-                  <p className="text-sm">
-                    We adapt every technical specification—from flow rates to
-                    materials—to match your unique operating constraints.
-                  </p>
+            <h2 className="text-5xl md:text-7xl font-heading font-bold text-gray-900 mb-10 leading-[0.9] tracking-tighter">
+              Engineering <br />
+              <span className="font-serif italic font-normal text-gray-400">
+                Excellence.
+              </span>
+            </h2>
+
+            <div className="space-y-8 text-lg text-gray-500 font-light leading-relaxed max-w-2xl">
+              <p>
+                Since 1988, Simco Machine has defined the standard for
+                volumetric pump technology, integrating advanced fluid dynamics
+                with artisanal manufacturing precision.
+              </p>
+              <p>
+                Our systems are engineered for the most demanding OEM
+                environments, from high-pressure espresso extraction to critical
+                laboratory water purification. We specialize in the intersection
+                of high-tolerance engineering and long-cycle reliability.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-12 mt-20">
+              <div className="group">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-[9px] font-mono text-gray-300">
+                    SEC_01
+                  </span>
+                  <div className="h-px flex-1 bg-gray-50 group-hover:bg-gray-200 transition-colors" />
                 </div>
-                <div className="p-6 border-l-2 border-steel-blue bg-gray-50">
-                  <h4 className="text-sm font-bold text-gray-900 uppercase tracking-widest mb-2">
-                    Industrial Longevity
-                  </h4>
-                  <p className="text-sm">
-                    Built with premium steel and advanced polymers to ensure
-                    zero-defect performance in continuous cycles.
-                  </p>
+                <h4 className="text-xs font-bold text-gray-900 uppercase tracking-widest mb-3">
+                  Material_Integrity
+                </h4>
+                <p className="text-sm text-gray-500 font-light leading-relaxed">
+                  Utilizing aerospace-grade alloys and proprietary polymers to
+                  ensure zero-defect operation in high-viscosity applications.
+                </p>
+              </div>
+              <div className="group">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-[9px] font-mono text-gray-300">
+                    SEC_02
+                  </span>
+                  <div className="h-px flex-1 bg-gray-50 group-hover:bg-gray-200 transition-colors" />
                 </div>
+                <h4 className="text-xs font-bold text-gray-900 uppercase tracking-widest mb-3">
+                  System_Integration
+                </h4>
+                <p className="text-sm text-gray-500 font-light leading-relaxed">
+                  Bespoke configuration of flow rates and pressure profiles to
+                  meet the exact thermal and fluidic constraints of your
+                  equipment.
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="grid gap-4">
-            {specs.map((spec, index) => (
+          <div className="lg:w-[40%] w-full grid gap-1 border-gray-50 bg-gray-50 p-px">
+            {specs.map((spec, i) => (
               <div
-                key={spec.label}
-                className={`p-8 bg-white border border-gray-100 shadow-sm transition-all duration-700 hover:border-steel-blue group ${
+                key={i}
+                className={`bg-white p-12 transition-all duration-1000 ${
                   isVisible
                     ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-6"
+                    : "opacity-0 translate-y-12"
                 }`}
-                style={{ transitionDelay: `${index * 100}ms` }}
+                style={{ transitionDelay: `${i * 150}ms` }}
               >
-                <div className="flex justify-between items-end mb-2">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] group-hover:text-steel-blue transition-colors">
+                <div className="flex justify-between items-start mb-6">
+                  <span className="text-[9px] font-bold text-gray-300 uppercase tracking-[.3em]">
                     {spec.label}
                   </span>
-                  <span className="text-3xl font-heading font-bold text-gray-900">
-                    {spec.value}
-                  </span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-gray-900" />
                 </div>
-                <p className="text-xs text-industrial-grey">{spec.desc}</p>
+                <div className="text-4xl font-heading font-bold text-gray-900 mb-2 tracking-tighter">
+                  {spec.value}
+                </div>
+                <p className="text-xs text-gray-400 font-light">
+                  {spec.detail}
+                </p>
               </div>
             ))}
           </div>
