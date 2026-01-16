@@ -157,7 +157,7 @@ export default function ContactSection() {
               {[
                 {
                   label: "Technical Support",
-                  value: "+91 98259 59000",
+                  value: "+91 99980 14999",
                   detail: "Mon-Sat / 09:00 - 18:00 IST",
                 },
                 {

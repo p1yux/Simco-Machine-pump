@@ -21,9 +21,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata = {
-  title: "Simco Machine | Precision Engineering & Industrial Pumps",
+  title: "Simco Soda Fountains Pvt Ltd | Exclusive NUERT Distributor India",
   description:
-    "High-performance rotary vane pumps and precision engineering solutions for industrial applications.",
+    "Simco Soda Fountains Pvt Ltd — Exclusive distributors of NUERT pumps in India. Engineering mission-critical fluid solutions with uncompromising precision.",
 };
 
 export default function RootLayout({ children }) {

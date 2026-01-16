@@ -50,9 +50,9 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-gray-500 font-light leading-relaxed max-w-sm">
-              Engineered rotary vane pumps and precision fluid systems for
-              global industrial OEMs. Built for reliability, designed for
-              performance.
+              Simco Soda Fountains Pvt Ltd — Exclusive distributors of NUERT
+              pumps in India. Precision-engineered rotary vane systems for
+              mission-critical industrial applications.
             </p>
             <div className="flex gap-4">
               {["ISO_9001", "CE_CERT", "ANSI_STD"].map((cert) => (
@@ -135,8 +135,8 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-gray-50 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-[9px] font-mono text-gray-300 uppercase tracking-[0.2em]">
-            © {new Date().getFullYear()} SIMCO_Fountains_Pvt_Ltd /
-            PRECISION_ENGINEERING_DIVISION
+            © {new Date().getFullYear()} SIMCO_Soda_Fountains_Pvt_Ltd /
+            EXCLUSIVE_NUERT_DISTRIBUTOR_INDIA
           </div>
           <div className="flex gap-10">
             {["Privacy", "Terms", "Compliance"].map((l) => (

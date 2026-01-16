@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
       <p>Please share the payment transaction receipt once the transfer is completed.</p>
       
-      <p>If you have any questions, feel free to contact us at +91 98259 59000.</p>
+      <p>If you have any questions, feel free to contact us at +91 99980 14999.</p>
     </div>
     <div class="footer">
       &copy; 2026 Simco Soda Fountains Pvt.Ltd. | www.sodamachinepump.com

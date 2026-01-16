@@ -132,9 +132,9 @@ export default function HeroSection() {
 
               <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
                 <p className="text-lg text-gray-600 leading-relaxed font-light">
-                  Simco Machine delivers mission-critical rotary vane pumps,
-                  engineered with uncompromising precision for the world's most
-                  demanding industrial sectors.
+                  Simco Soda Fountains Pvt Ltd — Exclusive distributors of NUERT
+                  pumps in India. Engineering mission-critical fluid solutions
+                  with uncompromising precision for global industrial OEMs.
                 </p>
                 <div className="space-y-6">
                   <div className="flex flex-col gap-4">

@@ -79,9 +79,10 @@ export default function AboutUs() {
 
             <div className="space-y-8 text-lg text-gray-500 font-light leading-relaxed max-w-2xl">
               <p>
-                Since 1988, Simco Machine has defined the standard for
-                volumetric pump technology, integrating advanced fluid dynamics
-                with artisanal manufacturing precision.
+                Since 1988, Simco Soda Fountains Pvt Ltd has defined the
+                standard for volumetric pump technology in India as the
+                exclusive distributor for NUERT. We integrate advanced fluid
+                dynamics with artisanal manufacturing precision.
               </p>
               <p>
                 Our systems are engineered for the most demanding OEM

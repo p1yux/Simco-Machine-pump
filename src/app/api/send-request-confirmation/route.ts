@@ -2,15 +2,15 @@ import { NextResponse } from 'next/server';
 import { sendEmail } from '@/lib/mailer';
 
 export async function POST(request: Request) {
-    try {
-        const data = await request.json();
-        const { fullName, email, request: requestText, pumpNames, accessoryNames } = data;
+  try {
+    const data = await request.json();
+    const { fullName, email, request: requestText, pumpNames, accessoryNames } = data;
 
-        if (!email) {
-            return NextResponse.json({ error: 'Email is required' }, { status: 400 });
-        }
+    if (!email) {
+      return NextResponse.json({ error: 'Email is required' }, { status: 400 });
+    }
 
-        const emailHTML = `
+    const emailHTML = `
 <!DOCTYPE html>
 <html>
 <head>
@@ -35,11 +35,11 @@ export async function POST(request: Request) {
 <body>
   <div class="container">
     <div class="header">
-      <h1>SIMCO MACHINE</h1>
+      <h1>SIMCO SODA FOUNTAINS PVT LTD</h1>
     </div>
     <div class="content">
       <p class="greeting">DEAR ${fullName.toUpperCase()},</p>
-      <p class="message">Thank you for reaching out to Simco Machine. We have received your request for a quotation and our engineering team is currently reviewing your requirements.</p>
+      <p class="message">Thank you for reaching out to Simco Soda Fountains Pvt Ltd — Exclusive distributors of NUERT pumps in India. We have received your request for a quotation and our engineering team is currently reviewing your requirements.</p>
       
       <div class="details-box">
         <div class="details-title">Request Summary</div>
@@ -57,14 +57,14 @@ export async function POST(request: Request) {
 
       <p class="message">One of our technical consultants will contact you within 4-8 business hours with a detailed proposal tailored to your needs.</p>
       
-      <p class="message">If you have any urgent queries, feel free to reply to this email or call us at <strong>+91 98259 59000</strong>.</p>
+      <p class="message">If you have any urgent queries, feel free to reply to this email or call us at <strong>+91 99980 14999</strong>.</p>
       
       <center>
         <a href="https://sodamachinepump.com" class="cta-button">Visit Our Website</a>
       </center>
     </div>
     <div class="footer">
-      <p>&copy; 2026 Simco Machine Engineering. All Rights Reserved.</p>
+      <p>&copy; 2026 Simco Soda Fountains Pvt Ltd. All Rights Reserved.</p>
       <p>Shop no 1, Ground Floor, Dhanlaxmi Complex, Kewdawadi Main Road, Rajkot, Gujarat</p>
     </div>
   </div>
@@ -72,15 +72,15 @@ export async function POST(request: Request) {
 </html>
     `;
 
-        await sendEmail({
-            to: email,
-            subject: 'Confirmation: Your Quotation Request - Simco Machine',
-            html: emailHTML,
-        });
+    await sendEmail({
+      to: email,
+      subject: 'Confirmation: Your Quotation Request - Simco Soda Fountains Pvt Ltd',
+      html: emailHTML,
+    });
 
-        return NextResponse.json({ success: true, message: 'Confirmation email sent' });
-    } catch (error: any) {
-        console.error('Error sending confirmation email:', error);
-        return NextResponse.json({ error: 'Failed to send confirmation email', details: error.message }, { status: 500 });
-    }
+    return NextResponse.json({ success: true, message: 'Confirmation email sent' });
+  } catch (error: any) {
+    console.error('Error sending confirmation email:', error);
+    return NextResponse.json({ error: 'Failed to send confirmation email', details: error.message }, { status: 500 });
+  }
 }
