@@ -14,22 +14,22 @@ export async function getLogoForPDFServer() {
   try {
     // Load PNG logo
     const pngPath = path.join(process.cwd(), 'public', 'logo', 'logo1.png');
-    
+
     if (fs.existsSync(pngPath)) {
       console.log('[Server] Loading PNG logo from:', pngPath);
       const imageBuffer = fs.readFileSync(pngPath);
       const base64 = imageBuffer.toString('base64');
       const dataUrl = `data:image/png;base64,${base64}`;
-      
+
       // Get image dimensions using image-size or calculate aspect ratio
       // For now, we'll return the data and let the PDF generator calculate dimensions
       console.log('[Server] PNG logo loaded successfully');
       return { type: 'png', data: dataUrl };
     }
-    
+
     // Try SVG logo as fallback
     const svgPath = path.join(process.cwd(), 'public', 'logo', 'logo.svg');
-    
+
     if (fs.existsSync(svgPath)) {
       console.log('[Server] Loading SVG logo from:', svgPath);
       const svgContent = fs.readFileSync(svgPath, 'utf-8');
@@ -38,10 +38,10 @@ export async function getLogoForPDFServer() {
       console.log('[Server] SVG logo loaded successfully');
       return { type: 'svg', data: dataUrl };
     }
-    
+
     console.log('[Server] No logo file found, will use text fallback');
     return null;
-    
+
   } catch (error) {
     console.error('[Server] Error loading logo:', error);
     return null;
@@ -56,7 +56,7 @@ export function getTextLogo() {
   return {
     mainText: 'NU.ER.T.',
     subText: 'ROTARY VANE PUMPS',
-    tagline: 'Soda Machine Pumps Manufacturer',
-    color: { r: 220, g: 38, b: 38 } // Red color
+    tagline: 'Exclusive Distributors of NUERT Pumps in India',
+    color: { r: 26, g: 26, b: 26 } // Black color
   };
 }

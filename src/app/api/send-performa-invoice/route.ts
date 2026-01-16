@@ -20,9 +20,9 @@ export async function POST(request: Request) {
   <style>
     body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
     .container { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; }
-    .header { background: #dc2626; color: white; padding: 20px; text-align: center; }
+    .header { background: #1a1a1a; color: white; padding: 20px; text-align: center; }
     .content { padding: 20px; }
-    .bank-details { background: #f9f9f9; padding: 15px; border-left: 4px solid #dc2626; margin: 20px 0; }
+    .bank-details { background: #f9f9f9; padding: 15px; border-left: 4px solid #1a1a1a; margin: 20px 0; }
     .footer { font-size: 12px; color: #777; text-align: center; margin-top: 30px; }
   </style>
 </head>

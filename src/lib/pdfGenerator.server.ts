@@ -3,9 +3,9 @@ import { BasePDFGenerator, COMPANY_INFO } from './pdf/BaseGenerator';
 const TERMS_CONDITIONS = [
   "100 % Advance Payment Against Proforma Invoice.",
   "Our responsibility ceases soon after the goods leave from our premises.",
-  "Packing & Forwarding charges bared by simco soda fountains pvt. ltd.",
+  "Packing & Forwarding charges bared by Simco Soda Fountains Pvt Ltd.",
   "Delivery: 6 TO 8 Weeks on receipt of PO with advance payment.",
-  "Insurance covered by simco soda fountains pvt. ltd.",
+  "Insurance covered by Simco Soda Fountains Pvt Ltd.",
   "Subject to Rajkot Jurisdiction."
 ];
 

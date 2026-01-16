@@ -79,7 +79,7 @@ export class LeadWorkflowService {
         // Shared template logic could be moved to a dedicated templates file in a real Google-scale app
         const emailHTML = `
       <div style="font-family: sans-serif; max-width: 600px; margin: auto; border: 1px solid #eee; padding: 20px;">
-        <h2 style="color: #dc2626;">SIMCO MACHINE</h2>
+        <h2 style="color: #1a1a1a;">SIMCO SODA FOUNTAINS PVT LTD</h2>
         <p>Dear ${fullName},</p>
         <p>Your request (<b>${text.substring(0, 50)}...</b>) has been received.</p>
         <p>Our engineering team will review it and get back to you shortly.</p>
@@ -90,7 +90,7 @@ export class LeadWorkflowService {
 
         return sendEmail({
             to: email,
-            subject: 'Request Received - Simco Machine',
+            subject: 'Request Received - Simco Soda Fountains Pvt Ltd',
             html: emailHTML,
         });
     }

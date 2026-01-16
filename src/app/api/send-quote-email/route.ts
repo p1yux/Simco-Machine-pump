@@ -52,7 +52,7 @@ export async function POST(request) {
     .container { max-width: 600px; margin: 0 auto; padding: 20px; }
     .header { text-align: center; margin-bottom: 30px; }
     .greeting { font-size: 16px; margin-bottom: 20px; }
-    .quotation-details { background-color: #dc2626; color: white; padding: 30px; margin: 30px 0; text-align: center; }
+    .quotation-details { background-color: #1a1a1a; color: white; padding: 30px; margin: 30px 0; text-align: center; }
     .quotation-details h2 { font-size: 28px; margin: 0 0 30px 0; font-weight: bold; }
     .details-table { width: 100%; max-width: 400px; margin: 0 auto; border-collapse: collapse; }
     .details-table td { padding: 12px; border: 2px solid white; font-size: 16px; }
@@ -60,21 +60,21 @@ export async function POST(request) {
     .details-table td:last-child { text-align: left; width: 55%; }
     .contact-section { background-color: #f5f5f5; padding: 30px; text-align: center; margin: 30px 0; }
     .contact-section h3 { font-size: 24px; color: #666; margin: 0 0 20px 0; }
-    .contact-button { display: inline-block; background-color: #dc2626; color: white; padding: 12px 40px; text-decoration: none; border-radius: 25px; font-weight: bold; font-size: 14px; }
-    .footer-red { background-color: #dc2626; color: white; padding: 20px; text-align: center; margin: 30px 0; }
+    .contact-button { display: inline-block; background-color: #1a1a1a; color: white; padding: 12px 40px; text-decoration: none; border-radius: 25px; font-weight: bold; font-size: 14px; }
+    .footer-red { background-color: #1a1a1a; color: white; padding: 20px; text-align: center; margin: 30px 0; }
     .footer-red p { margin: 5px 0; font-size: 14px; }
     .about-section { display: flex; justify-content: space-between; margin: 30px 0; padding: 20px 0; }
     .about-column { flex: 1; padding: 0 20px; }
     .about-column h4 { font-size: 16px; color: #666; margin-bottom: 10px; }
     .about-column p { font-size: 13px; color: #666; line-height: 1.6; }
-    .footer-copyright { background-color: #dc2626; color: white; padding: 15px; text-align: center; font-size: 14px; }
+    .footer-copyright { background-color: #1a1a1a; color: white; padding: 15px; text-align: center; font-size: 14px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="greeting">
       <p>DEAR <strong>${quote.contact.fullName || 'Valued Customer'}</strong></p>
-      <p>Greetings from Simco Soda Fountains Pvt.Ltd..</p>
+      <p>Greetings from Simco Soda Fountains Pvt Ltd.</p>
       <p>We are pleased to submit our products quotation to you. Please check the attachment for QUOTATION</p>
       <p>Please feel free to contact us if you have any doubts or query regarding our quotation.</p>
     </div>
@@ -100,6 +100,7 @@ export async function POST(request) {
 
     <div class="footer-copyright">
       <p><strong>Copyright 2015 NUERT India</strong> | www.sodamachinepump.com</p>
+
     </div>
   </div>
 </body>

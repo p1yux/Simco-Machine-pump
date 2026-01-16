@@ -76,7 +76,7 @@ export class PerformaInvoiceGeneratorServer extends BasePDFGenerator {
         y += 10;
         this.pdf.setFontSize(11);
         this.pdf.setFont('helvetica', 'bold');
-        this.pdf.setTextColor(220, 38, 38);
+        this.pdf.setTextColor(26, 26, 26);
         this.pdf.text('BANK TRANSFER DETAILS', this.margin, y);
 
         y += 7;

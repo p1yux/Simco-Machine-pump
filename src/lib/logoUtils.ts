@@ -24,16 +24,16 @@ export async function svgToPngDataUrl(svgPath, width = 200, height = 100) {
   try {
     const response = await fetch(svgPath);
     const svgText = await response.text();
-    
+
     // Create a blob from the SVG
     const svgBlob = new Blob([svgText], { type: 'image/svg+xml' });
     const url = URL.createObjectURL(svgBlob);
-    
+
     // Create an image element
     const img = new Image();
     img.width = width;
     img.height = height;
-    
+
     return new Promise((resolve, reject) => {
       img.onload = () => {
         // Create canvas and draw the image
@@ -41,25 +41,25 @@ export async function svgToPngDataUrl(svgPath, width = 200, height = 100) {
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext('2d');
-        
+
         // Set white background
         ctx.fillStyle = 'white';
         ctx.fillRect(0, 0, width, height);
-        
+
         // Draw the SVG
         ctx.drawImage(img, 0, 0, width, height);
-        
+
         // Convert to PNG data URL
         const dataUrl = canvas.toDataURL('image/png');
         URL.revokeObjectURL(url);
         resolve(dataUrl);
       };
-      
+
       img.onerror = () => {
         URL.revokeObjectURL(url);
         reject(new Error('Failed to load SVG'));
       };
-      
+
       img.src = url;
     });
   } catch (error) {
@@ -77,11 +77,11 @@ export async function getLogoForPDF() {
     // Try PNG conversion first (better PDF compatibility)
     const pngDataUrl = await svgToPngDataUrl('/logo/logo.svg', 150, 75);
     if (pngDataUrl) return { type: 'png', data: pngDataUrl };
-    
+
     // Fallback to SVG data URL
     const svgDataUrl = await svgToDataUrl('/logo/logo.svg');
     if (svgDataUrl) return { type: 'svg', data: svgDataUrl };
-    
+
     // No logo available
     return null;
   } catch (error) {
@@ -98,7 +98,7 @@ export function getTextLogo() {
   return {
     mainText: 'NU.ER.T.',
     subText: 'ROTARY VANE PUMPS',
-    tagline: 'Soda Machine Pumps Manufacturer',
-    color: { r: 220, g: 38, b: 38 } // Red color
+    tagline: 'Exclusive Distributors of NUERT Pumps in India',
+    color: { r: 26, g: 26, b: 26 } // Black color
   };
 }

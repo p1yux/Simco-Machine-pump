@@ -4,9 +4,9 @@ import { getLogoForPDFServer, getTextLogo } from '../logoUtils.server';
 
 export const COMPANY_INFO = {
     name: "SIMCO SODA FOUNTAINS PVT.LTD.",
-    address: "Shop no 1, Ground Floor, Dhanlaxmi Complex, Kewdawadi Main Road, Rajkot,Gujarat",
+    address: "Shop no 1, Ground Floor, Dhanlaxmi Complex, Kewdawadi Main Road, Rajkot, Gujarat",
     website: "www.sodamachinepump.com",
-    phone: "Ph: 9825950600",
+    phone: "Ph: 9998014999",
     email: "E-mail: sales@nuert.in",
     gst: "GST No.: 24AAWCS0263NTZS",
     pan: "PAN: AAWCS0263N"
@@ -47,7 +47,7 @@ export abstract class BasePDFGenerator {
         // Company Header Right
         this.pdf.setFontSize(14);
         this.pdf.setFont('helvetica', 'bold');
-        this.pdf.setTextColor(220, 38, 38);
+        this.pdf.setTextColor(26, 26, 26);
         this.pdf.text(COMPANY_INFO.name, this.pageWidth - this.margin, 20, { align: 'right' });
 
         this.pdf.setFontSize(9);
@@ -86,7 +86,7 @@ export abstract class BasePDFGenerator {
     }
 
     protected addTable(headers: string[], widths: number[], rows: any[][], yPos: number): number {
-        this.pdf.setFillColor(220, 38, 38);
+        this.pdf.setFillColor(26, 26, 26);
         this.pdf.setTextColor(255);
         this.pdf.setFont('helvetica', 'bold');
         this.pdf.rect(this.margin, yPos, this.contentWidth, 8, 'F');
