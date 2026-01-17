@@ -57,9 +57,6 @@ export default function PumpsByTechnologyPage() {
             </div>
 
             <div className="text-right hidden lg:block">
-              <span className="text-[9px] font-mono text-gray-300 uppercase tracking-widest block mb-4">
-                CAT_REF: SIMCO_SYS_v2
-              </span>
               <div className="inline-flex flex-col gap-2">
                 <div className="w-40 h-px bg-gray-100" />
                 <div className="w-40 h-px bg-gray-100" />
