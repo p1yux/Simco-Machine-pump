@@ -61,15 +61,48 @@ export class PerformaInvoiceGeneratorServer extends BasePDFGenerator {
     private addItemsTable(quote, y) {
         const headers = ['#', 'ITEMS', 'QTY', 'PRICE', 'TOTAL'];
         const widths = [15, 80, 20, 30, 25];
-        const rows = quote.items.map((item, i) => [
-            i + 1,
-            item.name || 'Item',
-            item.quantity || 1,
-            item.price?.toLocaleString() || '0',
-            ((item.price || 0) * (item.quantity || 1)).toLocaleString()
-        ]);
+        let subtotal = 0;
 
-        return this.addTable(headers, widths, rows, y);
+        const rows = quote.items.map((item, i) => {
+            const rowTotal = (item.price || 0) * (item.quantity || 1);
+            subtotal += rowTotal;
+            return [
+                i + 1,
+                item.name || 'Item',
+                item.quantity || 1,
+                item.price?.toLocaleString('en-IN') || '0',
+                rowTotal.toLocaleString('en-IN')
+            ];
+        });
+
+        const tableEndY = this.addTable(headers, widths, rows, y);
+
+        // Totals section
+        let currentY = tableEndY + 10;
+        const gst = subtotal * 0.18; // 18% GST
+        const grandTotal = subtotal + gst;
+
+        this.pdf.setFont('helvetica', 'normal');
+        this.pdf.setFontSize(10);
+        this.pdf.setTextColor(26, 26, 26);
+
+        const subtotalX = this.margin + widths[0] + widths[1] + widths[2];
+        const valueX = this.pageWidth - this.margin - 2;
+
+        this.pdf.text('Subtotal:', subtotalX, currentY);
+        this.pdf.text(subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2 }), valueX, currentY, { align: 'right' });
+
+        currentY += 6;
+        this.pdf.text('GST (18%):', subtotalX, currentY);
+        this.pdf.text(gst.toLocaleString('en-IN', { minimumFractionDigits: 2 }), valueX, currentY, { align: 'right' });
+
+        currentY += 8;
+        this.pdf.setFont('helvetica', 'bold');
+        this.pdf.setFontSize(11);
+        this.pdf.text('GRAND TOTAL:', subtotalX, currentY);
+        this.pdf.text(`Rs. ${grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`, valueX, currentY, { align: 'right' });
+
+        return currentY + 10;
     }
 
     private addBankDetails(y) {

@@ -1,68 +1,68 @@
 // Shared data for pump types across the application
 export const pumpTypes = [
-  { 
-    id: 1, 
-    name: 'Coffee Machine Pumps', 
+  {
+    id: 1,
+    name: 'Coffee Machine Pumps',
     slug: 'coffee-machine-pumps',
     category: 'Beverage',
     description: 'Precision pumps for commercial and industrial coffee systems',
-    image: '/coffee1.jpg'
+    image: '/sector_images/coffee-machine-4413345.jpg'
   },
-  { 
-    id: 2, 
-    name: 'Food Liquids Pumps', 
+  {
+    id: 2,
+    name: 'Food Liquids Pumps',
     slug: 'food-liquids-pumps',
     category: 'Food Processing',
     description: 'Hygienic solutions for food-grade liquid handling',
-    image: '/food.jpg'
+    image: '/sector_images/coffee-1009621.jpg'
   },
-  { 
-    id: 3, 
-    name: 'Nebulizer Pumps', 
+  {
+    id: 3,
+    name: 'Nebulizer Pumps',
     slug: 'nebulizer-pumps',
     category: 'Medical',
     description: 'Reliable pumps for medical nebulization systems',
-    image: '/nebulizer.jpg'
+    image: '/sector_images/pexels-tima-miroshnichenko-6872583.jpg'
   },
-  { 
-    id: 4, 
-    name: 'Water Purification Pumps', 
+  {
+    id: 4,
+    name: 'Water Purification Pumps',
     slug: 'water-purification-pumps',
     category: 'Water Treatment',
     description: 'Efficient pumps for water filtration and purification',
-    image: '/water.jpg'
+    image: '/sector_images/pexels-pixabay-279947.jpg'
   },
-  { 
-    id: 5, 
-    name: 'Chemical Mixture Pumps', 
+  {
+    id: 5,
+    name: 'Chemical Mixture Pumps',
     slug: 'chemical-mixture-pumps',
     category: 'Industrial',
     description: 'Robust pumps for chemical processing applications',
-    image: '/chemical.jpg'
+    image: '/sector_images/pexels-cottonbro-5532991.jpg'
   },
-  { 
-    id: 6, 
-    name: 'Steam Generators Pumps', 
+  {
+    id: 6,
+    name: 'Steam Generators Pumps',
     slug: 'steam-generators-pumps',
     category: 'Energy',
     description: 'High-performance pumps for steam generation systems',
-    image: '/steam.jpg'
+    image: '/sector_images/pexels-tima-miroshnichenko-6872599.jpg'
   },
-  { 
-    id: 7, 
-    name: 'Cooling Circuits Pumps', 
+  {
+    id: 7,
+    name: 'Cooling Circuits Pumps',
     slug: 'cooling-circuits-pumps',
     category: 'HVAC',
     description: 'Efficient circulation pumps for cooling systems',
-    image: '/coolingcr.jpg'
+    image: '/sector_images/pexels-pixabay-279947.jpg'
   },
-  { 
-    id: 8, 
-    name: 'Car Wash Systems Pumps', 
+  {
+    id: 8,
+    name: 'Car Wash Systems Pumps',
     slug: 'car-wash-systems-pumps',
     category: 'Automotive',
     description: 'Durable pumps for commercial car wash operations',
-    image: '/carwash.jpg'
+    image: '/sector_images/car-wash-2179231.jpg'
   },
 ];
 

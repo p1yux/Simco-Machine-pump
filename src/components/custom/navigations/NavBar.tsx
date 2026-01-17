@@ -16,9 +16,9 @@ export default function NavBar() {
   }, []);
 
   const navLinks = [
-    { href: "/pump-by-sector", label: "Sector_Analysis" },
-    { href: "/pumps-by-technology", label: "Tech_Catalog" },
-    { href: "/accessories", label: "Components" },
+    { href: "/pump-by-sector", label: "Pumps" },
+    { href: "/pumps-by-technology", label: "Motors" },
+    { href: "/accessories", label: "Accessories" },
   ];
 
   return (
